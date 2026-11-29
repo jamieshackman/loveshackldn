@@ -1,0 +1,22 @@
+<div class="hours">
+  <div>
+    <h3 style="font-size:22px;margin:0 0 12px">Bar &amp; venue</h3>
+    <dl>
+      {% for h in site.hours.venue %}<dt data-day="{{ loop.index0 }}">{{ h.label }}</dt><dd data-day="{{ loop.index0 }}">{{ h.open }}–{{ 'midnight' if h.close == '00:00' else h.close }}</dd>
+      {% endfor %}
+    </dl>
+  </div>
+  <div>
+    <h3 style="font-size:22px;margin:0 0 12px">Food service</h3>
+    <dl>
+      {% for f in site.hours.food %}<dt><a href="/menu/{{ f.menu }}/">{{ f.label }}</a></dt><dd>{{ f.when }} · {{ f.time }}</dd>
+      {% endfor %}
+    </dl>
+    <p style="font-size:15px;margin-top:14px">Mushroom Mondays: 25% off mushroom dishes, bookings only.</p>
+  </div>
+  <div>
+    <h3 style="font-size:22px;margin:0 0 12px">Find us</h3>
+    <address style="font-style:normal">{{ site.address.street }}<br>{{ site.address.locality }} {{ site.address.postcode }}</address>
+    <p style="margin-top:12px">In the railway arches at Cambridge Heath, halfway between Bethnal Green and Hackney.</p>
+  </div>
+</div>

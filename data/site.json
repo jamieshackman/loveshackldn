@@ -1,0 +1,41 @@
+{
+  "name": "Love Shack",
+  "url": "https://www.loveshackldn.com",
+  "tagline": "Fungi-fanatical vegan restaurant & cocktail bar",
+  "description": "Love Shack is a 100% vegan restaurant, cocktail bar and events space in three Victorian railway arches in Cambridge Heath, East London, cooking fun stuff with functional mushrooms.",
+  "address": {"street": "Arch 298–299, Cambridge Heath Road", "locality": "London", "postcode": "E2 9HA", "country": "GB", "area": "Cambridge Heath, between Bethnal Green and Hackney"},
+  "maps_url": "https://www.google.com/maps/search/?api=1&query=Love+Shack+Arch+298+Cambridge+Heath+Road+London+E2+9HA",
+  "phone": "07717 756709",
+  "phone_intl": "+447717756709",
+  "emails": {
+    "hello": "hi@loveshackldn.com",
+    "events": "events@loveshackldn.com",
+    "hire": "lonan@loveshackldn.com",
+    "jobs": "jobs@loveshackldn.com",
+    "operations": "operations@loveshackldn.com"
+  },
+  "book_url": "https://www.opentable.co.uk/booking/restref/availability?rid=249474&restref=249474&lang=en-GB&partysize=2&ot_source=Restaurant%20website",
+  "events_url": "https://events.loveshackldn.com/whats-on",
+  "hire_url": "https://events.loveshackldn.com",
+  "instagram": "https://www.instagram.com/loveshack_ldn",
+  "facebook": "https://www.facebook.com/loveshackldn",
+  "logo": "https://static.wixstatic.com/media/f623b9_06b2aa4b0d844ac3bfe4569d023cfd0d~mv2.png",
+  "img_base": "https://static.wixstatic.com/media/",
+  "hours": {
+    "venue": [
+      {"days": ["Mo"], "label": "Monday", "open": "18:00", "close": "22:30"},
+      {"days": ["Tu"], "label": "Tuesday", "open": "18:00", "close": "22:30"},
+      {"days": ["We"], "label": "Wednesday", "open": "12:00", "close": "23:00"},
+      {"days": ["Th"], "label": "Thursday", "open": "12:00", "close": "00:00"},
+      {"days": ["Fr"], "label": "Friday", "open": "12:00", "close": "03:00"},
+      {"days": ["Sa"], "label": "Saturday", "open": "11:00", "close": "02:30"},
+      {"days": ["Su"], "label": "Sunday", "open": "11:00", "close": "22:00"}
+    ],
+    "food": [
+      {"label": "Weekday lunch", "when": "Wed–Fri", "time": "12:00–15:00", "menu": "lunch"},
+      {"label": "Weekend brunch", "when": "Sat–Sun", "time": "11:00–15:00", "menu": "brunch"},
+      {"label": "Dinner", "when": "Mon–Fri", "time": "18:00–21:00", "menu": "evening"},
+      {"label": "Dinner", "when": "Sat–Sun", "time": "17:00–21:45", "menu": "evening"}
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-hero">
+  <div class="hero-rings" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / {{ h1 }}</nav>
+    <h1>{{ h1 }}</h1>
+    {% if lead %}<p>{{ lead }}</p>{% endif %}
+    {% if ctas %}<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;position:relative">{% for c in ctas %}<a class="btn {{ c[2] }}" href="{{ c[1] }}">{{ c[0] }}</a>{% endfor %}</div>{% endif %}
+  </div>
+</section>
+<div class="section"><div class="wrap">{{ body|safe }}</div></div>
+{% endblock %}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site.url }}{{ path }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="{{ og_type|default('website') }}">
+<meta property="og:site_name" content="Love Shack">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ path }}">
+<meta property="og:image" content="{{ img(og_image|default('f623b9_cb9e94dfe6e34594b2103466cff240d6~mv2.jpg'), 1200, 630) }}">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#232D63">
+<link rel="icon" href="{{ img_raw(site.logo) }}">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://static.wixstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Righteous&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v={{ build_id }}">
+{% for block in jsonld %}<script type="application/ld+json">{{ block|tojson }}</script>
+{% endfor %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Love Shack home">Love Shack</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="/menu/"{% if section == 'menu' %} aria-current="page"{% endif %}>Food &amp; Drink</a>
+      <a href="{{ site.events_url }}">What's On</a>
+      <a href="/venue-hire/"{% if section == 'hire' %} aria-current="page"{% endif %}>Venue Hire</a>
+      <a href="/about/"{% if section == 'about' %} aria-current="page"{% endif %}>About</a>
+      <a href="/contact/"{% if section == 'contact' %} aria-current="page"{% endif %}>Find Us</a>
+      <a class="btn btn-pink btn-sm" href="{{ site.book_url }}">Book a table</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="display" style="font-size:40px;margin:0 0 12px">Love Shack</p>
+        <p style="margin:0">{{ site.address.street }}<br>{{ site.address.locality }} {{ site.address.postcode }}</p>
+        <p><a href="mailto:{{ site.emails.hello }}">{{ site.emails.hello }}</a><br><a href="tel:{{ site.phone_intl }}">{{ site.phone }}</a></p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/menu/evening/">Evening menu</a></li>
+          <li><a href="/menu/brunch/">Weekend brunch</a></li>
+          <li><a href="/menu/lunch/">Weekday lunch</a></li>
+          <li><a href="/menu/drinks/">Cocktails &amp; drinks</a></li>
+          <li><a href="/impact/">Our impact</a></li>
+          <li><a href="/suppliers/">Our suppliers</a></li>
+          <li><a href="/faq/">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow the groove</h2>
+        <ul>
+          <li><a href="{{ site.instagram }}" rel="noopener">Instagram</a></li>
+          <li><a href="{{ site.facebook }}" rel="noopener">Facebook</a></li>
+          <li><a href="{{ site.events_url }}">What's on</a></li>
+        </ul>
+      </div>
+      <form name="newsletter" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="newsletter">
+        <p class="vh"><label>Leave this empty <input name="bot-field"></label></p>
+        <div class="field">
+          <label for="nl-email">Get the good news first</label>
+          <div class="inline-form">
+            <input id="nl-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            <button class="btn btn-navy" type="submit">Subscribe</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="fine">
+      <span>© {{ year }} Arrrrrrrgh Ltd, trading as Love Shack. 100% vegan, always.</span>
+      <span><a href="/faq/">FAQs</a> · <a href="/contact/">Contact</a> · <a href="/llms.txt">For AI assistants</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-fab" aria-expanded="false" aria-controls="chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  Ask us
+</button>
+<section id="chat" class="chat" role="dialog" aria-label="Love Shack help chat" hidden>
+  <div class="chat-head"><div><strong>Love Shack</strong><small>Quick answers, any time</small></div><button class="chat-close" aria-label="Close chat">×</button></div>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chips">
+    <button data-q="are you open now">Open now?</button>
+    <button data-q="book a table">Book a table</button>
+    <button data-q="dogs">Dogs?</button>
+    <button data-q="gluten free">Gluten-free</button>
+    <button data-q="private hire party">Parties &amp; hire</button>
+  </div>
+  <form class="chat-form"><label class="vh" for="chat-q">Your question</label><input id="chat-q" autocomplete="off" placeholder="Ask anything…"><button type="submit">Send</button></form>
+</section>
+<script type="application/json" id="ls-chat-data">{{ chat_data|tojson }}</script>
+<script src="/js/site.js?v={{ build_id }}" defer></script>
+</body>
+</html>
