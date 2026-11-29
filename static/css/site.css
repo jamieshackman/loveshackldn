@@ -1,7 +1,7 @@
 /* Love Shack — bright orange + deep ocean blue, white text on colour. Archivo (expanded) + Instrument Sans. */
 :root{
   --orange:#F05A1E;--orange-hi:#FF7A45;--orange-deep:#C2410C;--orange-tint:#FFE6D9;--ink:#2E6DB4;--ink-2:#3B7DC8;--text:#16304F;--peach:#FFD3BD;--paper:#FFF8F2;--white:#fff;
-  --display:'Archivo',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif;
+  --display:'Big Shoulders Display',Impact,sans-serif;--body:'Roboto Mono',ui-monospace,monospace;
   --wrap:1280px;--r:24px;
 }
 *{box-sizing:border-box}
@@ -244,3 +244,76 @@ input,textarea,select{font:16px var(--body);color:var(--ink);border:2px solid va
 .vtoggle{position:absolute;right:24px;bottom:24px;z-index:2;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:rgba(22,48,79,.45);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .vtoggle svg{width:18px;height:18px}
 @media (max-width:700px){.vtoggle{right:16px;bottom:auto;top:16px}}
+
+/* ===== BOLD: condensed display, mono text, square edges, thin rules ===== */
+body{font-size:15px;line-height:1.7}
+h1,h2,.display{font-family:var(--display);font-weight:900;font-stretch:normal;text-transform:uppercase;letter-spacing:0;line-height:.86}
+h3,.groove{font-family:var(--body);font-weight:700;font-stretch:normal;text-transform:uppercase;letter-spacing:.02em}
+.section h2{font-size:clamp(56px,9vw,140px)}
+.page-hero h1{font-size:clamp(64px,10vw,160px)}
+.eyebrow{font:500 13px var(--body);letter-spacing:.08em}
+.btn,.btn-sm{border-radius:0;text-transform:uppercase;font:700 14px var(--body);letter-spacing:.06em;border:2px solid currentColor;min-height:48px;padding:12px 22px}
+.btn-pink,.btn-orange{border-color:var(--orange);font-size:14px}
+.btn-navy,.btn-ink{border-color:var(--ink)}
+.btn-cream{border-color:#fff}
+.btn:hover{transform:none;box-shadow:4px 4px 0 currentColor}
+.nav{font:500 13px var(--body);text-transform:uppercase;letter-spacing:.06em}
+.nav .btn-pink{font-size:13px}
+.logo{font:900 34px/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.nav-toggle,.chip,.menu-tabs a,.menu-bar a,.chips button,.chat-form button,.chat-form input,.chat-fab,.chat,.side-box,.badge,.vtoggle,input,textarea,select,.inline-form input{border-radius:0}
+.chip,.menu-tabs a,.menu-bar a{font:500 13px var(--body);text-transform:uppercase;letter-spacing:.05em}
+.menu-bar a{border:1px solid currentColor;background:transparent}
+.badge{font:500 11px var(--body);text-transform:uppercase;letter-spacing:.05em}
+.cc{font-family:var(--body);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.prose p,.prose li{font-size:16px}
+.vhero .lead,.hero p.lead,.page-hero p{font-size:16px;text-transform:uppercase;letter-spacing:.02em;line-height:1.65}
+.bg-orange p,.page-hero p{font-weight:500}
+
+/* video hero with giant wordmark bleeding off the bottom */
+.vhero{min-height:min(92vh,900px)}
+.vhero .wrap{padding-bottom:clamp(120px,17vw,250px)}
+.vhero h1{font-size:clamp(48px,7vw,104px);max-width:13ch}
+.wordmark{position:absolute;left:0;right:0;bottom:-.12em;z-index:1;margin:0;text-align:center;font:900 clamp(90px,21vw,330px)/.8 var(--display);text-transform:uppercase;color:#fff;letter-spacing:-.01em;white-space:nowrap;pointer-events:none}
+
+/* tickers */
+.marquee{font:500 14px var(--body);letter-spacing:.12em;padding:16px 0;text-transform:uppercase}
+
+/* menus: name ......... price */
+.item-top{align-items:baseline;gap:10px}
+.item h3{font-size:15px;flex:0 1 auto}
+.leader{flex:1 1 24px;border-bottom:1px dotted currentColor;opacity:.45;transform:translateY(-4px);min-width:24px}
+.price{font:700 15px var(--body);max-width:45%}
+.item{border-bottom:1px solid rgba(22,48,79,.18)}
+.menu-section h2{font-size:clamp(44px,6vw,84px)}
+
+/* hours: centred, ruled, like a printed notice */
+.hours{text-align:left}
+.hours h3{font-size:14px;letter-spacing:.08em;border-bottom:1px solid currentColor;padding-bottom:10px}
+.hours dl{font-size:14px;text-transform:uppercase}
+
+/* forms: bracket labels, underline inputs */
+.field label{font:500 13px var(--body);text-transform:uppercase;letter-spacing:.06em}
+.field label::before{content:"[ "}.field label::after{content:" ]"}
+input,textarea{border:0;border-bottom:2px solid currentColor;background:transparent;color:inherit;padding:12px 0;font:15px var(--body)}
+.inline-form input{border-bottom:2px solid currentColor}
+.chat-form input{border:1px solid var(--ink);padding:0 14px}
+::placeholder{text-transform:uppercase;letter-spacing:.05em;opacity:.6}
+
+/* faq */
+.faq summary{font:700 15px var(--body);text-transform:uppercase;letter-spacing:.03em}
+.faq details{border-bottom:1px solid currentColor}
+
+/* footer monogram */
+.monogram{margin:56px 0 0;text-align:center;font:900 clamp(120px,30vw,420px)/.8 var(--display);letter-spacing:.02em;color:#fff;opacity:.95}
+.site-footer h2{font:700 13px var(--body);text-transform:uppercase;letter-spacing:.08em}
+.site-footer .fine{text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+
+/* panels & cards */
+.panel .t{font:900 clamp(40px,4.4vw,64px)/.88 var(--display);text-transform:uppercase}
+.card-link .cap{font:900 34px/.9 var(--display);text-transform:uppercase}
+.card-link .sub{font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.sticker{border-radius:0;transform:none;font:900 72px/1 var(--display)}
+.chat-head strong{font:900 28px var(--display);text-transform:uppercase}
+.chat-fab{font:700 14px var(--body);text-transform:uppercase;letter-spacing:.06em}
+.msg{border-radius:0}
+.crumbs{font:500 12px var(--body);text-transform:uppercase;letter-spacing:.08em}

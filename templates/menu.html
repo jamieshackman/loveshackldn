@@ -38,7 +38,7 @@
           <li class="item" data-tags="{{ (i.diet or [])|join(' ') }} {{ (i.a or [])|join(' ') }}">
             {% if i.img %}<div class="thumb"><img src="{{ ph(i.img, 240, 240) }}" alt="{{ i.n }}" loading="lazy" width="112" height="112"></div>{% endif %}
             <div class="body">
-              <div class="item-top"><h3>{{ i.n }}</h3>{% if i.pt or i.p %}<span class="price">{% if i.pt %}{{ i.pt }}{% else %}£{{ i.p }}{% endif %}</span>{% endif %}</div>
+              <div class="item-top"><h3>{{ i.n }}</h3><span class="leader" aria-hidden="true"></span>{% if i.pt or i.p %}<span class="price">{% if i.pt %}{{ i.pt }}{% else %}£{{ i.p }}{% endif %}</span>{% endif %}</div>
               {% if i.d %}<p>{{ i.d }}</p>{% endif %}
               {% if i.diet or i.a or i.tag %}<div class="badges">
                 {% if i.tag %}<span class="badge tag">{{ i.tag }}</span>{% endif %}
