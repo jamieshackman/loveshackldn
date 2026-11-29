@@ -58,7 +58,7 @@
       {% endfor %}
     </div>
     <aside class="side">
-      <div class="arch"><img src="{{ ph(m.breaks[0] if m.breaks else m.hero, 680, 840) }}" alt="{{ alt(m.breaks[0] if m.breaks else m.hero) }}" loading="lazy" width="340" height="420"></div>
+      <div class="arch"><img src="{{ ph(m.breaks[-1], 680, 840) }}" alt="{{ alt(m.breaks[-1]) }}" loading="lazy" width="340" height="420"></div>
       <a class="btn btn-pink" href="{{ site.book_url }}">Book a table</a>
       <div class="side-box">
         <h2>Allergies &amp; notes</h2>

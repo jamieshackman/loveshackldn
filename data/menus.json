@@ -539,7 +539,7 @@
       ],
       "hero": "spread",
       "breaks": [
-        "spread"
+        "frenchtoast"
       ]
     },
     {
@@ -1331,10 +1331,10 @@
       ],
       "hero": "rum",
       "breaks": [
-        "rum",
         "cocktail",
         "tacos",
-        "caesar"
+        "caesar",
+        "spread"
       ]
     }
   ]
