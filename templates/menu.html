@@ -1,15 +1,17 @@
 {% extends "base.html" %}
 {% block main %}
 <section class="page-hero">
-  <div class="hero-rings" aria-hidden="true"></div>
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/menu/">Menus</a> / {{ m.short }}</nav>
-    <h1>{{ m.name }}</h1>
-    <p>{{ m.intro }}</p>
-    <p style="font:18px var(--groove)">Served: {{ m.served }}</p>
-    <div class="menu-tabs" aria-label="Menus">
-      {% for o in menus %}<a href="/menu/{{ o.slug }}/"{% if o.slug == m.slug %} aria-current="page"{% endif %}>{{ o.short }}</a>{% endfor %}
+    <div class="copy">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/menu/">Menus</a> / {{ m.short }}</nav>
+      <h1>{{ m.name }}</h1>
+      <p>{{ m.intro }}</p>
+      <p style="font-weight:700">Served: {{ m.served }}</p>
+      <div class="menu-tabs" aria-label="Menus">
+        {% for o in menus %}<a href="/menu/{{ o.slug }}/"{% if o.slug == m.slug %} aria-current="page"{% endif %}>{{ o.short }}</a>{% endfor %}
+      </div>
     </div>
+    <div class="arch hero-img"><img src="{{ ph(m.hero, 880, 720) }}" alt="{{ alt(m.hero) }}" width="440" height="360" fetchpriority="high"></div>
   </div>
 </section>
 <nav class="menu-bar" aria-label="Sections in this menu">
@@ -26,6 +28,7 @@
   </div>
   <div class="menu-layout">
     <div>
+      {% set nb = m.breaks|length %}
       {% for s in m.sections %}
       <section class="menu-section" id="{{ s.id }}" aria-labelledby="{{ s.id }}-h">
         <h2 id="{{ s.id }}-h">{{ s.name }}</h2>
@@ -33,24 +36,29 @@
         <ul class="items">
           {% for i in s['items'] %}
           <li class="item" data-tags="{{ (i.diet or [])|join(' ') }} {{ (i.a or [])|join(' ') }}">
-            <div class="item-top"><h3>{{ i.n }}</h3>{% if i.pt or i.p %}<span class="price">{% if i.pt %}{{ i.pt }}{% else %}£{{ i.p }}{% endif %}</span>{% endif %}</div>
-            {% if i.d %}<p>{{ i.d }}</p>{% endif %}
-            {% if i.diet or i.a or i.tag %}<div class="badges">
-              {% if i.tag %}<span class="badge tag">{{ i.tag }}</span>{% endif %}
-              {% for d in i.diet or [] %}<span class="badge diet" title="{{ legend.diet[d] }}">{{ legend.diet[d] }}</span>{% endfor %}
-              {% for a in i.a or [] %}<span class="badge" title="Contains {{ legend.allergens[a]|lower }}">Contains {{ legend.allergens[a]|lower }}</span>{% endfor %}
-            </div>{% endif %}
-            {% if i.cc %}<div class="cc" aria-label="Climate Count compared with the meat version">
-              <span>Water <b>{{ i.cc[0] }}</b></span><span>Emissions <b>{{ i.cc[1] }}</b></span><span>Trees <b>{{ i.cc[2] }}</b></span><span>Biodiversity harm <b>{{ i.cc[3] }}</b></span><span>Animals <b>{{ i.cc[4] }}</b></span>
-            </div>{% endif %}
+            {% if i.img %}<div class="thumb"><img src="{{ ph(i.img, 240, 240) }}" alt="{{ i.n }}" loading="lazy" width="112" height="112"></div>{% endif %}
+            <div class="body">
+              <div class="item-top"><h3>{{ i.n }}</h3>{% if i.pt or i.p %}<span class="price">{% if i.pt %}{{ i.pt }}{% else %}£{{ i.p }}{% endif %}</span>{% endif %}</div>
+              {% if i.d %}<p>{{ i.d }}</p>{% endif %}
+              {% if i.diet or i.a or i.tag %}<div class="badges">
+                {% if i.tag %}<span class="badge tag">{{ i.tag }}</span>{% endif %}
+                {% for d in i.diet or [] %}<span class="badge diet">{{ legend.diet[d] }}</span>{% endfor %}
+                {% for a in i.a or [] %}<span class="badge">Contains {{ legend.allergens[a]|lower }}</span>{% endfor %}
+              </div>{% endif %}
+              {% if i.cc %}<div class="cc" aria-label="Climate Count compared with the meat version">
+                <span>Water <b>{{ i.cc[0] }}</b></span><span>Emissions <b>{{ i.cc[1] }}</b></span><span>Trees <b>{{ i.cc[2] }}</b></span><span>Biodiversity harm <b>{{ i.cc[3] }}</b></span><span>Animals <b>{{ i.cc[4] }}</b></span>
+              </div>{% endif %}
+            </div>
           </li>
           {% endfor %}
         </ul>
       </section>
+      {% set bi = (loop.index // 2) - 1 %}
+      {% if loop.index is even and not loop.last and bi < nb %}<div class="ph menu-break"><img src="{{ ph(m.breaks[bi], 1400, 720) }}" alt="{{ alt(m.breaks[bi]) }}" loading="lazy"></div>{% endif %}
       {% endfor %}
     </div>
     <aside class="side">
-      <div class="arch"><img src="{{ img(m.photo, 680, 840) }}" alt="{{ m.photo_alt }}" loading="lazy" width="340" height="420"></div>
+      <div class="arch"><img src="{{ ph(m.breaks[0] if m.breaks else m.hero, 680, 840) }}" alt="{{ alt(m.breaks[0] if m.breaks else m.hero) }}" loading="lazy" width="340" height="420"></div>
       <a class="btn btn-pink" href="{{ site.book_url }}">Book a table</a>
       <div class="side-box">
         <h2>Allergies &amp; notes</h2>
@@ -65,5 +73,5 @@
     </aside>
   </div>
 </div>
-<div style="height:80px"></div>
+<div class="strip" role="list" aria-label="More from Love Shack" style="margin-top:64px;padding-bottom:80px">{% for k in ['tacos','karaage','spread','rum','frenchtoast','caesar','bowl','toffee'] %}<figure role="listitem"><img src="{{ ph(k, 680, 840) }}" alt="{{ alt(k) }}" loading="lazy" width="340" height="420"></figure>{% endfor %}</div>
 {% endblock %}

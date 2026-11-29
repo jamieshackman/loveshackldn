@@ -1,33 +1,41 @@
 {% extends "base.html" %}
 {% block main %}
 <section class="hero">
-  <div class="hero-rings" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow">Vegan restaurant &amp; cocktail bar · Cambridge Heath, E2</p>
       <h1>Fungi, cocktails &amp; candlelight under the arches</h1>
       <p class="lead">A 100% vegan restaurant, cocktail bar and events space in three Victorian railway arches, halfway between Bethnal Green and Hackney. Come for the mushroom wings, stay for the pickle backs.</p>
       <div class="ctas">
-        <a class="btn btn-navy" href="{{ site.book_url }}">Book a table</a>
+        <a class="btn btn-ink" href="{{ site.book_url }}">Book a table</a>
         <a class="btn btn-ghost" href="/menu/">See the menus</a>
       </div>
     </div>
-    <div class="arch hero-photo"><img src="{{ img('f623b9_cb9e94dfe6e34594b2103466cff240d6~mv2.jpg', 880, 1160) }}" alt="A colourful vegan salad in a blue bowl on patterned tiles at Love Shack" width="440" height="580" fetchpriority="high"></div>
+    <div class="hero-photos">
+      <div class="arch a1"><img src="{{ ph('wings', 900, 1100) }}" alt="{{ alt('wings') }}" width="450" height="550" fetchpriority="high"></div>
+      <div class="arch a2"><img src="{{ ph('cocktail', 500, 600) }}" alt="{{ alt('cocktail') }}" width="250" height="300"></div>
+    </div>
   </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><span>100% VEGAN ✺ DOG FRIENDLY ✺ MUSHROOM MONDAYS ✺ PICKLE BACKS ✺ WEEKEND BRUNCH ✺ COCKTAILS TILL LATE ✺ CAMBRIDGE HEATH E2 ✺ 100% VEGAN ✺ DOG FRIENDLY ✺ MUSHROOM MONDAYS</span></div>
 
+<div class="strip" role="list" aria-label="Food and drink at Love Shack">
+  {% for k in ['karaage','tacos','spread','rum','caesar','frenchtoast','cabbage','bowl','toffee','salad','english','burger'] %}
+  <figure role="listitem"><img src="{{ ph(k, 680, 840) }}" alt="{{ alt(k) }}" loading="lazy" width="340" height="420"></figure>
+  {% endfor %}
+</div>
+
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <h2 class="pink">Eat. Drink. Groove.</h2>
+      <h2>Eat. Drink. <span class="accent">Groove.</span></h2>
       <a class="btn btn-pink" href="{{ site.book_url }}">Book a table</a>
     </div>
     <div class="grid">
       {% for m in menus %}
       <a class="card-link" href="/menu/{{ m.slug }}/">
-        <div class="arch"><img src="{{ img(m.photo, 600, 800) }}" alt="{{ m.photo_alt }}" loading="lazy" width="300" height="400"></div>
+        <div class="ph"><img src="{{ ph(m.hero, 600, 800) }}" alt="{{ alt(m.hero) }}" loading="lazy" width="300" height="400"></div>
         <div class="cap">{{ m.name }}</div>
         <div class="sub">{{ m.served }}</div>
       </a>
@@ -36,82 +44,92 @@
   </div>
 </section>
 
-<section class="section bg-navy">
+<section class="section bg-ink">
   <div class="wrap">
-    <div class="section-head"><h2 class="mustard">Fan faves</h2><a class="btn btn-cream" href="/menu/evening/">Full evening menu</a></div>
+    <div class="section-head"><h2>Fan <span class="mustard">faves</span></h2><a class="btn btn-pink" href="/menu/evening/">Full evening menu</a></div>
     <div class="grid">
       {% for f in faves %}
       <article>
-        <div class="arch" style="height:340px;background:var(--orange)"><img src="{{ img(f.photo, 600, 680) }}" alt="{{ f.alt }}" loading="lazy" width="300" height="340"></div>
-        <h3 style="font-size:24px;margin:16px 0 4px">{{ f.n }} <span class="mustard">£{{ f.p }}</span></h3>
-        <p style="margin:0;opacity:.9">{{ f.d }}</p>
+        <div class="arch" style="height:360px"><img src="{{ ph(f.img, 600, 720) }}" alt="{{ alt(f.img) }}" loading="lazy" width="300" height="360"></div>
+        <h3 style="font-size:22px;margin:16px 0 4px">{{ f.n }} <span class="mustard">£{{ f.p }}</span></h3>
+        <p style="margin:0;opacity:.85">{{ f.d }}</p>
       </article>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="section bg-pink">
+<section class="section bg-orange">
   <div class="wrap feature">
     <div class="sticker" aria-hidden="true">25%<small>OFF</small></div>
-    <div style="flex:1 1 420px">
+    <div style="flex:1 1 380px">
       <h2>Mushroom Mondays</h2>
-      <p style="font-size:20px;max-width:620px">25% off our mushroom dishes every Monday night. It's bookings only, so grab your table.</p>
-      <a class="btn btn-cream" href="{{ site.book_url }}">Book Monday</a>
+      <p style="font-size:20px;max-width:560px">25% off our mushroom dishes every Monday night. It's bookings only, so grab your table.</p>
+      <a class="btn btn-ink" href="{{ site.book_url }}">Book Monday</a>
     </div>
+    <div class="arch" style="flex:0 1 340px;height:400px"><img src="{{ ph('mushrooms', 680, 800) }}" alt="{{ alt('mushrooms') }}" loading="lazy"></div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px">
-    <a class="panel bg-navy" href="{{ site.events_url }}">
-      <span class="eyebrow mustard">What's on</span>
-      <span class="t">Gigs, parties &amp; nights out</span>
-      <span>From mushroom talks to raves. See the calendar and grab tickets.</span>
-      <span class="go">See what's on →</span>
+    <a class="panel bg-ink" href="{{ site.events_url }}">
+      <div class="ph"><img src="{{ ph('rum', 900, 560) }}" alt="{{ alt('rum') }}" loading="lazy"></div>
+      <div class="pbody"><span class="eyebrow mustard">What's on</span><span class="t">Gigs, parties &amp; nights out</span><span>From mushroom talks to raves. See the calendar and grab tickets.</span><span class="go">See what's on →</span></div>
     </a>
-    <a class="panel bg-mustard" href="/venue-hire/">
-      <span class="eyebrow">Venue hire</span>
-      <span class="t">Birthdays, kids' parties &amp; private hire</span>
-      <span>Three exposed-brick arches, a cocktail bar and a kitchen, all yours.</span>
-      <span class="go">Plan your event →</span>
+    <a class="panel bg-orange" href="/venue-hire/">
+      <div class="ph"><img src="{{ ph('cocktail', 900, 560) }}" alt="{{ alt('cocktail') }}" loading="lazy"></div>
+      <div class="pbody"><span class="eyebrow">Venue hire</span><span class="t">Birthdays, kids' parties &amp; private hire</span><span>Three exposed-brick arches, a cocktail bar and a kitchen, all yours.</span><span class="go">Plan your event →</span></div>
     </a>
   </div>
 </section>
 
-<section class="section bg-orange" style="position:relative;overflow:hidden">
+<section class="section bg-tint">
   <div class="wrap feature">
-    <div style="flex:1 1 460px">
+    <div class="ph" style="flex:0 1 420px;height:460px"><img src="{{ ph('cabbage', 840, 920) }}" alt="{{ alt('cabbage') }}" loading="lazy"></div>
+    <div style="flex:1 1 420px">
       <p class="eyebrow">The Climate Count</p>
       <h2>Like a calorie count, but for the planet</h2>
-      <p style="font-size:19px;max-width:620px">Every dish on our menu shows how much water, emissions and biodiversity harm it saves compared with the meat version. Our Lion's Mane steak uses 99% less water than a beef steak.</p>
-      <a class="btn btn-navy" href="/impact/">How we count it</a>
+      <p style="font-size:19px;max-width:600px">Every dish on our menu shows how much water, emissions and biodiversity harm it saves compared with the meat version. Our Lion's Mane steak uses 99% less water than a beef steak.</p>
+      <dl class="grid" style="margin:28px 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+        <div><dt class="display accent" style="font-size:48px">-99%</dt><dd style="margin:0">water vs beef steak</dd></div>
+        <div><dt class="display accent" style="font-size:48px">-93%</dt><dd style="margin:0">emissions vs beef steak</dd></div>
+        <div><dt class="display accent" style="font-size:48px">0</dt><dd style="margin:0">trees cut down, ever</dd></div>
+        <div><dt class="display accent" style="font-size:48px">None</dt><dd style="margin:0">animals harmed. Duh.</dd></div>
+      </dl>
+      <a class="btn btn-ink" href="/impact/">How we count it</a>
     </div>
-    <dl class="grid" style="flex:1 1 380px;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))">
-      <div><dt class="display" style="font-size:56px">-99%</dt><dd style="margin:0">water vs beef steak</dd></div>
-      <div><dt class="display" style="font-size:56px">-93%</dt><dd style="margin:0">emissions vs beef steak</dd></div>
-      <div><dt class="display" style="font-size:56px">0</dt><dd style="margin:0">trees cut down, ever</dd></div>
-      <div><dt class="display" style="font-size:56px">None</dt><dd style="margin:0">animals harmed. Duh.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="section bg-navy" id="hours">
-  <div class="wrap">
-    <h2 class="mustard" style="margin-bottom:36px">Opening hours</h2>
-    {% include "_hours.html" %}
-    <p style="margin-top:36px"><a class="btn btn-cream" href="{{ site.maps_url }}">Get directions</a></p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><h2 class="pink">Good to know</h2><a class="btn btn-ghost" href="/faq/">All FAQs</a></div>
-    <div class="faq">
-      {% for f in faqs[:6] %}
-      <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
-      {% endfor %}
+    <div class="section-head"><h2>Under the <span class="accent">arches</span></h2><a class="btn btn-ghost" href="/about/">Our story</a></div>
+    <div class="mosaic">
+      {% for k in ['tacos','frenchtoast','caesar','rum','bowl','spread'] %}<div class="ph"><img src="{{ ph(k, 900, 700) }}" alt="{{ alt(k) }}" loading="lazy"></div>{% endfor %}
     </div>
+  </div>
+</section>
+
+<section class="section bg-ink" id="hours">
+  <div class="wrap">
+    <h2 style="margin-bottom:36px">Opening <span class="mustard">hours</span></h2>
+    {% include "_hours.html" %}
+    <p style="margin-top:36px"><a class="btn btn-pink" href="{{ site.maps_url }}">Get directions</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <div class="section-head"><h2>Good to know</h2><a class="btn btn-ghost" href="/faq/">All FAQs</a></div>
+      <div class="faq">
+        {% for f in faqs[:6] %}
+        <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="side-photos"><div class="arch"><img src="{{ ph('english', 840, 920) }}" alt="{{ alt('english') }}" loading="lazy"></div></div>
   </div>
 </section>
 {% endblock %}

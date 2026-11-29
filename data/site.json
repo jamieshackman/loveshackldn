@@ -3,7 +3,13 @@
   "url": "https://www.loveshackldn.com",
   "tagline": "Fungi-fanatical vegan restaurant & cocktail bar",
   "description": "Love Shack is a 100% vegan restaurant, cocktail bar and events space in three Victorian railway arches in Cambridge Heath, East London, cooking fun stuff with functional mushrooms.",
-  "address": {"street": "Arch 298–299, Cambridge Heath Road", "locality": "London", "postcode": "E2 9HA", "country": "GB", "area": "Cambridge Heath, between Bethnal Green and Hackney"},
+  "address": {
+    "street": "Arch 298–299, Cambridge Heath Road",
+    "locality": "London",
+    "postcode": "E2 9HA",
+    "country": "GB",
+    "area": "Cambridge Heath, between Bethnal Green and Hackney"
+  },
   "maps_url": "https://www.google.com/maps/search/?api=1&query=Love+Shack+Arch+298+Cambridge+Heath+Road+London+E2+9HA",
   "phone": "07717 756709",
   "phone_intl": "+447717756709",
@@ -23,19 +29,150 @@
   "img_base": "https://static.wixstatic.com/media/",
   "hours": {
     "venue": [
-      {"days": ["Mo"], "label": "Monday", "open": "18:00", "close": "22:30"},
-      {"days": ["Tu"], "label": "Tuesday", "open": "18:00", "close": "22:30"},
-      {"days": ["We"], "label": "Wednesday", "open": "12:00", "close": "23:00"},
-      {"days": ["Th"], "label": "Thursday", "open": "12:00", "close": "00:00"},
-      {"days": ["Fr"], "label": "Friday", "open": "12:00", "close": "03:00"},
-      {"days": ["Sa"], "label": "Saturday", "open": "11:00", "close": "02:30"},
-      {"days": ["Su"], "label": "Sunday", "open": "11:00", "close": "22:00"}
+      {
+        "days": [
+          "Mo"
+        ],
+        "label": "Monday",
+        "open": "18:00",
+        "close": "22:30"
+      },
+      {
+        "days": [
+          "Tu"
+        ],
+        "label": "Tuesday",
+        "open": "18:00",
+        "close": "22:30"
+      },
+      {
+        "days": [
+          "We"
+        ],
+        "label": "Wednesday",
+        "open": "12:00",
+        "close": "23:00"
+      },
+      {
+        "days": [
+          "Th"
+        ],
+        "label": "Thursday",
+        "open": "12:00",
+        "close": "00:00"
+      },
+      {
+        "days": [
+          "Fr"
+        ],
+        "label": "Friday",
+        "open": "12:00",
+        "close": "03:00"
+      },
+      {
+        "days": [
+          "Sa"
+        ],
+        "label": "Saturday",
+        "open": "11:00",
+        "close": "02:30"
+      },
+      {
+        "days": [
+          "Su"
+        ],
+        "label": "Sunday",
+        "open": "11:00",
+        "close": "22:00"
+      }
     ],
     "food": [
-      {"label": "Weekday lunch", "when": "Wed–Fri", "time": "12:00–15:00", "menu": "lunch"},
-      {"label": "Weekend brunch", "when": "Sat–Sun", "time": "11:00–15:00", "menu": "brunch"},
-      {"label": "Dinner", "when": "Mon–Fri", "time": "18:00–21:00", "menu": "evening"},
-      {"label": "Dinner", "when": "Sat–Sun", "time": "17:00–21:45", "menu": "evening"}
+      {
+        "label": "Weekday lunch",
+        "when": "Wed–Fri",
+        "time": "12:00–15:00",
+        "menu": "lunch"
+      },
+      {
+        "label": "Weekend brunch",
+        "when": "Sat–Sun",
+        "time": "11:00–15:00",
+        "menu": "brunch"
+      },
+      {
+        "label": "Dinner",
+        "when": "Mon–Fri",
+        "time": "18:00–21:00",
+        "menu": "evening"
+      },
+      {
+        "label": "Dinner",
+        "when": "Sat–Sun",
+        "time": "17:00–21:45",
+        "menu": "evening"
+      }
+    ]
+  },
+  "photos": {
+    "wings": [
+      "f623b9_585fbe7801b9463e995b4c20d8f8becb~mv2.jpg",
+      "Crispy oyster mushroom wings with a cocktail"
+    ],
+    "karaage": [
+      "f623b9_1856cf01a1a44c5cb8d85dd8cc692e29~mv2.jpg",
+      "Tofu karaage with smacked cucumber and chilli"
+    ],
+    "mushrooms": [
+      "f623b9_2798cf363b704a5eb33709afc0c29de9~mv2.jpg",
+      "Seared wild mushrooms with pea shoots"
+    ],
+    "toffee": [
+      "f623b9_3e206b60bc024655b682af1cb745e481~mv2.jpg",
+      "Sticky toffee pudding with vanilla ice cream"
+    ],
+    "salad": [
+      "f623b9_cb9e94dfe6e34594b2103466cff240d6~mv2.jpg",
+      "A colourful salad in a blue bowl on patterned tiles"
+    ],
+    "cabbage": [
+      "f623b9_bbd7e9bb0caa4636968368c38f25889d~mv2.jpg",
+      "Hispi cabbage with mushrooms in a golden broth"
+    ],
+    "cocktail": [
+      "f623b9_5634c25152b449ecab380b1fdb5c34b1~mv2.jpg",
+      "A raspberry cocktail at the bar under the brick arches"
+    ],
+    "tacos": [
+      "f623b9_1d3b78abb7b14144828e9af1a2966a6e~mv2.jpg",
+      "Loaded tacos and a cocktail on a tiled table"
+    ],
+    "spread": [
+      "f623b9_8db947c5320844ebb93ad022bb1cf6b7~mv2.jpg",
+      "A vegan brunch spread with a Bloody Mary"
+    ],
+    "caesar": [
+      "f623b9_1ca473388917456682dbb58685409a8a~mv2.jpg",
+      "King oyster mushroom Caesar salad with a cocktail"
+    ],
+    "rum": [
+      "f623b9_4c289224a85445c49272a2ce49a4247b~mv2.jpg",
+      "A rum cocktail with cinnamon and mint on the bar"
+    ],
+    "bowl": [
+      "f623b9_fcafb5cb88524d1bbeec582b8aea1454~mv2.jpg",
+      "A bowl of tofu, shiitake and radish eaten with chopsticks"
+    ],
+    "frenchtoast": [
+      "f623b9_bb48c7439f10457ebe56c05278cbc0da~mv2.jpg",
+      "Caramelised French toast with pear and berries"
+    ],
+    "english": [
+      "f623b9_da70141e8b934247a5b613cb08c12571~mv2.jpg",
+      "The Whole Lotta Love vegan full English"
+    ],
+    "burger": [
+      "f623b9_2b38d7f65000463680d99695eae87849~mv2.jpg",
+      "A loaded burger in a glossy brioche bun"
     ]
   }
 }

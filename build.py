@@ -28,6 +28,17 @@ def img(file_id, w=1200, h=800):
     return f"{site['img_base']}{file_id}/v1/fill/w_{w},h_{h},al_c,q_80,enc_auto/{slug(file_id.split('~')[0])}.jpg"
 
 
+P = site["photos"]
+
+
+def ph(key, w=900, h=900):
+    return img(P[key][0], w, h)
+
+
+def alt(key):
+    return P[key][1]
+
+
 def img_raw(url):
     return url
 
@@ -37,7 +48,7 @@ for m in menus:
         s["id"] = slug(s["name"])
 
 env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]))
-env.globals.update(site=site, menus=menus, legend=legend, img=img, img_raw=img_raw, build_id=BUILD_ID, year=datetime.date.today().year)
+env.globals.update(ph=ph, alt=alt, P=P, site=site, menus=menus, legend=legend, img=img, img_raw=img_raw, build_id=BUILD_ID, year=datetime.date.today().year)
 
 # ---------- structured data ----------
 DAYMAP = {"Mo": "Monday", "Tu": "Tuesday", "We": "Wednesday", "Th": "Thursday", "Fr": "Friday", "Sa": "Saturday", "Su": "Sunday"}
@@ -121,9 +132,9 @@ def write(path, tpl, **ctx):
         pages.append(path)
 
 
-def page(path, h1, title, description, body, section=None, lead=None, ctas=None, extra_ld=None):
+def page(path, h1, title, description, body, section=None, lead=None, ctas=None, extra_ld=None, hero_img=None, strip=None):
     ld = [crumbs((h1, path))] + (extra_ld or [])
-    write(path, "page.html", h1=h1, title=title, description=description, body=body, section=section, lead=lead, ctas=ctas, jsonld=ld)
+    write(path, "page.html", h1=h1, title=title, description=description, body=body, section=section, lead=lead, ctas=ctas, jsonld=ld, hero_img=hero_img, strip=strip, og_image=P[hero_img][0] if hero_img else None)
 
 
 if DIST.exists():
@@ -132,11 +143,7 @@ shutil.copytree(ROOT / "static", DIST)
 
 # ---------- home ----------
 by_name = {i["n"]: i for m in menus for s in m["sections"] for i in s["items"]}
-faves = [
-    dict(by_name["Tofu Karaage"], photo="f623b9_1856cf01a1a44c5cb8d85dd8cc692e29~mv2.jpg", alt="Tofu karaage with smacked cucumber and chilli"),
-    dict(by_name["Mushrooms on Toast"], photo="f623b9_2798cf363b704a5eb33709afc0c29de9~mv2.jpg", alt="Seared wild mushrooms with pea shoots"),
-    dict(by_name["Sticky Toffee Pudding"], photo="f623b9_3e206b60bc024655b682af1cb745e481~mv2.jpg", alt="Sticky toffee pudding with vanilla ice cream"),
-]
+faves = [by_name[n] for n in ["Crispy Oyster Mushroom Wings", "Tofu Karaage", "Mushrooms on Toast", "Sticky Toffee Pudding"]]
 website_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Love Shack", "url": site["url"] + "/", "publisher": {"@id": ORG_ID}}
 write("/", "home.html", title="Love Shack | Vegan Restaurant & Cocktail Bar, Cambridge Heath, East London",
       description="100% vegan restaurant, cocktail bar and events space in railway arches at Cambridge Heath, E2. Mushroom wings, weekend brunch, pickle backs and Mushroom Mondays. Book a table.",
@@ -144,20 +151,20 @@ write("/", "home.html", title="Love Shack | Vegan Restaurant & Cocktail Bar, Cam
 
 # ---------- menus ----------
 hub = "".join(
-    f'<a class="card-link" href="/menu/{m["slug"]}/"><div class="arch" style="height:380px"><img src="{img(m["photo"], 600, 760)}" alt="{html.escape(m["photo_alt"])}" loading="lazy"></div>'
-    f'<h2 class="cap" style="font-family:var(--groove)">{m["name"]}</h2><p class="sub" style="margin:4px 0 0">{m["served"]}</p><p style="margin:8px 0 0">{html.escape(m["description"])}</p></a>'
+    f'<a class="card-link" href="/menu/{m["slug"]}/"><div class="ph" style="height:380px"><img src="{ph(m["hero"], 600, 760)}" alt="{html.escape(alt(m["hero"]))}" loading="lazy"></div>'
+    f'<h2 class="cap">{m["name"]}</h2><p class="sub" style="margin:4px 0 0">{m["served"]}</p><p style="margin:8px 0 0">{html.escape(m["description"])}</p></a>'
     for m in menus)
 page("/menu/", "Food & Drink", "Vegan Menus: Dinner, Brunch, Lunch & Cocktails | Love Shack",
      "All Love Shack menus in one place: vegan evening menu, weekend brunch, Sri Lankan weekday lunch, cocktails and drinks. Cambridge Heath, East London.",
      f'<div class="grid">{hub}</div><p style="margin-top:48px;max-width:720px">Everything we serve is 100% vegan. Dishes are labelled for gluten, nuts, soy, sesame, mustard and coconut, and you can filter each menu. Please tell us about any allergies before you order.</p>',
-     section="menu", lead="Fungi-fanatical food, pickled concoctions and cocktails, all 100% vegan.", ctas=[("Book a table", site["book_url"], "btn-navy")])
+     section="menu", lead="Fungi-fanatical food, pickled concoctions and cocktails, all 100% vegan.", ctas=[("Book a table", site["book_url"], "btn-ink")], hero_img="tacos", strip=["karaage", "spread", "rum", "frenchtoast", "caesar", "bowl", "toffee", "cabbage"])
 for m in menus:
-    write(f"/menu/{m['slug']}/", "menu.html", m=m, section="menu", og_image=m["photo"],
+    write(f"/menu/{m['slug']}/", "menu.html", m=m, section="menu", og_image=P[m["hero"]][0],
           title=f"{m['title']} | Love Shack, Cambridge Heath E2", description=m["description"],
           jsonld=[menu_ld(m), crumbs(("Menus", "/menu/"), (m["short"], f"/menu/{m['slug']}/"))])
 
 # ---------- content pages ----------
-about = f"""<div class="prose">
+about = f"""<div class="split"><div class="prose">
 <p>Love Shack is a vegan restaurant, cocktail bar and events space in three exposed-brick Victorian railway arches at Cambridge Heath, between Bethnal Green and Hackney. The name is a playful nod to the B-52's (only partly intentional, honest).</p>
 <p>We wanted to build a place of peace, love and community for everyone, vegan or not, where chefs, baristas and mixologists could make really good things and where the events could range from mushroom talks to raves.</p>
 <h2>A pop-up that stayed up</h2>
@@ -171,10 +178,10 @@ about = f"""<div class="prose">
 <h2>Want to get involved?</h2>
 <p>We're always open to conversations with people who want to invest in or partner with Love Shack. Email <a href="mailto:{site['emails']['hello']}">{site['emails']['hello']}</a>.</p>
 <p style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-pink" href="{site['book_url']}">Book a table</a><a class="btn btn-ghost" href="/suppliers/">Meet our suppliers</a></p>
-</div>"""
+</div><div class="side-photos"><div class="arch"><img src="{ph('rum', 840, 920)}" alt="{alt('rum')}" loading="lazy"></div><div class="ph"><img src="{ph('tacos', 840, 520)}" alt="{alt('tacos')}" loading="lazy"></div></div></div>"""
 page("/about/", "About Love Shack", "About Love Shack | Vegan Restaurant in Railway Arches, Hackney & Bethnal Green",
      "The story of Love Shack: a former car garage in Cambridge Heath turned into a 100% vegan restaurant, cocktail bar and events space. Our mission and values.",
-     about, section="about", lead="A former car garage turned fungi-fanatical vegan restaurant, cocktail bar and events space.")
+     about, section="about", lead="A former car garage turned fungi-fanatical vegan restaurant, cocktail bar and events space.", hero_img="cocktail", strip=["karaage", "spread", "caesar", "frenchtoast", "bowl", "english", "toffee", "salad"])
 
 cc_rows = "".join(f'<div style="background:#fff;border-radius:24px;padding:24px"><h3 style="font-size:22px;margin:0 0 6px">{c["label"]}</h3><p style="margin:0">{c["text"]}</p></div>' for c in legend["climate"]["icons"])
 impact = f"""<div class="prose"><p style="font-size:20px">{legend['climate']['intro']}</p>
@@ -195,9 +202,9 @@ impact = f"""<div class="prose"><p style="font-size:20px">{legend['climate']['in
 </div>"""
 page("/impact/", "Our Food Impact", "The Climate Count: Our Vegan Food's Environmental Impact | Love Shack",
      "Love Shack's Climate Count shows the water, emissions, deforestation and biodiversity saving of every vegan dish compared with its meat equivalent, backed by peer-reviewed research.",
-     impact, lead="You've seen a calorie count on a menu. This is a Climate Count.")
+     impact, lead="You've seen a calorie count on a menu. This is a Climate Count.", hero_img="cabbage", strip=["mushrooms", "salad", "bowl", "caesar", "karaage", "wings"])
 
-suppliers = """<div class="prose">
+suppliers = f"""<div class="split"><div class="prose">
 <p style="font-size:20px">We'd always rather work with suppliers who are smaller, artisanal and as local as possible.</p>
 <p>When we choose who to work with we look beyond the product. Is the business vegan? Where do the ingredients come from and how transparent is the supply chain? How is it packaged, delivered and produced? And does it fit who we are?</p>
 <h2>Some of the people behind your plate</h2>
@@ -213,10 +220,10 @@ suppliers = """<div class="prose">
 <p>Our cordyceps come from The Fungi Folk in Wales.</p>
 <h3>Friends and neighbours</h3>
 <p>Some of the first products we ever stocked came from friends' small businesses, and we still love championing them.</p>
-</div>"""
+</div><div class="side-photos"><div class="arch"><img src="{ph('bowl', 840, 920)}" alt="{alt('bowl')}" loading="lazy"></div><div class="ph"><img src="{ph('english', 840, 520)}" alt="{alt('english')}" loading="lazy"></div></div></div>"""
 page("/suppliers/", "Our Suppliers", "Our Suppliers | Small, Local & Vegan | Love Shack",
      "Love Shack works with small, artisanal, local suppliers: Club Cultured tempeh, Brick Lane tofu, Sanctuary Coffee, Jiddler's Tipple beer and more.",
-     suppliers, section="about", lead="Smaller, artisanal and as local as possible.")
+     suppliers, section="about", lead="Smaller, artisanal and as local as possible.", hero_img="salad")
 
 hire = f"""<div class="feature" style="align-items:flex-start">
 <div class="prose" style="flex:1 1 460px">
@@ -231,16 +238,16 @@ hire = f"""<div class="feature" style="align-items:flex-start">
 </ul>
 <p style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-pink" href="{site['hire_url']}">Check dates &amp; enquire</a><a class="btn btn-ghost" href="mailto:{site['emails']['hire']}">Email Lonan about space hire</a></p>
 </div>
-<div class="arch" style="flex:0 1 400px;height:520px"><img src="{img('f623b9_5634c25152b449ecab380b1fdb5c34b1~mv2.jpg', 800, 1040)}" alt="A cocktail at the bar under Love Shack's brick arches and fairy lights" loading="lazy"></div>
+<div class="arch" style="flex:0 1 400px;height:520px"><img src="{ph('tacos', 800, 1040)}" alt="{alt('tacos')}" loading="lazy"></div>
 </div>"""
 page("/venue-hire/", "Venue Hire", "Venue Hire East London | Private Hire & Party Venue in Railway Arches | Love Shack",
      "Hire Love Shack for birthdays, kids' parties, private hire and events: three Victorian railway arches with a cocktail bar and 100% vegan kitchen in Cambridge Heath, E2.",
      hire, section="hire", lead="Three arches, a cocktail bar and a vegan kitchen. Your party.",
-     ctas=[("Check dates & enquire", site["hire_url"], "btn-navy"), ("What's on", site["events_url"], "btn-ghost")])
+     ctas=[("Check dates & enquire", site["hire_url"], "btn-ink"), ("What's on", site["events_url"], "btn-ghost")], hero_img="cocktail", strip=["rum", "spread", "karaage", "caesar", "wings", "frenchtoast", "toffee", "burger"])
 
 E = site["emails"]
 contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px">
-<div><h2 class="pink" style="font-size:40px;margin-bottom:16px">Say ahoy</h2>
+<div><h2 style="font-size:40px;margin-bottom:16px">Say <span class="accent">ahoy</span></h2>
 <dl style="margin:0;display:grid;gap:12px">
 <div><dt class="groove">General</dt><dd style="margin:0"><a href="mailto:{E['hello']}">{E['hello']}</a> · <a href="tel:{site['phone_intl']}">{site['phone']}</a></dd></div>
 <div><dt class="groove">Events &amp; big groups</dt><dd style="margin:0"><a href="mailto:{E['events']}">{E['events']}</a></dd></div>
@@ -256,20 +263,20 @@ contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,min
 <button class="btn btn-pink" type="submit">Send message</button>
 <p style="margin:0;font-size:14px">To book a table, please use <a href="{site['book_url']}">OpenTable</a>.</p>
 </form></div>
-<div id="hours" class="bg-navy" style="margin-top:72px;border-radius:40px;padding:48px">
-<h2 class="mustard" style="font-size:44px;margin-bottom:28px">Hours &amp; location</h2>
+<div id="hours" class="bg-ink" style="margin-top:72px;border-radius:24px;padding:clamp(24px,5vw,48px)">
+<h2 style="font-size:40px;margin-bottom:28px">Hours &amp; <span class="mustard">location</span></h2>
 {env.get_template('_hours.html').render()}
-<p style="margin-top:28px"><a class="btn btn-cream" href="{site['maps_url']}">Open in Google Maps</a></p></div>"""
+<p style="margin-top:28px"><a class="btn btn-pink" href="{site['maps_url']}">Open in Google Maps</a></p></div>"""
 page("/contact/", "Find Us", "Contact & Opening Hours | Love Shack, Cambridge Heath Road, London E2 9HA",
      "Find Love Shack at Arch 298–299, Cambridge Heath Road, London E2 9HA. Opening hours, food service times, phone, email and directions.",
-     contact, section="contact", lead=f"{site['address']['street']}, {site['address']['locality']} {site['address']['postcode']}. Halfway between Bethnal Green and Hackney.")
+     contact, section="contact", hero_img="rum", lead=f"{site['address']['street']}, {site['address']['locality']} {site['address']['postcode']}. Halfway between Bethnal Green and Hackney.")
 
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faqs]}
 faq_body = '<div class="faq" style="max-width:860px">' + "".join(f'<details><summary>{html.escape(f["q"])}</summary><p>{html.escape(f["a"])}</p></details>' for f in faqs) + "</div>" \
     + f'<p style="margin-top:40px">Still stuck? Email <a href="mailto:{E["hello"]}">{E["hello"]}</a> or call <a href="tel:{site["phone_intl"]}">{site["phone"]}</a>.</p>'
 page("/faq/", "FAQs", "FAQs: Bookings, Dogs, Allergies, Groups & More | Love Shack",
      "Answers to common questions about Love Shack: bookings, opening hours, dogs, gluten-free and allergies, large groups, cakes, payment and private hire.",
-     faq_body, lead="Everything you wanted to know, and a few things you didn't.", extra_ld=[faq_ld])
+     faq_body, lead="Everything you wanted to know, and a few things you didn't.", extra_ld=[faq_ld], hero_img="english", strip=["wings", "karaage", "spread", "rum", "tacos", "toffee"])
 
 page("/thanks/", "Thank you!", "Thanks | Love Shack", "Thanks for getting in touch with Love Shack.",
      '<p style="font-size:20px">Got it. We\'ll be in touch soon.</p><p><a class="btn btn-pink" href="/">Back home</a></p>')

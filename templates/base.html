@@ -12,16 +12,16 @@
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ site.url }}{{ path }}">
-<meta property="og:image" content="{{ img(og_image|default('f623b9_cb9e94dfe6e34594b2103466cff240d6~mv2.jpg'), 1200, 630) }}">
+<meta property="og:image" content="{{ img(og_image or 'f623b9_585fbe7801b9463e995b4c20d8f8becb~mv2.jpg', 1200, 630) }}">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#232D63">
+<meta name="theme-color" content="#FF5A1F">
 <link rel="icon" href="{{ img_raw(site.logo) }}">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://static.wixstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Righteous&family=Shrikhand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v={{ build_id }}">
 {% for block in jsonld %}<script type="application/ld+json">{{ block|tojson }}</script>
 {% endfor %}
@@ -30,7 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Love Shack home">Love Shack</a>
+    <a class="logo" href="/" aria-label="Love Shack home">Love <span>Shack</span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav" aria-label="Main">
       <a href="/menu/"{% if section == 'menu' %} aria-current="page"{% endif %}>Food &amp; Drink</a>
@@ -49,7 +49,7 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <p class="display" style="font-size:40px;margin:0 0 12px">Love Shack</p>
+        <p class="display" style="font-size:36px;margin:0 0 12px">Love Shack</p>
         <p style="margin:0">{{ site.address.street }}<br>{{ site.address.locality }} {{ site.address.postcode }}</p>
         <p><a href="mailto:{{ site.emails.hello }}">{{ site.emails.hello }}</a><br><a href="tel:{{ site.phone_intl }}">{{ site.phone }}</a></p>
       </div>

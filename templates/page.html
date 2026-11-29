@@ -1,13 +1,16 @@
 {% extends "base.html" %}
 {% block main %}
-<section class="page-hero">
-  <div class="hero-rings" aria-hidden="true"></div>
+<section class="page-hero{% if not hero_img %} no-img{% endif %}">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / {{ h1 }}</nav>
-    <h1>{{ h1 }}</h1>
-    {% if lead %}<p>{{ lead }}</p>{% endif %}
-    {% if ctas %}<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;position:relative">{% for c in ctas %}<a class="btn {{ c[2] }}" href="{{ c[1] }}">{{ c[0] }}</a>{% endfor %}</div>{% endif %}
+    <div class="copy">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / {{ h1 }}</nav>
+      <h1>{{ h1 }}</h1>
+      {% if lead %}<p>{{ lead }}</p>{% endif %}
+      {% if ctas %}<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">{% for c in ctas %}<a class="btn {{ c[2] }}" href="{{ c[1] }}">{{ c[0] }}</a>{% endfor %}</div>{% endif %}
+    </div>
+    {% if hero_img %}<div class="arch hero-img"><img src="{{ ph(hero_img, 880, 720) }}" alt="{{ alt(hero_img) }}" width="440" height="360" fetchpriority="high"></div>{% endif %}
   </div>
 </section>
 <div class="section"><div class="wrap">{{ body|safe }}</div></div>
+{% if strip %}<div class="strip" role="list" aria-label="Photos" style="padding-bottom:80px">{% for k in strip %}<figure role="listitem"><img src="{{ ph(k, 680, 840) }}" alt="{{ alt(k) }}" loading="lazy" width="340" height="420"></figure>{% endfor %}</div>{% endif %}
 {% endblock %}

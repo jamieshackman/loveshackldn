@@ -120,7 +120,8 @@
         "0",
         "-60%",
         "No chickens"
-       ]
+       ],
+       "img": "wings"
       },
       {
        "n": "Pani Puri",
@@ -157,7 +158,8 @@
         "0",
         "-60%",
         "No chickens"
-       ]
+       ],
+       "img": "caesar"
       },
       {
        "n": "Papas Arrugadas (Canarian Potatoes)",
@@ -192,7 +194,8 @@
         "0",
         "-60%",
         "No chickens"
-       ]
+       ],
+       "img": "karaage"
       },
       {
        "n": "Hispi Cabbage with Whipped Lemon Butter",
@@ -207,7 +210,8 @@
         "0",
         "-48%",
         "None"
-       ]
+       ],
+       "img": "cabbage"
       }
      ],
      "id": "smaller-stuff-sharers"
@@ -396,11 +400,18 @@
         "0",
         "-44%",
         "None"
-       ]
+       ],
+       "img": "toffee"
       }
      ],
      "id": "desserts"
     }
+   ],
+   "hero": "wings",
+   "breaks": [
+    "bowl",
+    "burger",
+    "tacos"
    ]
   },
   {
@@ -435,7 +446,8 @@
         "0",
         "-62%",
         "No pigs"
-       ]
+       ],
+       "img": "english"
       },
       {
        "n": "Mushrooms on Toast",
@@ -451,7 +463,8 @@
         "0",
         "-64%",
         "None"
-       ]
+       ],
+       "img": "mushrooms"
       },
       {
        "n": "French Toast",
@@ -467,7 +480,8 @@
         "0",
         "-50%",
         "None"
-       ]
+       ],
+       "img": "frenchtoast"
       },
       {
        "n": "Eggs Benedict",
@@ -532,6 +546,10 @@
      ],
      "id": "smaller-folk"
     }
+   ],
+   "hero": "spread",
+   "breaks": [
+    "spread"
    ]
   },
   {
@@ -668,6 +686,11 @@
      ],
      "id": "tasty-extras"
     }
+   ],
+   "hero": "salad",
+   "breaks": [
+    "salad",
+    "tacos"
    ]
   },
   {
@@ -1333,6 +1356,13 @@
      ],
      "id": "bar-snacks"
     }
+   ],
+   "hero": "rum",
+   "breaks": [
+    "rum",
+    "cocktail",
+    "tacos",
+    "caesar"
    ]
   }
  ]
