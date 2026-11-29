@@ -317,3 +317,5 @@ input,textarea{border:0;border-bottom:2px solid currentColor;background:transpar
 .chat-fab{font:700 14px var(--body);text-transform:uppercase;letter-spacing:.06em}
 .msg{border-radius:0}
 .crumbs{font:500 12px var(--body);text-transform:uppercase;letter-spacing:.08em}
+.vhero h1{max-width:18ch}
+.vtoggle{top:24px;bottom:auto}
