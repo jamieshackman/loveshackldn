@@ -39,6 +39,24 @@ def alt(key):
     return P[key][1]
 
 
+def collage(keys, cols=4):
+    """Span classes so a 4-column (desktop) / 2-column (mobile) grid fills every row exactly."""
+    n = len(keys)
+    cls = [""] * n
+    if n >= 3:
+        cls[0] = "big"
+    total = n + (3 if n >= 3 else 0)
+    wide = (cols - total % cols) % cols
+    order = list(range(3, n, 3)) + [j for j in range(1, n) if j % 3]
+    for j in order:
+        if not wide:
+            break
+        cls[j] = (cls[j] + " wide").strip(); wide -= 1
+    if (n + (3 if n >= 3 else 0)) % 2:  # mobile: 2 columns, wides collapse to 1
+        cls[-1] = (cls[-1] + " mwide").strip()
+    return list(zip(keys, cls))
+
+
 def img_raw(url):
     return url
 
@@ -48,7 +66,7 @@ for m in menus:
         s["id"] = slug(s["name"])
 
 env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]))
-env.globals.update(ph=ph, alt=alt, P=P, site=site, menus=menus, legend=legend, img=img, img_raw=img_raw, build_id=BUILD_ID, year=datetime.date.today().year)
+env.globals.update(collage=collage, ph=ph, alt=alt, P=P, site=site, menus=menus, legend=legend, img=img, img_raw=img_raw, build_id=BUILD_ID, year=datetime.date.today().year)
 
 # ---------- structured data ----------
 DAYMAP = {"Mo": "Monday", "Tu": "Tuesday", "We": "Wednesday", "Th": "Thursday", "Fr": "Friday", "Sa": "Saturday", "Su": "Sunday"}

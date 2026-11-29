@@ -12,5 +12,5 @@
   </div>
 </section>
 <div class="section"><div class="wrap">{{ body|safe }}</div></div>
-{% if strip %}<div class="strip" role="list" aria-label="Photos">{% for k in strip %}<figure role="listitem"><img src="{{ ph(k, 900, 900) }}" alt="{{ alt(k) }}" loading="lazy" width="340" height="420"></figure>{% endfor %}</div>{% endif %}
+{% if strip %}<div class="strip" role="list" aria-label="Photos">{% for k, cl in collage(strip) %}<figure role="listitem" class="{{ cl }}"><img src="{{ ph(k, 900, 900) }}" alt="{{ alt(k) }}" loading="lazy" width="340" height="420"></figure>{% endfor %}</div>{% endif %}
 {% endblock %}
