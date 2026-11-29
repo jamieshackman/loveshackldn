@@ -9,6 +9,20 @@
     });
   }
 
+  // Hero video: respect reduced motion + pause button
+  var hv = document.getElementById('hero-video');
+  var vt = document.querySelector('.vtoggle');
+  if (hv && vt) {
+    var playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+    var pauseIcon = vt.innerHTML;
+    function setPaused(p) {
+      if (p) { hv.pause(); vt.innerHTML = playIcon; vt.setAttribute('aria-label', 'Play background video'); vt.setAttribute('aria-pressed', 'true'); }
+      else { hv.play().catch(function () {}); vt.innerHTML = pauseIcon; vt.setAttribute('aria-label', 'Pause background video'); vt.setAttribute('aria-pressed', 'false'); }
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true);
+    vt.addEventListener('click', function () { setPaused(!hv.paused); });
+  }
+
   // Highlight today's hours
   var dayIdx = (new Date().getDay() + 6) % 7; // Mon=0
   document.querySelectorAll('[data-day="' + dayIdx + '"]').forEach(function (el) { el.classList.add('today'); });
