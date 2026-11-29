@@ -15,7 +15,7 @@
 <meta property="og:image" content="{{ img(og_image or 'f623b9_585fbe7801b9463e995b4c20d8f8becb~mv2.jpg', 1200, 630) }}">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2E6DB4">
+<meta name="theme-color" content="#1D4A85">
 <link rel="icon" href="{{ img_raw(site.logo) }}">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Love Shack home">Love <span>Shack</span></a>
+    <a class="logo" href="/" aria-label="Love Shack home"><span class="lsmark" role="img" aria-label="Love Shack logo"></span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav" aria-label="Main">
       <a href="/menu/"{% if section == 'menu' %} aria-current="page"{% endif %}>Food &amp; Drink</a>
@@ -85,7 +85,7 @@
         </div>
       </form>
     </div>
-    <p class="monogram" aria-hidden="true">[LS]</p>
+    <p class="monogram" aria-hidden="true"><span class="lsmark"></span></p>
     <div class="fine">
       <span>© {{ year }} Arrrrrrrgh Ltd, trading as Love Shack. 100% vegan, always.</span>
       <span><a href="/faq/">FAQs</a> · <a href="/contact/">Contact</a> · <a href="/llms.txt">For AI assistants</a></span>
@@ -98,7 +98,7 @@
   [ Ask us ]
 </button>
 <section id="chat" class="chat" role="dialog" aria-label="Love Shack help chat" hidden>
-  <div class="chat-head"><div><strong>Love Shack</strong><small>Quick answers, any time</small></div><button class="chat-close" aria-label="Close chat">×</button></div>
+  <div class="chat-head"><div><span class="lsmark" aria-hidden="true"></span><span><strong>Love Shack</strong><small>Quick answers, any time</small></span></div><button class="chat-close" aria-label="Close chat">×</button></div>
   <div class="chat-log" aria-live="polite"></div>
   <div class="chips">
     <button data-q="are you open now">Open now?</button>

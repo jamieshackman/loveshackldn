@@ -1,6 +1,6 @@
 /* Love Shack — bright orange + deep ocean blue, white text on colour. Archivo (expanded) + Instrument Sans. */
 :root{
-  --orange:#F05A1E;--orange-hi:#FF7A45;--orange-deep:#C2410C;--orange-tint:#FFE6D9;--ink:#2E6DB4;--ink-2:#3B7DC8;--text:#16304F;--peach:#FFD3BD;--paper:#FFF8F2;--white:#fff;
+  --orange:#F05A1E;--orange-hi:#FF7A45;--orange-deep:#C2410C;--orange-tint:#FFE6D9;--ink:#1D4A85;--ink-2:#285C9E;--text:#16304F;--peach:#FFD3BD;--paper:#FFF8F2;--white:#fff;
   --display:'Big Shoulders Display',Impact,sans-serif;--body:'Roboto Mono',ui-monospace,monospace;
   --wrap:1280px;--r:24px;
 }
@@ -319,3 +319,23 @@ input,textarea{border:0;border-bottom:2px solid currentColor;background:transpar
 .crumbs{font:500 12px var(--body);text-transform:uppercase;letter-spacing:.08em}
 .vhero h1{max-width:18ch}
 .vtoggle{top:24px;bottom:auto}
+
+/* logo (black PNG recoloured with a mask, so it can be white/orange/blue) */
+.lsmark{display:inline-block;aspect-ratio:3560/3283;background-color:currentColor;-webkit-mask:url("https://static.wixstatic.com/media/f623b9_06b2aa4b0d844ac3bfe4569d023cfd0d~mv2.png/v1/fit/w_800,h_800/logo.png") center/contain no-repeat;mask:url("https://static.wixstatic.com/media/f623b9_06b2aa4b0d844ac3bfe4569d023cfd0d~mv2.png/v1/fit/w_800,h_800/logo.png") center/contain no-repeat;flex:none}
+.logo{display:flex;align-items:center;gap:0;color:#fff}
+.logo .lsmark{height:56px}
+.site-header .wrap{min-height:80px}
+.menu-bar{top:80px}
+.wordmark{display:none}
+.vhero .hero-mark{position:absolute;right:clamp(16px,5vw,72px);bottom:clamp(40px,6vw,80px);z-index:1;height:clamp(160px,26vw,380px);color:#fff;opacity:.95}
+@media (max-width:800px){.vhero .hero-mark{position:relative;right:auto;bottom:auto;height:120px;display:block;margin:0 0 20px}}
+.page-hero .wrap{position:relative}
+.page-hero .stamp{position:absolute;top:28px;right:24px;height:96px;color:#fff;transform:rotate(-8deg);opacity:.9}
+.page-hero:not(.no-img) .stamp{right:calc(min(440px,40%) - 24px);top:auto;bottom:24px}
+@media (max-width:800px){.page-hero .stamp{display:none}}
+.monogram{display:flex;justify-content:center;margin:56px 0 0}
+.monogram .lsmark{height:clamp(200px,40vw,520px);color:#fff}
+.chat-head .lsmark{height:40px;color:#fff;margin-right:10px}
+.chat-head>div{display:flex;align-items:center}
+.sticker .lsmark{height:64px;color:#fff;margin-bottom:6px}
+.vhero .wrap{padding-bottom:80px}
