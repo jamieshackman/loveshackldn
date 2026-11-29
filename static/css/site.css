@@ -339,3 +339,4 @@ input,textarea{border:0;border-bottom:2px solid currentColor;background:transpar
 .chat-head>div{display:flex;align-items:center}
 .sticker .lsmark{height:64px;color:#fff;margin-bottom:6px}
 .vhero .wrap{padding-bottom:80px}
+.logo span.lsmark{color:#fff;height:62px}.logo:hover span.lsmark{color:var(--peach)}
