@@ -428,3 +428,4 @@ a:hover{color:var(--btn)}
 .msg.me{background:var(--btn)}
 .chat-form input{border-color:var(--btn)}
 .chat{border:3px solid var(--orange)}
+h1 .accent,h2 .accent,h1 .mustard,h2 .mustard,h2 .pink{color:inherit}
