@@ -52,7 +52,7 @@
       {% for f in faves %}
       <article>
         <div class="arch" style="height:360px"><img src="{{ ph(f.img, 600, 720) }}" alt="{{ alt(f.img) }}" loading="lazy" width="300" height="360"></div>
-        <h3 style="font-size:22px;margin:16px 0 4px">{{ f.n }} <span class="mustard">£{{ f.p }}</span></h3>
+        <h3 style="font-size:22px;margin:16px 0 4px">{{ f.n }}</h3>
         <p style="margin:0;opacity:.85">{{ f.d }}</p>
       </article>
       {% endfor %}
