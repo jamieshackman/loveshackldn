@@ -340,3 +340,91 @@ input,textarea{border:0;border-bottom:2px solid currentColor;background:transpar
 .sticker .lsmark{height:64px;color:#fff;margin-bottom:6px}
 .vhero .wrap{padding-bottom:80px}
 .logo span.lsmark{color:#fff;height:62px}.logo:hover span.lsmark{color:var(--peach)}
+
+/* ===== WHITE + ORANGE (Dec 2026): white site, orange headlines, buttons & blocks ===== */
+:root{--paper:#fff;--text:#2B2522;--btn:#CF4510;--ink:#F05A1E;--ink-2:#FF7A45}
+body{background:#fff;color:var(--text)}
+h1,h2,.display{color:var(--orange)}
+a:hover{color:var(--btn)}
+.accent,.pink,.mustard{color:var(--btn)}
+
+/* header */
+.site-header{background:#fff;color:var(--text);border-bottom:3px solid var(--orange)}
+.nav a{color:var(--text)}
+.nav a:hover,.nav a[aria-current=page]{color:var(--btn)}
+.logo span.lsmark,.logo .lsmark{color:var(--orange)}
+.logo:hover span.lsmark{color:var(--btn)}
+.nav-toggle{border-color:var(--orange);color:var(--btn)}
+@media (max-width:900px){.nav{background:#fff}.nav a{border-bottom-color:rgba(0,0,0,.08)}}
+
+/* buttons */
+.btn-pink,.btn-orange,.btn-navy,.btn-ink{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn-pink:hover,.btn-navy:hover,.btn-ink:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn-ghost{color:var(--btn);border-color:var(--btn)}
+.nav .btn-pink{color:#fff}
+
+/* former dark sections are white now */
+.bg-ink,.bg-navy,.bg-tint,.bg-mustard{background:#fff;color:var(--text)}
+.bg-ink .mustard,.bg-ink .accent{color:var(--btn)}
+#hours{border-top:3px solid var(--orange);border-bottom:3px solid var(--orange)}
+.hours h3{color:var(--btn)}
+.today{color:var(--btn);font-weight:700}
+
+/* orange blocks: solid bright orange with white text */
+.bg-orange,.bg-pink{background:var(--orange);color:#fff}
+.bg-orange h1,.bg-orange h2,.bg-orange .display,.bg-pink h2{color:#fff}
+.bg-orange .btn-ink,.bg-orange .btn-navy{background:#fff;color:var(--btn);border-color:#fff}
+.sticker{background:#fff;color:var(--orange)}
+.sticker small{color:var(--btn)}
+.marquee{background:var(--orange);color:#fff;font-weight:700}
+
+/* panels */
+.panel{border:3px solid var(--orange)}
+.panel.bg-ink .t{color:var(--orange)}
+.panel.bg-orange .t{color:#fff}
+
+/* page heroes: white, orange headline */
+.page-hero{background:#fff;color:var(--text);border-bottom:3px solid var(--orange)}
+.page-hero h1{color:var(--orange)}
+.page-hero a:hover{color:var(--btn)}
+.page-hero .stamp{color:var(--orange)}
+.page-hero .menu-tabs a{border-color:var(--btn);color:var(--btn)}
+.page-hero .menu-tabs a[aria-current=page]{background:var(--btn);color:#fff}
+
+/* video hero: neutral warm shade, not blue */
+.vhero{background:#2B2522}
+.vhero::after{background:linear-gradient(180deg,rgba(25,15,10,.05) 0%,rgba(25,15,10,.3) 45%,rgba(25,15,10,.78) 100%)}
+.vhero h1{color:#fff}
+.vtoggle{background:rgba(25,15,10,.45)}
+.vhero .btn-ghost{color:#fff;border-color:#fff}
+
+/* menus */
+.menu-bar{background:#fff}
+.menu-bar a{color:var(--btn);border-color:var(--btn)}
+.menu-bar a:hover{background:var(--btn);color:#fff}
+.menu-section h2{color:var(--orange)}
+.chip{border-color:var(--btn);color:var(--btn)}
+.chip[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+.badge.diet{background:var(--btn);border-color:var(--btn);color:#fff}
+.badge.tag{background:#FFE6D9;border-color:#FFE6D9;color:var(--btn)}
+.side-box{background:#FFF3EC}
+.item{border-bottom-color:rgba(207,69,16,.25)}
+.faq details{border-bottom-color:rgba(207,69,16,.4)}
+.faq summary::after{color:var(--btn)}
+
+/* collages & image backgrounds */
+.strip figure,.ph,.arch{background:#FFE6D9}
+
+/* footer: orange block */
+.site-footer{background:var(--orange);color:#fff}
+.site-footer a:hover{color:var(--text)}
+.site-footer h2{color:#fff}
+.site-footer .btn-navy,.site-footer .btn-ink{background:#fff;color:var(--btn);border-color:#fff}
+.monogram .lsmark{color:#fff}
+
+/* chat */
+.chat-fab{background:var(--btn)}
+.chat-head{background:var(--orange)}
+.msg.me{background:var(--btn)}
+.chat-form input{border-color:var(--btn)}
+.chat{border:3px solid var(--orange)}
