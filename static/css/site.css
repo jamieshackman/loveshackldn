@@ -582,7 +582,8 @@ h1.giant.wrap-ok{white-space:normal}
 .bg-orange .pair .p2{border-color:var(--btn)}
 .bg-orange :focus-visible,.site-footer :focus-visible,.gift-cta :focus-visible,.marquee :focus-visible{outline-color:#fff}
 /* Readable leads: sentence case, not all caps */
-.vhero .lead,.hero p.lead,.page-hero p{text-transform:none;letter-spacing:0;font-size:17px;line-height:1.6}
+.vhero .lead,.hero p.lead,.page-hero p,.page-hero .copy p{text-transform:none;letter-spacing:0;font-size:17px;line-height:1.6}
+.page-hero .copy .eyebrow{text-transform:uppercase;font-size:13px;letter-spacing:.12em}
 .page-hero .eyebrow{text-transform:uppercase}
 .card-link .sub{font-size:14px}
 /* Always-visible Book button + open-now badge in the header */
