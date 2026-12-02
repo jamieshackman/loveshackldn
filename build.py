@@ -331,16 +331,16 @@ page("/groups/", "Large Groups", "Large Group Bookings in East London | Vegan Gr
 
 # ---------- gift vouchers ----------
 gifts = (f"""<div class="steps" data-rv>
-<div class="step"><span class="num">01</span><h2>Pick an amount</h2><p>Choose how much to put on it. Dinner for two, a round of cocktails, a weekend brunch: it's up to you.</p></div>
+<div class="step"><span class="num">01</span><h2>Pick an amount</h2><p>£10, £25, £50 or £100, or any amount from £1 to £250. Up to five cards in one order.</p></div>
 <div class="step"><span class="num">02</span><h2>Pay online</h2><p>Checkout is handled securely by Lightspeed, the same system we use at the bar.</p></div>
-<div class="step"><span class="num">03</span><h2>It lands by email</h2><p>The voucher arrives with a QR code. Forward it, print it or pop it in a card.</p></div>
+<div class="step"><span class="num">03</span><h2>It lands by email</h2><p>Send it straight to them or to yourself. It arrives within minutes, ready to forward, print or pop in a card.</p></div>
 <div class="step"><span class="num">04</span><h2>Spend it at the Shack</h2><p>Show the QR code at the till and we'll take it off the bill.</p></div>
 </div>
 <div class="gift-cta" data-rv><div><h2 class="cap">Give someone a night under the arches</h2><p>Perfect for birthdays, Christmas, thank-yous and anyone who still thinks they don't like vegan food.</p></div>
 <a class="btn btn-pink" href="{gift_url}">Buy a gift voucher</a></div>"""
          + ed("wonky", "Cocktails on you", "<p>Tickle My Pickle, Wonky Pirate, a hot cocktail on a cold night. A voucher covers the bar as well as the kitchen.</p>", ("See the drinks menu", "/menu/drinks/"))
          + ed("potatoes", "Brunch, lunch or dinner", "<p>Use it on the evening menu, weekend brunch or weekday lunch. Mushroom Mondays included.</p>", ("Browse the menus", "/menu/"), flip=True)
-         + '<div class="prose" style="margin-top:72px"><h2>Good to know</h2><ul><li>Vouchers are redeemed in person at Love Shack, Cambridge Heath.</li><li>Full terms are shown at checkout.</li>'
+         + '<div class="prose" style="margin-top:72px"><h2>Good to know</h2><ul><li>Digital vouchers, delivered by email within minutes of purchase.</li><li>Vouchers are redeemed in person at Love Shack, Cambridge Heath.</li><li>Full terms are shown at checkout.</li>'
          + f'<li>Buying for a team or need something bespoke? Email <a href="mailto:{E["hello"]}">{E["hello"]}</a>.</li></ul></div>')
 page("/gift-vouchers/", "Gift Vouchers", "Gift Vouchers | Vegan Restaurant & Cocktail Bar Gift Card, East London | Love Shack",
      "Buy a Love Shack gift voucher online. Emailed instantly with a QR code and spent on vegan food and cocktails at our railway arches in Cambridge Heath, E2.",

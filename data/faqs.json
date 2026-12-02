@@ -125,7 +125,7 @@
  },
  {
   "q": "Do you sell gift vouchers?",
-  "a": "Yes. Buy a Love Shack gift voucher online and it's emailed straight away with a QR code. It can be spent on food and drinks at the venue.",
+  "a": "Yes. Buy a digital gift voucher online (£10, £25, £50, £100 or any amount from £1 to £250). It's emailed within minutes and can be spent on food and drinks at the venue.",
   "k": [
    "gift",
    "voucher",
