@@ -429,3 +429,7 @@ a:hover{color:var(--btn)}
 .chat-form input{border-color:var(--btn)}
 .chat{border:3px solid var(--orange)}
 h1 .accent,h2 .accent,h1 .mustard,h2 .mustard,h2 .pink{color:inherit}
+/* logo: header + footer only */
+.vhero .hero-mark,.page-hero .stamp{display:none}
+.monogram{margin:48px 0 0;justify-content:flex-start}
+.monogram .lsmark{height:clamp(90px,10vw,130px)}
