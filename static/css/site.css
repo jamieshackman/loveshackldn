@@ -562,3 +562,16 @@ h1.giant.wrap-ok{white-space:normal}
 .post-cta h2{font-size:clamp(32px,4vw,48px);margin:0 0 8px}
 .more-posts{border-top:1px solid rgba(0,0,0,.1)}
 .more-posts h2{font-size:clamp(40px,6vw,80px);margin:0 0 32px}
+
+/* ===== Google reviews ===== */
+.rev-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;border-bottom:3px solid var(--ink);padding-bottom:24px}
+.rev-head h2{font-size:clamp(48px,8vw,120px);margin:0;line-height:.9}
+.rev-score{display:grid;gap:4px;order:2}
+.rev-score .big{font:900 clamp(72px,10vw,140px)/.85 var(--display);color:var(--ink)}
+.rev .stars,.rev-score .stars{color:var(--ink);letter-spacing:3px;font-size:20px}
+.rev-score .sub{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.rev{margin:0;padding:28px;border:2px solid var(--ink);display:flex;flex-direction:column;gap:16px;background:#fff}
+.rev blockquote{margin:0;font-size:16px;line-height:1.6;flex:1}
+.rev figcaption{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.rev figcaption span{font-weight:400;opacity:.65}

@@ -1,0 +1,12 @@
+{
+  "_note": "Real Google reviews, copied word for word (trimmed with …). Add or swap entries here; the rating and count are a snapshot, update them now and then.",
+  "rating": "4.7",
+  "count": "1,391",
+  "as_of": "2026-12-02",
+  "google_url": "https://www.google.com/maps/place/Love+Shack/@51.532254,-0.057219,17z/data=!4m8!3m7!1s0x48761dcf480cc86f:0x9c814a2bbbe3c75a!8m2!3d51.532254!4d-0.057219!9m1!1b1!16s%2Fg%2F11f5_l4cny",
+  "reviews": [
+    {"name": "Philip A.", "meal": "Dinner", "stars": 5, "text": "The staff were extremely welcoming and friendly, and went out of their way to assist me by putting out a ramp so I could bring my mobility scooter into the restaurant… The food was exactly to my taste: piping hot, beautifully spicy and packed with plenty of delicious ingredients… Excellent food, outstanding service and genuine hospitality."},
+    {"name": "Elizabeth D.", "meal": "Lunch", "stars": 5, "text": "Amazing food on the lunch menu!! I love finding places where the food comes first- our lunch was so delicious. Interesting and unusual dishes full of flavour- I loved it. The sticky toffee pudding was incredible. We enjoyed our lunch so much we are going back 2 days later to try the full evening menu."},
+    {"name": "London Vegan Host", "meal": "Brunch", "stars": 5, "text": "Great brunch options at the weekend… I was in time and enjoyed the vegan eggs Benedict. Amazing, especially if you like sauce - there’s lots of it… I also like the eclectic decor, friendly vibes and chilled atmosphere. Recommended!"}
+  ]
+}

@@ -16,6 +16,7 @@ site = json.loads((ROOT / "data/site.json").read_text())
 M = json.loads((ROOT / "data/menus.json").read_text())
 menus, legend = M["menus"], M["legend"]
 faqs = json.loads((ROOT / "data/faqs.json").read_text())
+reviews = json.loads((ROOT / "data/reviews.json").read_text())
 TODAY = datetime.date.today().isoformat()
 BUILD_ID = datetime.datetime.now().strftime("%Y%m%d%H%M")
 
@@ -189,7 +190,7 @@ faves = [by_name[n] for n in ["No Sin Duck Pancakes", "Papas Arrugadas (Canarian
 website_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Love Shack", "url": site["url"] + "/", "publisher": {"@id": ORG_ID}}
 write("/", "home.html", title="Love Shack | Vegan Restaurant & Cocktail Bar, Cambridge Heath, East London",
       description="100% vegan restaurant, cocktail bar and events space in railway arches at Cambridge Heath, E2. Mushroom wings, weekend brunch, pickle backs and Mushroom Mondays. Book a table.",
-      faves=faves, faqs=faqs, jsonld=[restaurant, website_ld])
+      faves=faves, faqs=faqs, reviews=reviews, jsonld=[restaurant, website_ld])
 
 # ---------- menus ----------
 hub = "".join(
@@ -471,6 +472,7 @@ Key facts:
 - Book a table: {site['book_url']}
 - Events and tickets: {site['events_url']} · Private hire: {site['hire_url']}
 - Contact: {E['hello']}, {site['phone']}. Events: {E['events']}
+- Rated {reviews['rating']} on Google from {reviews['count']} reviews (as of {reviews['as_of']}).
 - Groups of 15+ need a food pre-order. Cakes brought in must be vegan. No American Express. 12.5% discretionary service charge, 100% to staff.
 
 ## Pages

@@ -78,7 +78,7 @@
         if (!e.isIntersecting) return; cio.unobserve(e.target);
         var el = e.target, end = +el.dataset.count, t0 = null;
         function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1); p = 1 - Math.pow(1 - p, 3);
-          el.textContent = (el.dataset.prefix || '') + Math.round(end * p) + (el.dataset.suffix || ''); if (p < 1) requestAnimationFrame(step); }
+          var dp = (el.dataset.count.split('.')[1] || '').length; el.textContent = (el.dataset.prefix || '') + (end * p).toFixed(dp) + (el.dataset.suffix || ''); if (p < 1) requestAnimationFrame(step); }
         requestAnimationFrame(step);
       });
     }, { threshold: 0.6 });

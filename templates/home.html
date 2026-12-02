@@ -60,6 +60,25 @@
   </div>
 </section>
 
+<section class="section reviews" id="reviews">
+  <div class="wrap">
+    <div class="rev-head" data-rv>
+      <div class="rev-score"><span class="big" data-count="{{ reviews.rating }}">{{ reviews.rating }}</span><span class="stars" aria-hidden="true">★★★★★</span><span class="sub">{{ reviews.count }} Google reviews</span></div>
+      <h2 class="cap">What people <span class="accent">say</span></h2>
+    </div>
+    <div class="rev-grid">
+      {% for r in reviews.reviews %}
+      <figure class="rev" data-rv style="--d:{{ loop.index0 * 120 }}ms">
+        <div class="stars" role="img" aria-label="{{ r.stars }} out of 5 stars">{{ "★" * r.stars }}</div>
+        <blockquote>“{{ r.text }}”</blockquote>
+        <figcaption>{{ r.name }} <span>· {{ r.meal }} · Google review</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <p style="margin-top:36px"><a class="arrow" href="{{ reviews.google_url }}">Read all {{ reviews.count }} reviews on Google <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
 <section class="section bg-orange">
   <div class="wrap feature">
     <div class="sticker" aria-hidden="true">25%<small>OFF</small></div>
