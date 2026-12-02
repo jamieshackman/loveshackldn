@@ -21,6 +21,16 @@ TODAY = datetime.date.today().isoformat()
 BUILD_ID = datetime.datetime.now().strftime("%Y%m%d%H%M")
 
 
+def money(v):
+    """'4.5' -> '£4.50', '12' -> '£12'; in text, only bare price numbers get a £ (not 330ml, 4.4%, 6oz)."""
+    def fmt(n):
+        return f"£{float(n):.2f}" if "." in n else f"£{n}"
+    s = str(v)
+    if re.fullmatch(r"\d+(\.\d+)?", s):
+        return fmt(s)
+    return re.sub(r"(?<![\w.£])(\d+(?:\.\d+)?)(?![\d.]|%|ml|oz|g\b)", lambda m: fmt(m.group(1)), s)
+
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower().replace("'", "")).strip("-")
 
@@ -152,6 +162,7 @@ chat_data = {"faq": faqs, "dishes": dishes, "book": site["book_url"], "hire": si
              "maps": site["maps_url"], "base": BASE, "email": site["emails"]["hello"], "phone": site["phone"],
              "hours": [{"label": venue_by_day[d]["label"], "open": venue_by_day[d]["open"], "close": venue_by_day[d]["close"]} for d in DAYS]}
 env.globals["chat_data"] = chat_data
+env.filters["money"] = money
 
 pages = []  # (path, priority)
 
@@ -226,7 +237,7 @@ page("/about/", "About Love Shack", "About Love Shack | Vegan Restaurant in Rail
      "The story of Love Shack: a former car garage in Cambridge Heath turned into a 100% vegan restaurant, cocktail bar and events space. Our mission and values.",
      about, section="about", lead="A former car garage turned fungi-fanatical vegan restaurant, cocktail bar and events space.", hero_img="cocktail", strip=PHOTOS_8)
 
-cc_rows = "".join(f'<div style="background:#fff;border-radius:24px;padding:24px"><h3 style="font-size:22px;margin:0 0 6px">{c["label"]}</h3><p style="margin:0">{c["text"]}</p></div>' for c in legend["climate"]["icons"])
+cc_rows = "".join(f'<div style="background:#fff;padding:24px;border:2px solid var(--ink)"><h3 style="font-size:22px;margin:0 0 6px">{c["label"]}</h3><p style="margin:0">{c["text"]}</p></div>' for c in legend["climate"]["icons"])
 impact = f"""<div class="prose"><p style="font-size:20px">{legend['climate']['intro']}</p>
 <p>We're here to show you how good vegan food can be. We also want to be transparent about how small changes in what we eat can make a big difference to the planet, so every dish on our food menus carries five numbers.</p></div>
 <div class="grid" style="margin:40px 0">{cc_rows}</div>
@@ -263,12 +274,12 @@ E0 = site["emails"]
 hire = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">Love Shack is a restaurant, cocktail bar and large events space across three exposed-brick Victorian railway arches in Cambridge Heath. Book a corner, an arch or the whole place.</p></div>'
         + ed("wonky", "Parties &amp; celebrations", "<p>Birthdays, engagements, leaving dos and kids\' parties. Cocktails, sharing plates and a room that\'s all yours.</p>", ("Check dates &amp; enquire", site["hire_url"]))
         + ed("duck", "Group feasts", f"<p>Tables of 15 or more pre-order from the food menu, so everything lands at once and nobody waits. Drinks-only groups over 15: email <a href=\"mailto:{E0['events']}\">{E0['events']}</a>.</p>", ("Plan a group booking", "/groups/"), flip=True)
-        + ed("tickle", "Supper clubs, talks &amp; launches", "<p>From mushroom talks to raves. Bring the idea and we\'ll bring the arches, the bar and the kitchen.</p>", ("Email Lonan about space hire", f"mailto:{E0['hire']}"))
+        + ed("bloody", "Supper clubs, talks &amp; launches", "<p>From mushroom talks to raves. Bring the idea and we\'ll bring the arches, the bar and the kitchen.</p>", ("Email the events team", f"mailto:{E0['events']}"))
         + '<div class="prose" style="margin-top:72px"><h2>Good to know</h2><ul><li>Everything on site is vegan, including any cake you bring. We also make celebration cakes in-house.</li><li>The whole venue is dog friendly.</li></ul></div>')
 page("/venue-hire/", "Venue Hire", "Venue Hire East London | Private Hire & Party Venue in Railway Arches | Love Shack",
      "Hire Love Shack for birthdays, kids' parties, private hire and events: three Victorian railway arches with a cocktail bar and 100% vegan kitchen in Cambridge Heath, E2.",
      hire, section="hire", lead="Three arches, a cocktail bar and a vegan kitchen. Your party.",
-     ctas=[("Check dates & enquire", site["hire_url"], "btn-ink"), ("What's on", site["events_url"], "btn-ghost")], hero_img="cocktail", strip=PHOTOS_8)
+     ctas=[("Check dates & enquire", site["hire_url"], "btn-ink"), ("What's on", site["events_url"], "btn-ghost")], hero_img="noodles")
 
 E = site["emails"]
 contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px">
@@ -288,10 +299,20 @@ contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,min
 <button class="btn btn-pink" type="submit">Send message</button>
 <p style="margin:0;font-size:14px">To book a table, please use <a href="{site['book_url']}">OpenTable</a>.</p>
 </form></div>
-<div id="hours" class="bg-ink" style="margin-top:72px;border-radius:24px;padding:clamp(24px,5vw,48px)">
+<div id="hours" class="bg-ink" style="margin-top:72px;padding:clamp(24px,5vw,48px)">
 <h2 style="font-size:40px;margin-bottom:28px">Hours &amp; <span class="mustard">location</span></h2>
 {env.get_template('_hours.html').render()}
-<p style="margin-top:28px"><a class="btn btn-pink" href="{site['maps_url']}">Open in Google Maps</a></p></div>"""
+<p style="margin-top:28px"><a class="btn btn-pink" href="{site['maps_url']}">Open in Google Maps</a></p></div>
+<div class="getting-here">
+<div class="map"><iframe title="Map showing Love Shack at Cambridge Heath Road, London E2 9HA" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.0640%2C51.5295%2C-0.0505%2C51.5350&amp;layer=mapnik&amp;marker=51.532254%2C-0.057219" loading="lazy"></iframe></div>
+<div class="prose"><h2>Getting here</h2>
+<ul>
+<li><strong>Overground:</strong> Cambridge Heath station is right next to us, about 5 minutes from Liverpool Street.</li>
+<li><strong>Tube:</strong> Bethnal Green (Central line) is about a 15-minute walk.</li>
+<li><strong>Bike:</strong> flat and quick from Shoreditch, Dalston and Mile End.</li>
+<li><strong>Step-free access:</strong> there's a small step at the entrance and we have a ramp for wheelchairs and mobility scooters. Just ask, or call ahead on <a href="tel:{site['phone_intl']}">{site['phone']}</a>.</li>
+<li><strong>Dogs:</strong> very welcome.</li>
+</ul></div></div>"""
 page("/contact/", "Find Us", "Contact & Opening Hours | Love Shack, Cambridge Heath Road, London E2 9HA",
      "Find Love Shack at Arch 298–299, Cambridge Heath Road, London E2 9HA. Opening hours, food service times, phone, email and directions.",
      contact, section="contact", hero_img="rum", lead=f"{site['address']['street']}, {site['address']['locality']} {site['address']['postcode']}. Halfway between Bethnal Green and Hackney.")
@@ -308,16 +329,16 @@ gift_url = site.get("gift_url") or f"mailto:{E['hello']}?subject=Gift%20voucher"
 groups = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">Birthdays, leaving dos, team nights and long-table feasts. Smaller groups can book straight through <a href="' + site["book_url"] + '">OpenTable</a>. For 15 or more, tell us what you\'re planning below and the events team will set it up.</p></div>'
           + ed("duck", "Long-table feasts", "<p>Tables of 15 or more pre-order from the food menu, so every plate lands together and nobody waits. Sharing plates, mushroom wings, duck pancakes, the lot.</p>", ("Send an enquiry", "#enquire"))
           + ed("wonky", "Drinks &amp; dancing", "<p>Drinks-only groups over 15 need a heads-up so we can save you space. For something more private, The Bunker hides behind a bookcase with its own bar.</p>", ("Send an enquiry", "#enquire"), flip=True)
-          + ed("bloody-bar", "Take over the whole place", "<p>Three arches, a cocktail bar and a vegan kitchen for 100+ guests. Full venue hire runs through our events team.</p>", ("Venue hire", "/venue-hire/"))
+          + ed("potatoes", "Take over the whole place", "<p>Three arches, a cocktail bar and a vegan kitchen for 100+ guests. Full venue hire runs through our events team.</p>", ("Venue hire", "/venue-hire/"))
           + f"""<div id="enquire" class="enquire" data-rv>
-<div><h2 class="cap">Group enquiry</h2><p>Fill this in and we'll come back to you with availability and next steps. Prefer email? <a href="mailto:{E['events']}">{E['events']}</a></p>
+<div><h2 class="cap">Group enquiry</h2><p>Fill this in and the events team will email you back with availability and next steps. Prefer email? <a href="mailto:{E['events']}">{E['events']}</a></p>
 <ul class="ticks"><li>15+ guests: food pre-order</li><li>Drinks-only 15+: let us know first</li><li>Everything's vegan, including any cake you bring</li><li>Dogs welcome</li></ul></div>
 <form name="group-booking" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="form-grid">
 <input type="hidden" name="form-name" value="group-booking"><p class="vh"><label>Leave this empty <input name="bot-field"></label></p>
 <div class="field"><label for="g-name">Your name</label><input id="g-name" name="name" autocomplete="name" required></div>
 <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" autocomplete="email" required></div>
 <div class="field"><label for="g-phone">Phone</label><input id="g-phone" name="phone" type="tel" autocomplete="tel"></div>
-<div class="field"><label for="g-guests">Number of guests</label><input id="g-guests" name="guests" type="number" min="2" max="300" inputmode="numeric" required></div>
+<div class="field"><label for="g-guests">Number of guests</label><input id="g-guests" name="guests" type="number" min="15" max="300" placeholder="15+" inputmode="numeric" required></div>
 <div class="field"><label for="g-date">Date</label><input id="g-date" name="date" type="date" required></div>
 <div class="field"><label for="g-time">Arrival time</label><input id="g-time" name="time" type="time"></div>
 <div class="field"><label for="g-type">What are you after?</label><select id="g-type" name="type"><option>Dinner</option><option>Weekend brunch</option><option>Weekday lunch</option><option>Drinks only</option><option>Private area / The Bunker</option><option>Not sure yet</option></select></div>
@@ -328,7 +349,7 @@ groups = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20p
 page("/groups/", "Large Groups", "Large Group Bookings in East London | Vegan Group Dining | Love Shack",
      "Book a large group at Love Shack, Cambridge Heath: long-table vegan feasts, birthdays, team dinners and drinks for 15+. Send a group enquiry to our events team.",
      groups, section="groups", lead="Long tables, big plates, bigger cocktails. Bring everyone.",
-     ctas=[("Send a group enquiry", "#enquire", "btn-ink"), ("Book under 15 on OpenTable", site["book_url"], "btn-ghost")], hero_img="duck", strip=PHOTOS_8)
+     ctas=[("Send a group enquiry", "#enquire", "btn-ink"), ("Book under 15 on OpenTable", site["book_url"], "btn-ghost")], hero_img="ramen")
 
 # ---------- gift vouchers ----------
 gifts = (f"""<div class="steps" data-rv>
@@ -346,7 +367,7 @@ gifts = (f"""<div class="steps" data-rv>
 page("/gift-vouchers/", "Gift Vouchers", "Gift Vouchers | Vegan Restaurant & Cocktail Bar Gift Card, East London | Love Shack",
      "Buy a Love Shack gift voucher online. Emailed instantly with a QR code and spent on vegan food and cocktails at our railway arches in Cambridge Heath, E2.",
      gifts, section="gifts", lead="Food, cocktails and a good night out, wrapped up and emailed in minutes.",
-     ctas=[("Buy a gift voucher", gift_url, "btn-ink")], hero_img="wonky", strip=PHOTOS_6)
+     ctas=[("Buy a gift voucher", gift_url, "btn-ink")], hero_img="smoothie")
 
 # ---------- blog ----------
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -378,6 +399,9 @@ def render_blocks(blocks, title):
     for b in blocks:
         t = b["t"]
         if t == "img":
+            if (b.get("id") or "").startswith("nsplsh"):  # skip stock photos
+                first_img = False
+                continue
             if first_img:  # first image is the cover, shown in the header
                 first_img = False
                 continue
@@ -401,14 +425,24 @@ def render_blocks(blocks, title):
     return "\n".join(out), faq
 
 
+HOUSE_COVERS = {"the-best-dog-friendly-restaurants-in-east-london-a-guide-for-dog-owners": "smoothie",
+                "the-best-things-to-do-in-east-london-this-weekend": "bloody-bar",
+                "a-local-s-guide-to-cambridge-heath-east-london-s-best-kept-secret": "wonky",
+                "how-many-animals-does-one-vegan-meal-save-the-numbers-might-surprise-you": "kimchi"}
 posts = []
 for f in (ROOT / "data/blog").glob("*.json"):
     p = json.loads(f.read_text())
     d = datetime.date.fromisoformat(p["firstPublishedDate"][:10])
     p["date_label"] = f"{d.day} {MONTHS[d.month - 1]} {d.year}"
     p["html"], p["faq"] = render_blocks(p["blocks"], p["title"])
-    p["cover_l"] = wix(p["cover"], 1600, 900) if p.get("cover") else None
-    p["cover_m"] = wix(p["cover"], 800, 560) if p.get("cover") else None
+    house = HOUSE_COVERS.get(p["slug"]) if (p.get("cover") or "").startswith("nsplsh") else None
+    if house:  # stock photo on Wix -> use one of our own photos instead
+        p["cover_l"], p["cover_m"] = ph(house, 1600, 900), ph(house, 800, 560)
+        p["cover_abs"] = site["url"] + p["cover_l"]
+    else:
+        p["cover_l"] = wix(p["cover"], 1600, 900) if p.get("cover") else None
+        p["cover_m"] = wix(p["cover"], 800, 560) if p.get("cover") else None
+        p["cover_abs"] = p["cover_l"]
     ex = re.sub(r"\s+", " ", p.get("excerpt") or "").strip()
     p["short"] = (ex[:150].rsplit(" ", 1)[0] + "…") if len(ex) > 150 else ex
     p["desc"] = (ex[:155].rsplit(" ", 1)[0] + "…") if len(ex) > 158 else ex
@@ -426,13 +460,13 @@ for i, p in enumerate(posts):
     url = f"/blog/{p['slug']}/"
     ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
            "datePublished": p["firstPublishedDate"], "dateModified": p.get("lastPublishedDate") or p["firstPublishedDate"],
-           "image": p["cover_l"], "mainEntityOfPage": f"{site['url']}{url}", "url": f"{site['url']}{url}",
+           "image": p["cover_abs"], "mainEntityOfPage": f"{site['url']}{url}", "url": f"{site['url']}{url}",
            "author": {"@type": "Organization", "name": "Love Shack", "url": site["url"] + "/"}, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"},
           crumbs(("Blog", "/blog/"), (p["title"], url))]
     if p["faq"]:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]})
     related = [posts[(i + k) % len(posts)] for k in (1, 2, 3)]
-    write(url, "post.html", p=p, related=related, section="blog", title=f"{p['title']} | Love Shack Blog", description=p["desc"], jsonld=ld, og_image=None, og_image_url=p["cover_l"])
+    write(url, "post.html", p=p, related=related, section="blog", title=f"{p['title']} | Love Shack Blog", description=p["desc"], jsonld=ld, og_image=None, og_image_url=p["cover_abs"])
 
 page("/thanks/", "Thank you!", "Thanks | Love Shack", "Thanks for getting in touch with Love Shack.",
      '<p style="font-size:20px">Got it. We\'ll be in touch soon.</p><p><a class="btn btn-pink" href="/">Back home</a></p>')

@@ -575,3 +575,56 @@ h1.giant.wrap-ok{white-space:normal}
 .rev blockquote{margin:0;font-size:16px;line-height:1.6;flex:1}
 .rev figcaption{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 .rev figcaption span{font-weight:400;opacity:.65}
+
+/* ===== UX review fixes (Dec 2) ===== */
+/* Contrast: orange blocks that carry small text use the deeper orange (white on #CF4510 = 4.65:1) */
+.site-footer,.marquee,.bg-orange,.bg-pink,.gift-cta{background:var(--btn)}
+.bg-orange .pair .p2{border-color:var(--btn)}
+.bg-orange :focus-visible,.site-footer :focus-visible,.gift-cta :focus-visible,.marquee :focus-visible{outline-color:#fff}
+/* Readable leads: sentence case, not all caps */
+.vhero .lead,.hero p.lead,.page-hero p{text-transform:none;letter-spacing:0;font-size:17px;line-height:1.6}
+.page-hero .eyebrow{text-transform:uppercase}
+.card-link .sub{font-size:14px}
+/* Always-visible Book button + open-now badge in the header */
+.site-header .wrap{gap:12px}
+.head-book{display:none}
+.open-badge{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;padding:6px 10px;border:1px solid currentColor;color:var(--text);white-space:nowrap;margin-left:auto}
+.open-badge.is-open{color:#1d7a3e}
+.open-badge.is-open:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1d7a3e;margin-right:7px;vertical-align:1px}
+@media (min-width:1181px){.open-badge{margin-left:0;order:-1;display:none}}
+@media (max-width:1180px){.head-book{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;font-size:13px}.nav-toggle{margin-left:0}}
+@media (max-width:420px){.open-badge{display:none}}
+/* Mobile quick-action bar */
+.mbar{display:none}
+@media (max-width:700px){
+  .mbar{display:grid;grid-template-columns:2fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:3px solid var(--orange);padding-bottom:env(safe-area-inset-bottom)}
+  .mbar a{display:flex;align-items:center;justify-content:center;min-height:56px;font:700 13px var(--body);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:var(--btn)}
+  .mbar a+a{border-left:1px solid rgba(0,0,0,.1)}
+  .mbar .mbar-book{background:var(--btn);color:#fff}
+  body{padding-bottom:60px}
+  .chat-fab{bottom:72px;right:12px;padding:0;width:52px;min-height:52px;justify-content:center}
+  .chat-fab span,.chat-fab .label{display:none}
+  .chat{bottom:132px}
+  .head-book{display:none}
+}
+/* Keep the chat button clear of the footer links on desktop */
+.site-footer{padding-bottom:110px}
+/* Sticky menu-section bar follows the header */
+.menu-bar{transition:top .45s cubic-bezier(.2,.8,.2,1)}
+body:has(.site-header.scrolled) .menu-bar{top:64px}
+body:has(.site-header.hide) .menu-bar{top:0}
+/* Menu pages on mobile: get to the dishes faster */
+@media (max-width:700px){.menu-hero .pair{display:none}}
+/* Overflow guard on editorial rows */
+.ed h2{overflow-wrap:anywhere}
+main{overflow-x:clip}
+/* Strip: fewer tiles on phones */
+@media (max-width:700px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding:6px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.strip figure{flex:0 0 72%;height:300px;scroll-snap-align:start}.strip figure.big{flex-basis:86%}}
+/* Contact: map + getting here */
+.getting-here{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:72px;align-items:start}
+.getting-here .map{aspect-ratio:4/3;border:3px solid var(--ink)}
+.getting-here iframe{width:100%;height:100%;border:0;display:block}
+.getting-here h2{font-size:clamp(40px,5vw,64px);margin:0 0 16px}
+@media (max-width:760px){.getting-here{grid-template-columns:1fr}}
+/* Square corners everywhere */
+.bg-ink,.vtoggle,.chat{border-radius:0}

@@ -53,7 +53,7 @@
   window.addEventListener('resize', fit);
 
   // Scroll reveals
-  var rvSel = '.section h2, .section-head, .grid > *, .strip figure, .mosaic .ph, .panel, .feature > *, .faq details, .hours > div, .ed, .menu-section h2, .item, .prose > *, .side > *';
+  var rvSel = '.section h2, .section-head, .grid > *, .strip figure, .panel, .feature > *, .ed, .prose > *, .side > *';
   var rvEls = document.querySelectorAll(rvSel);
   rvEls.forEach(function (el) {
     if (el.closest('.vhero') || el.closest('.chat')) return;
@@ -61,6 +61,13 @@
     var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
     el.style.setProperty('--d', Math.min(sibs % 6, 5) * 0.08 + 's');
   });
+  // Anything already on screen shows straight away; only content below the fold animates
+  document.querySelectorAll('[data-rv]').forEach(function (el) {
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) el.classList.add('in');
+  });
+  // Failsafe: never leave content hidden (anchor jumps, print, previews)
+  setTimeout(function () { document.querySelectorAll('[data-rv]:not(.in)').forEach(function (el) { el.classList.add('in'); }); }, 2500);
+  window.addEventListener('beforeprint', function () { document.querySelectorAll('[data-rv]').forEach(function (el) { el.classList.add('in'); }); });
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -235,4 +242,26 @@
     say(q, 'me'); input.value = '';
     setTimeout(function () { answer(q); }, 250);
   });
+})();
+
+// Open-now badge in the header (Europe/London time, from the hours data)
+(function () {
+  var el = document.getElementById('open-badge'), src = document.getElementById('ls-chat-data');
+  if (!el || !src) return;
+  try {
+    var D = JSON.parse(src.textContent), H = D.hours;
+    var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    var get = function (t) { return (parts.filter(function (p) { return p.type === t; })[0] || {}).value; };
+    var days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], d = days.indexOf(get('weekday'));
+    var mins = (+get('hour') % 24) * 60 + (+get('minute'));
+    var toMin = function (s) { var a = s.split(':'); return +a[0] * 60 + +a[1]; };
+    var nice = function (s) { return s === '00:00' ? 'midnight' : s; };
+    var t = H[d], y = H[(d + 6) % 7], o = toMin(t.open), c = toMin(t.close), yc = toMin(y.close), yo = toMin(y.open);
+    var txt, open = false;
+    if (yc < yo && mins < yc) { open = true; txt = 'Open now · till ' + nice(y.close); }
+    else if (mins >= o && (c <= o || mins < c)) { open = true; txt = 'Open now · till ' + nice(t.close); }
+    else if (mins < o) { txt = 'Opens ' + t.open + ' today'; }
+    else { var n = H[(d + 1) % 7]; txt = 'Opens ' + n.open + ' tomorrow'; }
+    el.textContent = txt; el.classList.toggle('is-open', open); el.hidden = false;
+  } catch (e) {}
 })();
