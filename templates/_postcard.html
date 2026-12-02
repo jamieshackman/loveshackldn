@@ -1,0 +1,6 @@
+<a class="post-card" href="/blog/{{ r.slug }}/" data-rv>
+  <div class="ph"><img src="{{ r.cover_m }}" alt="" loading="lazy" width="600" height="420"></div>
+  <p class="post-meta"><time datetime="{{ r.firstPublishedDate[:10] }}">{{ r.date_label }}</time> · {{ r.minutesToRead }} min</p>
+  <h3>{{ r.title }}</h3>
+  <p>{{ r.short }}</p>
+</a>

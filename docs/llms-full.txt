@@ -24,12 +24,32 @@ Key facts:
 - [Climate Count / food impact](https://www.loveshackldn.com/impact/)
 - [Suppliers](https://www.loveshackldn.com/suppliers/)
 - [Venue hire](https://www.loveshackldn.com/venue-hire/)
+- [Large group bookings](https://www.loveshackldn.com/groups/)
+- [Gift vouchers](https://www.loveshackldn.com/gift-vouchers/)
+- [Blog](https://www.loveshackldn.com/blog/)
 - [FAQs](https://www.loveshackldn.com/faq/)
 - [Contact, hours and location](https://www.loveshackldn.com/contact/)
 
 ## Optional
 - [Full menus as markdown](https://www.loveshackldn.com/llms-full.txt)
 - [Full menus as JSON](https://www.loveshackldn.com/menu.json)
+
+## Blog
+- [Why Non-Vegans Love Love Shack — An Honest Look at What We're Really For](https://www.loveshackldn.com/blog/why-non-vegans-love-love-shack-an-honest-look-at-what-we-re-really-for/): Let's be transparent about something: a significant proportion of Love Shack's regulars are not vegan. Some aren't even vegetarian. They're people who…
+- [The Best Dog-Friendly Restaurants in East London — A Guide for Dog Owners](https://www.loveshackldn.com/blog/the-best-dog-friendly-restaurants-in-east-london-a-guide-for-dog-owners/): Taking a dog to a restaurant in London used to mean sitting outside in the cold. Things have changed. East London — with its outdoor arch spaces,…
+- [Events, Private Hire, and Parties at Love Shack — Everything You Need to Know](https://www.loveshackldn.com/blog/events-private-hire-and-parties-at-love-shack-everything-you-need-to-know/): Love Shack isn't just a restaurant. It's three Victorian railway arches that contain a restaurant, a cocktail bar, a hidden events space behind a…
+- [The Best Vegan Date Night in London — Why Love Shack Is the Answer](https://www.loveshackldn.com/blog/the-best-vegan-date-night-in-london-why-love-shack-is-the-answer/): Finding a restaurant that both people on a date will love is harder than it sounds. Finding one where the atmosphere is genuinely special — warm,…
+- [The Best Things to Do in East London This Weekend](https://www.loveshackldn.com/blog/the-best-things-to-do-in-east-london-this-weekend/): We've been in Cambridge Heath long enough to know every corner of this part of East London. The hidden parks, the Sunday markets, the venues that don't…
+- [The Best Vegan Restaurants in East London — Our Honest Guide](https://www.loveshackldn.com/blog/the-best-vegan-restaurants-in-east-london-our-honest-guide/): We're going to do something slightly unusual for a restaurant blog: recommend other places to eat. Because we genuinely believe that a thriving vegan food…
+- [A Local's Guide to Cambridge Heath: East London's Best-Kept Secret](https://www.loveshackldn.com/blog/a-local-s-guide-to-cambridge-heath-east-london-s-best-kept-secret/): If you know Cambridge Heath, you already know it's special. If you don't — let us introduce you. Tucked between Bethnal Green to the west and Hackney to…
+- [How Many Animals Does One Vegan Meal Save? The Numbers Might Surprise You](https://www.loveshackldn.com/blog/how-many-animals-does-one-vegan-meal-save-the-numbers-might-surprise-you/): We don't think you need to be vegan to eat at Love Shack. In fact, some of our most passionate regulars aren't vegan at all — they just love extraordinary…
+- [What Is Pickling — And Why We Put It in Everything](https://www.loveshackldn.com/blog/what-is-pickling-and-why-we-put-it-in-everything/): Walk into Love Shack and there's a good chance something on your table is pickled. The cocktail menu features our legendary Tickle My Pickle — tequila,…
+- [The Complete Guide to Gourmet Mushrooms — And How to Cook Them](https://www.loveshackldn.com/blog/the-complete-guide-to-gourmet-mushrooms-and-how-to-cook-them/): At Love Shack in Cambridge Heath, we work with over a dozen varieties of mushroom every single week. Some are earthy and meaty. Some are silky and…
+- [The Magic of Functional Mushrooms (And Why We're Obsessed With Them)](https://www.loveshackldn.com/blog/the-magic-of-functional-mushrooms-and-why-we-re-obsessed-with-them/): If you've eaten at Love Shack in Cambridge Heath, you'll already know that mushrooms are at the heart of almost everything we do. From our famous…
+- [Veganuary and Beyond: Why January Is Just the Beginning](https://www.loveshackldn.com/blog/veganuary-and-beyond-why-january-is-just-the-beginning/): Every January, hundreds of thousands of people in the UK sign up for Veganuary — a month of eating entirely plant-based. Many of them walk away surprised…
+- [How can going vegan save the planet?](https://www.loveshackldn.com/blog/how-can-going-vegan-save-the-planet/): In recent years, the global discourse on climate change has intensified, prompting individuals to reevaluate their lifestyle choices in...
+- [Why go Vegan?](https://www.loveshackldn.com/blog/so-why-would-you-want-to-go-vegan/): The decision to adopt a vegan lifestyle transcends regional boundaries, reflecting a conscious choice with profound implications for...
+- [A good Kip Fit](https://www.loveshackldn.com/blog/a-good-kip-fit/): Where can I begin? Context, that’s good. My name is Kip, two years ago I moved out of my parents home to London aged 21. I had lived in...
 
 
 # Full menus (prices in GBP)
@@ -267,9 +287,10 @@ Add 20g vanilla protein powder or any functional mushroom to any smoothie for 2.
 **How do I book a table?** Book online through OpenTable. It only takes a minute.
 **What is Mushroom Mondays?** Every Monday night you get 25% off our mushroom dishes. It's bookings only, so grab a table first.
 **Are dogs allowed?** Absolutely. The whole venue is animal friendly, so bring your four-legged mates.
-**Do you take large group bookings?** Yes. Tables of 15 or more need a food pre-order. For drinks-only groups over 15, email events@loveshackldn.com.
+**Do you take large group bookings?** Yes. Tables of 15 or more need a food pre-order, and drinks-only groups over 15 should get in touch first. Send us the details on our large groups page and the events team will sort it.
 **Can I bring my own birthday cake?** You can, as long as it's vegan. We also sell celebration cakes in-house, so just ask.
 **What payment do you accept?** Cash is king! We don't accept American Express.
+**Do you sell gift vouchers?** Yes. Buy a Love Shack gift voucher online and it's emailed straight away with a QR code. It can be spent on food and drinks at the venue.
 **Is there a service charge?** A 12.5% discretionary service charge is added to your bill, and 100% of it goes directly to our team.
 **Do you have gluten-free options?** Loads. Dishes marked GF are gluten-free and GFO means there's a gluten-free option. Our mushroom drinks use gluten-free oat milk. Use the gluten-free filter on our menus, and always tell your server about any allergies.
 **How do you handle allergies?** Every dish is labelled for nuts, gluten, sesame, mustard, soy, celery and coconut. Please tell us about any allergies before you order, and we'll look after you.
@@ -285,3 +306,4 @@ Add 20g vanilla protein powder or any functional mushroom to any smoothie for 2.
 **What is the Climate Count?** It's like a calorie count, but for the planet. Each dish shows how much water, emissions and biodiversity harm it saves compared with the meat version.
 **Are you hiring?** We're always keen to hear from good people. Email jobs@loveshackldn.com with a bit about you.
 **How do I contact you?** Email hi@loveshackldn.com or call 07717 756709. For events it's events@loveshackldn.com.
+**Do you have a blog?** We do: guides to Cambridge Heath and East London, mushrooms, pickling, date nights, dog-friendly spots and why we do what we do.

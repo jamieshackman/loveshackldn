@@ -1,25 +1,423 @@
 [
-  {"q": "Is everything at Love Shack vegan?", "a": "Yes, 100%. Every dish and drink is vegan, and non-vegan food isn't allowed on site.", "k": ["vegan", "meat", "dairy", "plant", "plant-based", "animal products", "egg", "milk"]},
-  {"q": "What are your opening hours?", "a": "Mon–Tue 18:00–22:30, Wed 12:00–23:00, Thu 12:00–midnight, Fri 12:00–03:00, Sat 11:00–02:30, Sun 11:00–22:00. Food: weekday lunch Wed–Fri 12:00–15:00, weekend brunch Sat–Sun 11:00–15:00, dinner Mon–Fri 18:00–21:00 and Sat–Sun 17:00–21:45.", "k": ["hours", "open", "opening", "close", "closing", "time", "times", "when", "late", "tonight", "today"], "link": ["Full hours", "/contact/#hours"]},
-  {"q": "How do I book a table?", "a": "Book online through OpenTable. It only takes a minute.", "k": ["book", "booking", "reserve", "reservation", "table", "opentable"], "link": ["Book a table", "BOOK"]},
-  {"q": "What is Mushroom Mondays?", "a": "Every Monday night you get 25% off our mushroom dishes. It's bookings only, so grab a table first.", "k": ["monday", "mondays", "mushroom monday", "discount", "offer", "deal", "25"], "link": ["Book Monday", "BOOK"]},
-  {"q": "Are dogs allowed?", "a": "Absolutely. The whole venue is animal friendly, so bring your four-legged mates.", "k": ["dog", "dogs", "pet", "pets", "animal friendly", "puppy"]},
-  {"q": "Do you take large group bookings?", "a": "Yes. Tables of 15 or more need a food pre-order. For drinks-only groups over 15, email events@loveshackldn.com.", "k": ["group", "groups", "large", "party of", "15", "people", "pre-order", "preorder", "big table"], "link": ["Email events", "mailto:events@loveshackldn.com"]},
-  {"q": "Can I bring my own birthday cake?", "a": "You can, as long as it's vegan. We also sell celebration cakes in-house, so just ask.", "k": ["cake", "cakes", "birthday", "celebration", "bring food"]},
-  {"q": "What payment do you accept?", "a": "Cash is king! We don't accept American Express.", "k": ["pay", "payment", "card", "cards", "cash", "amex", "american express", "contactless"]},
-  {"q": "Is there a service charge?", "a": "A 12.5% discretionary service charge is added to your bill, and 100% of it goes directly to our team.", "k": ["service", "service charge", "tip", "tips", "gratuity", "12.5"]},
-  {"q": "Do you have gluten-free options?", "a": "Loads. Dishes marked GF are gluten-free and GFO means there's a gluten-free option. Our mushroom drinks use gluten-free oat milk. Use the gluten-free filter on our menus, and always tell your server about any allergies.", "k": ["gluten", "gluten-free", "gf", "coeliac", "celiac", "wheat"], "link": ["See the menus", "/menu/"]},
-  {"q": "How do you handle allergies?", "a": "Every dish is labelled for nuts, gluten, sesame, mustard, soy, celery and coconut. Please tell us about any allergies before you order, and we'll look after you.", "k": ["allergy", "allergies", "allergen", "allergens", "nut", "nuts", "soy", "sesame", "mustard", "intolerance"], "link": ["See the menus", "/menu/"]},
-  {"q": "Can I hire the venue or throw a party?", "a": "Yes! We host birthdays, kids' parties, private hire and all sorts across our three arches. Check availability and enquire on our events site.", "k": ["hire", "private", "venue", "party", "parties", "event", "wedding", "corporate", "exclusive", "kids party", "christening"], "link": ["Plan your event", "HIRE"]},
-  {"q": "What's on at Love Shack?", "a": "Gigs, parties, talks and nights out. See the full calendar and grab tickets on our events site.", "k": ["what's on", "whats on", "events", "gig", "gigs", "music", "dj", "tickets", "club", "night"], "link": ["See what's on", "EVENTS"]},
-  {"q": "Do you have a kids' menu?", "a": "Yes, our Smaller Folk menu is available at weekend brunch for under 14s: cheesy broccoli pasta, smoothies, ice cream and juice.", "k": ["kids", "kid", "children", "child", "family", "baby", "toddler", "high chair"], "link": ["Brunch menu", "/menu/brunch/"]},
-  {"q": "Where are you and how do I get there?", "a": "Arch 298–299, Cambridge Heath Road, London E2 9HA. We're in the railway arches at Cambridge Heath, halfway between Bethnal Green and Hackney.", "k": ["where", "address", "location", "directions", "station", "get there", "find you", "postcode", "map", "tube", "train", "bus"], "link": ["Open in Google Maps", "MAPS"]},
-  {"q": "Do you serve brunch?", "a": "Every Saturday and Sunday, 11:00–15:00. Think full English, mushrooms on toast, French toast and eggs benedict, all vegan.", "k": ["brunch", "breakfast", "weekend", "saturday", "sunday", "full english"], "link": ["Brunch menu", "/menu/brunch/"]},
-  {"q": "Do you do lunch?", "a": "Weekday lunch runs Wednesday to Friday, 12:00–15:00: Sri Lankan and South Indian dishes, with a meal deal for 9.5.", "k": ["lunch", "midday", "weekday"], "link": ["Lunch menu", "/menu/lunch/"]},
-  {"q": "Do you have alcohol-free drinks?", "a": "Plenty: homemade lemonades and shrubs, mushroom lattes, smoothies, cold-press juices, kombucha and an alcohol-free pale ale.", "k": ["alcohol free", "alcohol-free", "non alcoholic", "non-alcoholic", "mocktail", "mocktails", "sober", "soft drink", "no alcohol"], "link": ["Drinks menu", "/menu/drinks/"]},
-  {"q": "Is there a happy hour?", "a": "Yes. Look for the Happy Hour tag on our drinks menu, and ask the team for today's times.", "k": ["happy hour", "cheap drinks", "drinks deal"], "link": ["Drinks menu", "/menu/drinks/"]},
-  {"q": "What are functional mushrooms?", "a": "Mushrooms like Lion's Mane, chaga, cordyceps and reishi that we cook with and add to drinks. They're a big part of what makes Love Shack, Love Shack.", "k": ["functional", "lion's mane", "lions mane", "chaga", "reishi", "cordyceps", "mushroom", "mushrooms", "fungi"], "link": ["Mushroomy drinks", "/menu/drinks/#mushroomy-drinks"]},
-  {"q": "What is the Climate Count?", "a": "It's like a calorie count, but for the planet. Each dish shows how much water, emissions and biodiversity harm it saves compared with the meat version.", "k": ["climate", "climate count", "impact", "environment", "carbon", "planet", "sustainable", "sustainability"], "link": ["Our impact", "/impact/"]},
-  {"q": "Are you hiring?", "a": "We're always keen to hear from good people. Email jobs@loveshackldn.com with a bit about you.", "k": ["job", "jobs", "hiring", "work", "career", "vacancy", "apply", "cv"], "link": ["Email jobs", "mailto:jobs@loveshackldn.com"]},
-  {"q": "How do I contact you?", "a": "Email hi@loveshackldn.com or call 07717 756709. For events it's events@loveshackldn.com.", "k": ["contact", "email", "phone", "call", "speak", "human", "talk", "number"], "link": ["Contact us", "/contact/"]}
+ {
+  "q": "Is everything at Love Shack vegan?",
+  "a": "Yes, 100%. Every dish and drink is vegan, and non-vegan food isn't allowed on site.",
+  "k": [
+   "vegan",
+   "meat",
+   "dairy",
+   "plant",
+   "plant-based",
+   "animal products",
+   "egg",
+   "milk"
+  ]
+ },
+ {
+  "q": "What are your opening hours?",
+  "a": "Mon–Tue 18:00–22:30, Wed 12:00–23:00, Thu 12:00–midnight, Fri 12:00–03:00, Sat 11:00–02:30, Sun 11:00–22:00. Food: weekday lunch Wed–Fri 12:00–15:00, weekend brunch Sat–Sun 11:00–15:00, dinner Mon–Fri 18:00–21:00 and Sat–Sun 17:00–21:45.",
+  "k": [
+   "hours",
+   "open",
+   "opening",
+   "close",
+   "closing",
+   "time",
+   "times",
+   "when",
+   "late",
+   "tonight",
+   "today"
+  ],
+  "link": [
+   "Full hours",
+   "/contact/#hours"
+  ]
+ },
+ {
+  "q": "How do I book a table?",
+  "a": "Book online through OpenTable. It only takes a minute.",
+  "k": [
+   "book",
+   "booking",
+   "reserve",
+   "reservation",
+   "table",
+   "opentable"
+  ],
+  "link": [
+   "Book a table",
+   "BOOK"
+  ]
+ },
+ {
+  "q": "What is Mushroom Mondays?",
+  "a": "Every Monday night you get 25% off our mushroom dishes. It's bookings only, so grab a table first.",
+  "k": [
+   "monday",
+   "mondays",
+   "mushroom monday",
+   "discount",
+   "offer",
+   "deal",
+   "25"
+  ],
+  "link": [
+   "Book Monday",
+   "BOOK"
+  ]
+ },
+ {
+  "q": "Are dogs allowed?",
+  "a": "Absolutely. The whole venue is animal friendly, so bring your four-legged mates.",
+  "k": [
+   "dog",
+   "dogs",
+   "pet",
+   "pets",
+   "animal friendly",
+   "puppy"
+  ]
+ },
+ {
+  "q": "Do you take large group bookings?",
+  "a": "Yes. Tables of 15 or more need a food pre-order, and drinks-only groups over 15 should get in touch first. Send us the details on our large groups page and the events team will sort it.",
+  "k": [
+   "group",
+   "groups",
+   "large",
+   "party of",
+   "15",
+   "people",
+   "pre-order",
+   "preorder",
+   "big table"
+  ],
+  "link": [
+   "Large group bookings",
+   "/groups/"
+  ]
+ },
+ {
+  "q": "Can I bring my own birthday cake?",
+  "a": "You can, as long as it's vegan. We also sell celebration cakes in-house, so just ask.",
+  "k": [
+   "cake",
+   "cakes",
+   "birthday",
+   "celebration",
+   "bring food"
+  ]
+ },
+ {
+  "q": "What payment do you accept?",
+  "a": "Cash is king! We don't accept American Express.",
+  "k": [
+   "pay",
+   "payment",
+   "card",
+   "cards",
+   "cash",
+   "amex",
+   "american express",
+   "contactless"
+  ]
+ },
+ {
+  "q": "Do you sell gift vouchers?",
+  "a": "Yes. Buy a Love Shack gift voucher online and it's emailed straight away with a QR code. It can be spent on food and drinks at the venue.",
+  "k": [
+   "gift",
+   "voucher",
+   "vouchers",
+   "gift card",
+   "giftcard",
+   "present",
+   "christmas",
+   "birthday present"
+  ],
+  "link": [
+   "Buy a gift voucher",
+   "/gift-vouchers/"
+  ]
+ },
+ {
+  "q": "Is there a service charge?",
+  "a": "A 12.5% discretionary service charge is added to your bill, and 100% of it goes directly to our team.",
+  "k": [
+   "service",
+   "service charge",
+   "tip",
+   "tips",
+   "gratuity",
+   "12.5"
+  ]
+ },
+ {
+  "q": "Do you have gluten-free options?",
+  "a": "Loads. Dishes marked GF are gluten-free and GFO means there's a gluten-free option. Our mushroom drinks use gluten-free oat milk. Use the gluten-free filter on our menus, and always tell your server about any allergies.",
+  "k": [
+   "gluten",
+   "gluten-free",
+   "gf",
+   "coeliac",
+   "celiac",
+   "wheat"
+  ],
+  "link": [
+   "See the menus",
+   "/menu/"
+  ]
+ },
+ {
+  "q": "How do you handle allergies?",
+  "a": "Every dish is labelled for nuts, gluten, sesame, mustard, soy, celery and coconut. Please tell us about any allergies before you order, and we'll look after you.",
+  "k": [
+   "allergy",
+   "allergies",
+   "allergen",
+   "allergens",
+   "nut",
+   "nuts",
+   "soy",
+   "sesame",
+   "mustard",
+   "intolerance"
+  ],
+  "link": [
+   "See the menus",
+   "/menu/"
+  ]
+ },
+ {
+  "q": "Can I hire the venue or throw a party?",
+  "a": "Yes! We host birthdays, kids' parties, private hire and all sorts across our three arches. Check availability and enquire on our events site.",
+  "k": [
+   "hire",
+   "private",
+   "venue",
+   "party",
+   "parties",
+   "event",
+   "wedding",
+   "corporate",
+   "exclusive",
+   "kids party",
+   "christening"
+  ],
+  "link": [
+   "Plan your event",
+   "HIRE"
+  ]
+ },
+ {
+  "q": "What's on at Love Shack?",
+  "a": "Gigs, parties, talks and nights out. See the full calendar and grab tickets on our events site.",
+  "k": [
+   "what's on",
+   "whats on",
+   "events",
+   "gig",
+   "gigs",
+   "music",
+   "dj",
+   "tickets",
+   "club",
+   "night"
+  ],
+  "link": [
+   "See what's on",
+   "EVENTS"
+  ]
+ },
+ {
+  "q": "Do you have a kids' menu?",
+  "a": "Yes, our Smaller Folk menu is available at weekend brunch for under 14s: cheesy broccoli pasta, smoothies, ice cream and juice.",
+  "k": [
+   "kids",
+   "kid",
+   "children",
+   "child",
+   "family",
+   "baby",
+   "toddler",
+   "high chair"
+  ],
+  "link": [
+   "Brunch menu",
+   "/menu/brunch/"
+  ]
+ },
+ {
+  "q": "Where are you and how do I get there?",
+  "a": "Arch 298–299, Cambridge Heath Road, London E2 9HA. We're in the railway arches at Cambridge Heath, halfway between Bethnal Green and Hackney.",
+  "k": [
+   "where",
+   "address",
+   "location",
+   "directions",
+   "station",
+   "get there",
+   "find you",
+   "postcode",
+   "map",
+   "tube",
+   "train",
+   "bus"
+  ],
+  "link": [
+   "Open in Google Maps",
+   "MAPS"
+  ]
+ },
+ {
+  "q": "Do you serve brunch?",
+  "a": "Every Saturday and Sunday, 11:00–15:00. Think full English, mushrooms on toast, French toast and eggs benedict, all vegan.",
+  "k": [
+   "brunch",
+   "breakfast",
+   "weekend",
+   "saturday",
+   "sunday",
+   "full english"
+  ],
+  "link": [
+   "Brunch menu",
+   "/menu/brunch/"
+  ]
+ },
+ {
+  "q": "Do you do lunch?",
+  "a": "Weekday lunch runs Wednesday to Friday, 12:00–15:00: Sri Lankan and South Indian dishes, with a meal deal for 9.5.",
+  "k": [
+   "lunch",
+   "midday",
+   "weekday"
+  ],
+  "link": [
+   "Lunch menu",
+   "/menu/lunch/"
+  ]
+ },
+ {
+  "q": "Do you have alcohol-free drinks?",
+  "a": "Plenty: homemade lemonades and shrubs, mushroom lattes, smoothies, cold-press juices, kombucha and an alcohol-free pale ale.",
+  "k": [
+   "alcohol free",
+   "alcohol-free",
+   "non alcoholic",
+   "non-alcoholic",
+   "mocktail",
+   "mocktails",
+   "sober",
+   "soft drink",
+   "no alcohol"
+  ],
+  "link": [
+   "Drinks menu",
+   "/menu/drinks/"
+  ]
+ },
+ {
+  "q": "Is there a happy hour?",
+  "a": "Yes. Look for the Happy Hour tag on our drinks menu, and ask the team for today's times.",
+  "k": [
+   "happy hour",
+   "cheap drinks",
+   "drinks deal"
+  ],
+  "link": [
+   "Drinks menu",
+   "/menu/drinks/"
+  ]
+ },
+ {
+  "q": "What are functional mushrooms?",
+  "a": "Mushrooms like Lion's Mane, chaga, cordyceps and reishi that we cook with and add to drinks. They're a big part of what makes Love Shack, Love Shack.",
+  "k": [
+   "functional",
+   "lion's mane",
+   "lions mane",
+   "chaga",
+   "reishi",
+   "cordyceps",
+   "mushroom",
+   "mushrooms",
+   "fungi"
+  ],
+  "link": [
+   "Mushroomy drinks",
+   "/menu/drinks/#mushroomy-drinks"
+  ]
+ },
+ {
+  "q": "What is the Climate Count?",
+  "a": "It's like a calorie count, but for the planet. Each dish shows how much water, emissions and biodiversity harm it saves compared with the meat version.",
+  "k": [
+   "climate",
+   "climate count",
+   "impact",
+   "environment",
+   "carbon",
+   "planet",
+   "sustainable",
+   "sustainability"
+  ],
+  "link": [
+   "Our impact",
+   "/impact/"
+  ]
+ },
+ {
+  "q": "Are you hiring?",
+  "a": "We're always keen to hear from good people. Email jobs@loveshackldn.com with a bit about you.",
+  "k": [
+   "job",
+   "jobs",
+   "hiring",
+   "work",
+   "career",
+   "vacancy",
+   "apply",
+   "cv"
+  ],
+  "link": [
+   "Email jobs",
+   "mailto:jobs@loveshackldn.com"
+  ]
+ },
+ {
+  "q": "How do I contact you?",
+  "a": "Email hi@loveshackldn.com or call 07717 756709. For events it's events@loveshackldn.com.",
+  "k": [
+   "contact",
+   "email",
+   "phone",
+   "call",
+   "speak",
+   "human",
+   "talk",
+   "number"
+  ],
+  "link": [
+   "Contact us",
+   "/contact/"
+  ]
+ },
+ {
+  "q": "Do you have a blog?",
+  "a": "We do: guides to Cambridge Heath and East London, mushrooms, pickling, date nights, dog-friendly spots and why we do what we do.",
+  "k": [
+   "blog",
+   "article",
+   "articles",
+   "guide",
+   "read",
+   "news"
+  ],
+  "link": [
+   "Read the blog",
+   "/blog/"
+  ]
+ }
 ]

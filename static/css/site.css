@@ -509,3 +509,56 @@ h1.giant.wrap-ok{white-space:normal}
   .js [data-rv],.js .ph[data-rv],.js .vhero .wrap>*,.js h1.giant{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important;transition:none!important}
   .ph img{height:100%}
 }
+
+/* ===== Groups, gift vouchers, blog ===== */
+@media (max-width:1180px){
+  .nav-toggle{display:inline-flex;align-items:center}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:8px 24px 24px;gap:0;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  .nav.open{display:flex}
+  .nav a{padding:14px 0;font-size:19px;border-bottom:1px solid rgba(0,0,0,.08)}
+  .nav .btn{margin-top:16px}
+}
+@media (min-width:1181px){.nav{gap:6px 22px}}
+.enquire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,6vw,80px);margin-top:clamp(72px,10vw,140px);padding-top:clamp(40px,6vw,72px);border-top:3px solid var(--ink);scroll-margin-top:100px}
+.enquire h2{font-size:clamp(40px,6vw,72px);margin:0 0 16px}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.ticks li{padding-left:28px;position:relative}
+.ticks li:before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;background:var(--ink)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+.form-grid select{width:100%;min-height:52px;font:inherit;padding:0 14px;border:2px solid currentColor;border-radius:0;background:#fff;color:inherit}
+@media (max-width:760px){.enquire,.form-grid{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.step{padding:28px 24px 32px 0}
+.step+.step{padding-left:24px;border-left:1px solid rgba(0,0,0,.12)}
+.step .num{display:block;font:900 clamp(56px,7vw,96px)/.9 var(--display);color:var(--ink);margin-bottom:14px}
+.step h2{font-size:28px;margin:0 0 8px}
+.step p{margin:0}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.step,.step+.step{padding-left:0;border-left:0;border-bottom:1px solid rgba(0,0,0,.12)}}
+.gift-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;background:var(--ink);color:#fff;padding:clamp(28px,5vw,56px);margin:clamp(48px,7vw,96px) 0}
+.gift-cta h2{font-size:clamp(36px,5vw,64px);margin:0 0 8px;color:#fff}
+.gift-cta p{margin:0;max-width:560px}
+.gift-cta .btn{background:#fff;color:var(--ink)}
+.post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:48px 32px}
+.post-card{display:block;text-decoration:none;color:inherit}
+.post-card .ph{aspect-ratio:10/7;overflow:hidden;margin-bottom:16px}
+.post-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.post-card:hover .ph img{transform:scale(1.05)}
+.post-card h3{font:900 clamp(26px,2.6vw,32px)/1.02 var(--display);text-transform:uppercase;color:var(--ink);margin:6px 0 10px}
+.post-card p{margin:0}
+.post-meta{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin:0}
+.post-hero{padding-top:clamp(28px,4vw,48px)}
+.post-title{font:900 clamp(44px,7vw,104px)/.92 var(--display);text-transform:uppercase;color:var(--ink);margin:18px 0 18px;max-width:1200px}
+.post-cover{margin-top:32px;aspect-ratio:16/9;overflow:hidden}
+.post-cover img{width:100%;height:118%;object-fit:cover}
+.post-body{max-width:760px;font-size:18px}
+.post-body h2{font-size:clamp(30px,3.6vw,44px);margin:48px 0 12px}
+.post-body h3{font-size:22px;margin:28px 0 6px}
+.post-body figure{margin:32px 0}
+.post-body figure img{width:100%;height:auto;display:block}
+.post-body blockquote{font:600 22px/1.4 var(--body);border-left:4px solid var(--ink);margin:28px 0;padding-left:20px}
+.post-cta{max-width:760px;margin-top:64px;padding:32px;border:3px solid var(--ink)}
+.post-cta h2{font-size:clamp(32px,4vw,48px);margin:0 0 8px}
+.more-posts{border-top:1px solid rgba(0,0,0,.1)}
+.more-posts h2{font-size:clamp(40px,6vw,80px);margin:0 0 32px}

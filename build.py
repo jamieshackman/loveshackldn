@@ -261,7 +261,7 @@ page("/suppliers/", "Our Suppliers", "Our Suppliers | Small, Local & Vegan | Lov
 E0 = site["emails"]
 hire = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">Love Shack is a restaurant, cocktail bar and large events space across three exposed-brick Victorian railway arches in Cambridge Heath. Book a corner, an arch or the whole place.</p></div>'
         + ed("wonky", "Parties &amp; celebrations", "<p>Birthdays, engagements, leaving dos and kids\' parties. Cocktails, sharing plates and a room that\'s all yours.</p>", ("Check dates &amp; enquire", site["hire_url"]))
-        + ed("duck", "Group feasts", f"<p>Tables of 15 or more pre-order from the food menu, so everything lands at once and nobody waits. Drinks-only groups over 15: email <a href=\"mailto:{E0['events']}\">{E0['events']}</a>.</p>", ("Plan a group booking", site["hire_url"]), flip=True)
+        + ed("duck", "Group feasts", f"<p>Tables of 15 or more pre-order from the food menu, so everything lands at once and nobody waits. Drinks-only groups over 15: email <a href=\"mailto:{E0['events']}\">{E0['events']}</a>.</p>", ("Plan a group booking", "/groups/"), flip=True)
         + ed("tickle", "Supper clubs, talks &amp; launches", "<p>From mushroom talks to raves. Bring the idea and we\'ll bring the arches, the bar and the kitchen.</p>", ("Email Lonan about space hire", f"mailto:{E0['hire']}"))
         + '<div class="prose" style="margin-top:72px"><h2>Good to know</h2><ul><li>Everything on site is vegan, including any cake you bring. We also make celebration cakes in-house.</li><li>The whole venue is dog friendly.</li></ul></div>')
 page("/venue-hire/", "Venue Hire", "Venue Hire East London | Private Hire & Party Venue in Railway Arches | Love Shack",
@@ -301,6 +301,137 @@ faq_body = '<div class="faq" style="max-width:860px">' + "".join(f'<details><sum
 page("/faq/", "FAQs", "FAQs: Bookings, Dogs, Allergies, Groups & More | Love Shack",
      "Answers to common questions about Love Shack: bookings, opening hours, dogs, gluten-free and allergies, large groups, cakes, payment and private hire.",
      faq_body, lead="Everything you wanted to know, and a few things you didn't.", extra_ld=[faq_ld], hero_img="english", strip=PHOTOS_6)
+
+# ---------- large groups ----------
+gift_url = site.get("gift_url") or f"mailto:{E['hello']}?subject=Gift%20voucher"
+groups = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">Birthdays, leaving dos, team nights and long-table feasts. Smaller groups can book straight through <a href="' + site["book_url"] + '">OpenTable</a>. For 15 or more, tell us what you\'re planning below and the events team will set it up.</p></div>'
+          + ed("duck", "Long-table feasts", "<p>Tables of 15 or more pre-order from the food menu, so every plate lands together and nobody waits. Sharing plates, mushroom wings, duck pancakes, the lot.</p>", ("Send an enquiry", "#enquire"))
+          + ed("wonky", "Drinks &amp; dancing", "<p>Drinks-only groups over 15 need a heads-up so we can save you space. For something more private, The Bunker hides behind a bookcase with its own bar.</p>", ("Send an enquiry", "#enquire"), flip=True)
+          + ed("bloody-bar", "Take over the whole place", "<p>Three arches, a cocktail bar and a vegan kitchen for 100+ guests. Full venue hire runs through our events team.</p>", ("Venue hire", "/venue-hire/"))
+          + f"""<div id="enquire" class="enquire" data-rv>
+<div><h2 class="cap">Group enquiry</h2><p>Fill this in and we'll come back to you with availability and next steps. Prefer email? <a href="mailto:{E['events']}">{E['events']}</a></p>
+<ul class="ticks"><li>15+ guests: food pre-order</li><li>Drinks-only 15+: let us know first</li><li>Everything's vegan, including any cake you bring</li><li>Dogs welcome</li></ul></div>
+<form name="group-booking" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="form-grid">
+<input type="hidden" name="form-name" value="group-booking"><p class="vh"><label>Leave this empty <input name="bot-field"></label></p>
+<div class="field"><label for="g-name">Your name</label><input id="g-name" name="name" autocomplete="name" required></div>
+<div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="g-phone">Phone</label><input id="g-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="g-guests">Number of guests</label><input id="g-guests" name="guests" type="number" min="2" max="300" inputmode="numeric" required></div>
+<div class="field"><label for="g-date">Date</label><input id="g-date" name="date" type="date" required></div>
+<div class="field"><label for="g-time">Arrival time</label><input id="g-time" name="time" type="time"></div>
+<div class="field"><label for="g-type">What are you after?</label><select id="g-type" name="type"><option>Dinner</option><option>Weekend brunch</option><option>Weekday lunch</option><option>Drinks only</option><option>Private area / The Bunker</option><option>Not sure yet</option></select></div>
+<div class="field"><label for="g-occ">Occasion</label><input id="g-occ" name="occasion" placeholder="Birthday, work do…"></div>
+<div class="field full"><label for="g-msg">Anything else?</label><textarea id="g-msg" name="message" rows="4" placeholder="Allergies, budget, timings, cake…"></textarea></div>
+<button class="btn btn-pink full" type="submit">Send group enquiry</button>
+</form></div>""")
+page("/groups/", "Large Groups", "Large Group Bookings in East London | Vegan Group Dining | Love Shack",
+     "Book a large group at Love Shack, Cambridge Heath: long-table vegan feasts, birthdays, team dinners and drinks for 15+. Send a group enquiry to our events team.",
+     groups, section="groups", lead="Long tables, big plates, bigger cocktails. Bring everyone.",
+     ctas=[("Send a group enquiry", "#enquire", "btn-ink"), ("Book under 15 on OpenTable", site["book_url"], "btn-ghost")], hero_img="duck", strip=PHOTOS_8)
+
+# ---------- gift vouchers ----------
+gifts = (f"""<div class="steps" data-rv>
+<div class="step"><span class="num">01</span><h2>Pick an amount</h2><p>Choose how much to put on it. Dinner for two, a round of cocktails, a weekend brunch: it's up to you.</p></div>
+<div class="step"><span class="num">02</span><h2>Pay online</h2><p>Checkout is handled securely by Lightspeed, the same system we use at the bar.</p></div>
+<div class="step"><span class="num">03</span><h2>It lands by email</h2><p>The voucher arrives with a QR code. Forward it, print it or pop it in a card.</p></div>
+<div class="step"><span class="num">04</span><h2>Spend it at the Shack</h2><p>Show the QR code at the till and we'll take it off the bill.</p></div>
+</div>
+<div class="gift-cta" data-rv><div><h2 class="cap">Give someone a night under the arches</h2><p>Perfect for birthdays, Christmas, thank-yous and anyone who still thinks they don't like vegan food.</p></div>
+<a class="btn btn-pink" href="{gift_url}">Buy a gift voucher</a></div>"""
+         + ed("wonky", "Cocktails on you", "<p>Tickle My Pickle, Wonky Pirate, a hot cocktail on a cold night. A voucher covers the bar as well as the kitchen.</p>", ("See the drinks menu", "/menu/drinks/"))
+         + ed("potatoes", "Brunch, lunch or dinner", "<p>Use it on the evening menu, weekend brunch or weekday lunch. Mushroom Mondays included.</p>", ("Browse the menus", "/menu/"), flip=True)
+         + '<div class="prose" style="margin-top:72px"><h2>Good to know</h2><ul><li>Vouchers are redeemed in person at Love Shack, Cambridge Heath.</li><li>Full terms are shown at checkout.</li>'
+         + f'<li>Buying for a team or need something bespoke? Email <a href="mailto:{E["hello"]}">{E["hello"]}</a>.</li></ul></div>')
+page("/gift-vouchers/", "Gift Vouchers", "Gift Vouchers | Vegan Restaurant & Cocktail Bar Gift Card, East London | Love Shack",
+     "Buy a Love Shack gift voucher online. Emailed instantly with a QR code and spent on vegan food and cocktails at our railway arches in Cambridge Heath, E2.",
+     gifts, section="gifts", lead="Food, cocktails and a good night out, wrapped up and emailed in minutes.",
+     ctas=[("Buy a gift voucher", gift_url, "btn-ink")], hero_img="wonky", strip=PHOTOS_6)
+
+# ---------- blog ----------
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def wix(file_id, w, h, mode="fill"):
+    ext = "png" if file_id.lower().endswith(".png") else "jpg"
+    extra = ",al_c" if mode == "fill" else ""
+    return f"https://static.wixstatic.com/media/{file_id}/v1/{mode}/w_{w},h_{h}{extra},q_80,enc_auto/image.{ext}"
+
+
+def inline(t):
+    t = html.escape(t, quote=False)
+    t = re.sub(r"\[\[(.+?)\|(.+?)\]\]", lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    return t.replace("**", "")
+
+
+def render_blocks(blocks, title):
+    merged = []  # Wix sometimes splits one sentence across two paragraphs
+    for b in blocks:
+        if b["t"] == "p" and merged and merged[-1]["t"] == "p" and not re.search(r"[.!?:'\"”’)…]\s*$", merged[-1]["x"]) and (b["x"][:1].islower() or (len(merged[-1]["x"]) > 60 and re.search(r"[a-z,]\s*$", merged[-1]["x"]) and not merged[-1]["x"].startswith("**"))):
+            merged[-1] = {"t": "p", "x": merged[-1]["x"].rstrip() + " " + b["x"]}
+        else:
+            merged.append(b)
+    blocks = merged
+    out, faq, in_faq, q = [], [], False, None
+    first_img = True
+    for b in blocks:
+        t = b["t"]
+        if t == "img":
+            if first_img:  # first image is the cover, shown in the header
+                first_img = False
+                continue
+            out.append(f'<figure class="ph"><img src="{wix(b["id"], 1200, 1200, "fit")}" alt="" loading="lazy" width="{b.get("w") or 1200}" height="{b.get("h") or 800}"></figure>')
+        elif t == "h":
+            in_faq = "frequently asked" in b["x"].lower()
+            out.append(f'<h2>{inline(b["x"])}</h2>')
+        elif t == "p":
+            x = b["x"]
+            if in_faq and x.startswith("**") and x.endswith("**"):
+                q = x.strip("*").strip()
+                out.append(f"<h3>{html.escape(q)}</h3>")
+            else:
+                if in_faq and q:
+                    faq.append((q, re.sub(r"\[\[(.+?)\|.+?\]\]", r"\1", x).replace("**", ""))); q = None
+                out.append(f"<p>{inline(x)}</p>")
+        elif t in ("ul", "ol"):
+            out.append(f"<{t}>" + "".join(f"<li>{inline(i)}</li>" for i in b["i"]) + f"</{t}>")
+        elif t == "q":
+            out.append(f"<blockquote>{inline(b['x'])}</blockquote>")
+    return "\n".join(out), faq
+
+
+posts = []
+for f in (ROOT / "data/blog").glob("*.json"):
+    p = json.loads(f.read_text())
+    d = datetime.date.fromisoformat(p["firstPublishedDate"][:10])
+    p["date_label"] = f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+    p["html"], p["faq"] = render_blocks(p["blocks"], p["title"])
+    p["cover_l"] = wix(p["cover"], 1600, 900) if p.get("cover") else None
+    p["cover_m"] = wix(p["cover"], 800, 560) if p.get("cover") else None
+    ex = re.sub(r"\s+", " ", p.get("excerpt") or "").strip()
+    p["short"] = (ex[:150].rsplit(" ", 1)[0] + "…") if len(ex) > 150 else ex
+    p["desc"] = (ex[:155].rsplit(" ", 1)[0] + "…") if len(ex) > 158 else ex
+    posts.append(p)
+posts.sort(key=lambda p: p["firstPublishedDate"], reverse=True)
+
+blog_cards = '<div class="post-grid">' + "".join(env.get_template("_postcard.html").render(r=r) for r in posts) + "</div>"
+blog_ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Love Shack Blog", "url": f"{site['url']}/blog/", "publisher": {"@id": ORG_ID},
+           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{site['url']}/blog/{p['slug']}/", "datePublished": p["firstPublishedDate"]} for p in posts]}
+page("/blog/", "Blog", "Blog: Vegan Food, Mushrooms & East London Guides | Love Shack",
+     "The Love Shack blog: guides to Cambridge Heath and East London, gourmet and functional mushrooms, pickling, vegan date nights, dog-friendly dining and more.",
+     blog_cards, section="blog", lead="Mushrooms, pickles, neighbourhood guides and the odd love letter to East London.", extra_ld=[blog_ld])
+
+for i, p in enumerate(posts):
+    url = f"/blog/{p['slug']}/"
+    ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
+           "datePublished": p["firstPublishedDate"], "dateModified": p.get("lastPublishedDate") or p["firstPublishedDate"],
+           "image": p["cover_l"], "mainEntityOfPage": f"{site['url']}{url}", "url": f"{site['url']}{url}",
+           "author": {"@type": "Organization", "name": "Love Shack", "url": site["url"] + "/"}, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"},
+          crumbs(("Blog", "/blog/"), (p["title"], url))]
+    if p["faq"]:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]})
+    related = [posts[(i + k) % len(posts)] for k in (1, 2, 3)]
+    write(url, "post.html", p=p, related=related, section="blog", title=f"{p['title']} | Love Shack Blog", description=p["desc"], jsonld=ld, og_image=None, og_image_url=p["cover_l"])
 
 page("/thanks/", "Thank you!", "Thanks | Love Shack", "Thanks for getting in touch with Love Shack.",
      '<p style="font-size:20px">Got it. We\'ll be in touch soon.</p><p><a class="btn btn-pink" href="/">Back home</a></p>')
@@ -349,6 +480,9 @@ Key facts:
 - [Climate Count / food impact]({site['url']}/impact/)
 - [Suppliers]({site['url']}/suppliers/)
 - [Venue hire]({site['url']}/venue-hire/)
+- [Large group bookings]({site['url']}/groups/)
+- [Gift vouchers]({site['url']}/gift-vouchers/)
+- [Blog]({site['url']}/blog/)
 - [FAQs]({site['url']}/faq/)
 - [Contact, hours and location]({site['url']}/contact/)
 
@@ -356,6 +490,7 @@ Key facts:
 - [Full menus as markdown]({site['url']}/llms-full.txt)
 - [Full menus as JSON]({site['url']}/menu.json)
 """
+llms += "\n## Blog\n" + "".join(f"- [{p['title']}]({site['url']}/blog/{p['slug']}/): {p['desc']}\n" for p in posts)
 (DIST / "llms.txt").write_text(llms)
 full = llms + "\n\n# Full menus (prices in GBP)\n\n" + "\n".join(md_menu(m) for m in menus) + "\n## FAQs\n" + "\n".join(f"**{f['q']}** {f['a']}" for f in faqs) + "\n"
 (DIST / "llms-full.txt").write_text(full)
@@ -396,6 +531,9 @@ Sitemap: {site['url']}/sitemap.xml
 /restaurant-impact-calculator    /impact/              301
 # Send the root domain to www
 https://loveshackldn.com/*       https://www.loveshackldn.com/:splat  301!
-# TODO before go-live: migrate blog posts, then map /blog and /post/* here
+/blog                            /blog/                301
+/post/:slug                      /blog/:slug/          301
+/blog/page/*                     /blog/                301
+/gift-cards                      /gift-vouchers/       301
 """)
 print(f"Built {len(pages)} pages into {DIST}")

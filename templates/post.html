@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="post">
+  <header class="post-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span>{{ p.title }}</span></nav>
+      <h1 class="post-title" data-rv>{{ p.title }}</h1>
+      <p class="post-meta"><time datetime="{{ p.firstPublishedDate[:10] }}">{{ p.date_label }}</time> · {{ p.minutesToRead }} min read</p>
+    </div>
+    {% if p.cover %}<div class="wrap"><div class="ph post-cover" data-par="0.04"><img src="{{ p.cover_l }}" alt="{{ p.title }}" fetchpriority="high"></div></div>{% endif %}
+  </header>
+  <div class="section"><div class="wrap"><div class="prose post-body">{{ p.html|safe }}</div>
+    <aside class="post-cta" data-rv>
+      <h2>Come and see for yourself</h2>
+      <p>{{ site.address.street }}, {{ site.address.locality }} {{ site.address.postcode }}. 100% vegan, dog friendly, open late.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-pink" href="{{ site.book_url }}">Book a table</a><a class="btn btn-ghost" href="/menu/">See the menus</a></div>
+    </aside>
+  </div></div>
+</article>
+<section class="section more-posts"><div class="wrap">
+  <h2 class="cap">More from the blog</h2>
+  <div class="post-grid">{% for r in related %}{% include "_postcard.html" %}{% endfor %}</div>
+  <p style="margin-top:32px"><a class="arrow" href="/blog/">All posts <span aria-hidden="true">→</span></a></p>
+</div></section>
+{% endblock %}
