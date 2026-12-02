@@ -114,65 +114,49 @@
     ]
   },
   "photos": {
-    "wings": [
-      "f623b9_585fbe7801b9463e995b4c20d8f8becb~mv2.jpg",
-      "Crispy oyster mushroom wings with a cocktail"
+    "duck": [
+      "duck",
+      "No Sin Duck Pancakes: shredded oyster mushroom in hoisin with cucumber, carrot and chilli"
     ],
-    "karaage": [
-      "f623b9_1856cf01a1a44c5cb8d85dd8cc692e29~mv2.jpg",
-      "Tofu karaage with smacked cucumber and chilli"
+    "tickle": [
+      "tickle",
+      "Tickle My Pickle cocktail with a salted rim and pickle garnish"
     ],
-    "mushrooms": [
-      "f623b9_2798cf363b704a5eb33709afc0c29de9~mv2.jpg",
-      "Seared wild mushrooms with pea shoots"
+    "potatoes": [
+      "potatoes",
+      "Papas arrugadas with mojo rojo and mojo verde by candlelight"
     ],
-    "toffee": [
-      "f623b9_3e206b60bc024655b682af1cb745e481~mv2.jpg",
-      "Sticky toffee pudding with vanilla ice cream"
+    "bloody-bar": [
+      "bloody-bar",
+      "Pickled Kimchi Bloody Mary on the bar with East London Liquor Co. vodka"
     ],
-    "salad": [
-      "f623b9_cb9e94dfe6e34594b2103466cff240d6~mv2.jpg",
-      "A colourful salad in a blue bowl on patterned tiles"
+    "kimchi": [
+      "kimchi",
+      "Kimchi and Asian slaw salad in a pink glass bowl"
     ],
-    "cabbage": [
-      "f623b9_bbd7e9bb0caa4636968368c38f25889d~mv2.jpg",
-      "Hispi cabbage with mushrooms in a golden broth"
+    "wonky": [
+      "wonky",
+      "Wonky Pirate rum cocktail with dried lime and mint"
     ],
-    "cocktail": [
-      "f623b9_5634c25152b449ecab380b1fdb5c34b1~mv2.jpg",
-      "A raspberry cocktail at the bar under the brick arches"
+    "noodles": [
+      "noodles",
+      "Sticky aubergine noodles with red chilli, spring onion and sesame"
     ],
-    "tacos": [
-      "f623b9_1d3b78abb7b14144828e9af1a2966a6e~mv2.jpg",
-      "Loaded tacos and a cocktail on a tiled table"
+    "brulee": [
+      "brulee",
+      "Vegan crème brûlée in a vintage glass"
     ],
-    "spread": [
-      "f623b9_8db947c5320844ebb93ad022bb1cf6b7~mv2.jpg",
-      "A vegan brunch spread with a Bloody Mary"
+    "ramen": [
+      "ramen",
+      "Mushroom ramen with lotus root and chopsticks, with chocolate mousse"
     ],
-    "caesar": [
-      "f623b9_1ca473388917456682dbb58685409a8a~mv2.jpg",
-      "King oyster mushroom Caesar salad with a cocktail"
+    "bloody": [
+      "bloody",
+      "Two Bloody Marys with pickles and lime"
     ],
-    "rum": [
-      "f623b9_4c289224a85445c49272a2ce49a4247b~mv2.jpg",
-      "A rum cocktail with cinnamon and mint on the bar"
-    ],
-    "bowl": [
-      "f623b9_fcafb5cb88524d1bbeec582b8aea1454~mv2.jpg",
-      "A bowl of tofu, shiitake and radish eaten with chopsticks"
-    ],
-    "frenchtoast": [
-      "f623b9_bb48c7439f10457ebe56c05278cbc0da~mv2.jpg",
-      "Caramelised French toast with pear and berries"
-    ],
-    "english": [
-      "f623b9_da70141e8b934247a5b613cb08c12571~mv2.jpg",
-      "The Whole Lotta Love vegan full English"
-    ],
-    "burger": [
-      "f623b9_2b38d7f65000463680d99695eae87849~mv2.jpg",
-      "A loaded burger in a glossy brioche bun"
+    "smoothie": [
+      "smoothie",
+      "Two chocolate smoothies held up among the plants at Love Shack"
     ]
   },
   "hero_video": "https://video.wixstatic.com/video/f623b9_bed04dd7999e46009f63ebe106f673fb"
