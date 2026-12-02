@@ -68,7 +68,7 @@
       <p style="font-size:20px;max-width:560px">25% off our mushroom dishes every Monday night. It's bookings only, so grab your table.</p>
       <a class="btn btn-ink" href="{{ site.book_url }}">Book Monday</a>
     </div>
-    <div class="arch" style="flex:0 1 340px;height:400px"><img src="{{ ph('mushrooms', 680, 800) }}" alt="{{ alt('mushrooms') }}" loading="lazy"></div>
+    <div class="pair small" style="flex:0 1 420px"><div class="ph p1" data-par="0.06"><img src="{{ ph('ramen', 900, 900) }}" alt="{{ alt('ramen') }}" loading="lazy"></div><div class="ph p2" data-par="-0.06"><img src="{{ ph('potatoes', 600, 600) }}" alt="{{ alt('potatoes') }}" loading="lazy"></div></div>
   </div>
 </section>
 
@@ -93,8 +93,8 @@
       <h2>Like a calorie count, but for the planet</h2>
       <p style="font-size:19px;max-width:600px">Every dish on our menu shows how much water, emissions and biodiversity harm it saves compared with the meat version. Our Lion's Mane steak uses 99% less water than a beef steak.</p>
       <dl class="grid" style="margin:28px 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
-        <div><dt class="display accent" style="font-size:48px">-99%</dt><dd style="margin:0">water vs beef steak</dd></div>
-        <div><dt class="display accent" style="font-size:48px">-93%</dt><dd style="margin:0">emissions vs beef steak</dd></div>
+        <div><dt class="display accent" style="font-size:48px"><span data-count="99" data-prefix="-" data-suffix="%">-99%</span></dt><dd style="margin:0">water vs beef steak</dd></div>
+        <div><dt class="display accent" style="font-size:48px"><span data-count="93" data-prefix="-" data-suffix="%">-93%</span></dt><dd style="margin:0">emissions vs beef steak</dd></div>
         <div><dt class="display accent" style="font-size:48px">0</dt><dd style="margin:0">trees cut down, ever</dd></div>
         <div><dt class="display accent" style="font-size:48px">None</dt><dd style="margin:0">animals harmed. Duh.</dd></div>
       </dl>

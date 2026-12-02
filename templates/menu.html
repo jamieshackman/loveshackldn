@@ -2,17 +2,20 @@
 {% block main %}
 <section class="page-hero">
   <div class="wrap">
-    <span class="lsmark stamp" aria-hidden="true"></span>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/menu/">Menus</a> / {{ m.short }}</nav>
+    <h1 class="giant" data-fit>{{ m.short }}</h1>
     <div class="copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/menu/">Menus</a> / {{ m.short }}</nav>
-      <h1>{{ m.name }}</h1>
+      <p class="eyebrow">{{ m.name }}</p>
       <p>{{ m.intro }}</p>
       <p style="font-weight:700">Served: {{ m.served }}</p>
       <div class="menu-tabs" aria-label="Menus">
         {% for o in menus %}<a href="/menu/{{ o.slug }}/"{% if o.slug == m.slug %} aria-current="page"{% endif %}>{{ o.short }}</a>{% endfor %}
       </div>
     </div>
-    <div class="arch hero-img"><img src="{{ ph(m.hero, 880, 720) }}" alt="{{ alt(m.hero) }}" width="440" height="360" fetchpriority="high"></div>
+    <div class="pair">
+      <div class="ph p1" data-par="0.06"><img src="{{ ph(m.hero, 1200, 900) }}" alt="{{ alt(m.hero) }}" fetchpriority="high"></div>
+      <div class="ph p2" data-par="-0.05"><img src="{{ ph(m.breaks[0], 700, 700) }}" alt="{{ alt(m.breaks[0]) }}" loading="lazy"></div>
+    </div>
   </div>
 </section>
 <nav class="menu-bar" aria-label="Sections in this menu">

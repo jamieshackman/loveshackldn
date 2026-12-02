@@ -63,6 +63,19 @@ def collage(keys, cols=4):
     return list(zip(keys, cls))
 
 
+def ed(key, title, text, link=None, flip=False):
+    """Knead/Hockley-style editorial row: big photo + text, with an overlapping second photo."""
+    k2 = SECOND_ED.get(key)
+    a = f'<a class="arrow" href="{link[1]}">{link[0]} <span aria-hidden="true">→</span></a>' if link else ""
+    return (f'<section class="ed{" flip" if flip else ""}" data-rv><div class="ed-media">'
+            f'<div class="ph e1" data-par="0.05"><img src="{ph(key, 1200, 1000)}" alt="{html.escape(alt(key))}" loading="lazy"></div>'
+            + (f'<div class="ph e2" data-par="-0.06"><img src="{ph(k2, 700, 700)}" alt="{html.escape(alt(k2))}" loading="lazy"></div>' if k2 else "")
+            + f'</div><div class="ed-text"><h2>{title}</h2>{text}{a}</div></section>')
+
+
+SECOND_ED = {"duck": "kimchi", "noodles": "ramen", "smoothie": "brulee", "bloody-bar": "tickle", "ramen": "potatoes", "potatoes": "bloody", "wonky": "bloody-bar", "tickle": "wonky", "kimchi": "duck", "bloody": "smoothie"}
+
+
 def img_raw(url):
     return url
 
@@ -156,13 +169,14 @@ def write(path, tpl, **ctx):
         pages.append(path)
 
 
+SECOND = {"wonky": "bloody", "bloody-bar": "tickle", "potatoes": "kimchi", "kimchi": "noodles", "tickle": "wonky", "brulee": "smoothie", "duck": "potatoes", "noodles": "ramen", "ramen": "brulee", "bloody": "potatoes", "smoothie": "duck"}
 PHOTOS_8 = ["wonky", "potatoes", "bloody", "noodles", "brulee", "tickle", "ramen", "smoothie"]
 PHOTOS_6 = ["duck", "kimchi", "bloody-bar", "brulee", "tickle", "potatoes"]
 
 
-def page(path, h1, title, description, body, section=None, lead=None, ctas=None, extra_ld=None, hero_img=None, strip=None):
+def page(path, h1, title, description, body, section=None, lead=None, ctas=None, extra_ld=None, hero_img=None, strip=None, hero_img2=None):
     ld = [crumbs((h1, path))] + (extra_ld or [])
-    write(path, "page.html", h1=h1, title=title, description=description, body=body, section=section, lead=lead, ctas=ctas, jsonld=ld, hero_img=hero_img, strip=strip, og_image=hero_img)
+    write(path, "page.html", h1=h1, title=title, description=description, body=body, section=section, lead=lead, ctas=ctas, jsonld=ld, hero_img=hero_img, hero_img2=hero_img2 or SECOND.get(hero_img), strip=strip, og_image=hero_img)
 
 
 if DIST.exists():
@@ -232,42 +246,24 @@ page("/impact/", "Our Food Impact", "The Climate Count: Our Vegan Food's Environ
      "Love Shack's Climate Count shows the water, emissions, deforestation and biodiversity saving of every vegan dish compared with its meat equivalent, backed by peer-reviewed research.",
      impact, lead="You've seen a calorie count on a menu. This is a Climate Count.", hero_img="cabbage", strip=PHOTOS_6)
 
-suppliers = f"""<div class="split"><div class="prose">
-<p style="font-size:20px">We'd always rather work with suppliers who are smaller, artisanal and as local as possible.</p>
-<p>When we choose who to work with we look beyond the product. Is the business vegan? Where do the ingredients come from and how transparent is the supply chain? How is it packaged, delivered and produced? And does it fit who we are?</p>
-<h2>Some of the people behind your plate</h2>
-<h3><a href="https://clubcultured.com/" rel="noopener">Club Cultured</a>: tempeh</h3>
-<p>We were the first restaurant to cook with Club Cultured's tempeh. It's now stocked far and wide, including at Wagamama.</p>
-<h3>Tofu from round the corner</h3>
-<p>Our tofu is made with European soya beans by a producer about a mile away on Brick Lane.</p>
-<h3>Sanctuary Coffee</h3>
-<p>Sanctuary Coffee donates £1 from every kilo sold to animal sanctuaries. We serve it with UK-made Moma oat milk.</p>
-<h3>Jiddler's Tipple</h3>
-<p>Award-winning, gluten-free, carbon-negative craft beer brewed in North London.</p>
-<h3>The Fungi Folk</h3>
-<p>Our cordyceps come from The Fungi Folk in Wales.</p>
-<h3>Friends and neighbours</h3>
-<p>Some of the first products we ever stocked came from friends' small businesses, and we still love championing them.</p>
-</div><div class="side-photos"><div class="arch"><img src="{ph('bowl', 840, 920)}" alt="{alt('bowl')}" loading="lazy"></div><div class="ph"><img src="{ph('english', 840, 520)}" alt="{alt('english')}" loading="lazy"></div></div></div>"""
+suppliers = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">We\'d always rather work with suppliers who are smaller, artisanal and as local as possible.</p>'
+             '<p>When we choose who to work with we look beyond the product. Is the business vegan? Where do the ingredients come from and how transparent is the supply chain? How is it packaged, delivered and produced? And does it fit who we are?</p></div>'
+             + ed("duck", "Club Cultured tempeh", "<p>We were the first restaurant to cook with Club Cultured\'s tempeh. It\'s now stocked far and wide, including at Wagamama.</p>", ("clubcultured.com", "https://clubcultured.com/"))
+             + ed("noodles", "Tofu from round the corner", "<p>Our tofu is made with European soya beans by a producer about a mile away on Brick Lane.</p>", flip=True)
+             + ed("smoothie", "Sanctuary Coffee", "<p>Sanctuary Coffee donates £1 from every kilo sold to animal sanctuaries. We serve it with UK-made Moma oat milk.</p>")
+             + ed("bloody-bar", "Jiddler\'s Tipple", "<p>Award-winning, gluten-free, carbon-negative craft beer brewed in North London.</p>", flip=True)
+             + ed("ramen", "The Fungi Folk", "<p>Our cordyceps come from The Fungi Folk in Wales, the backbone of our mushroomy drinks.</p>")
+             + ed("potatoes", "Friends &amp; neighbours", "<p>Some of the first products we ever stocked came from friends\' small businesses, and we still love championing them.</p>", flip=True))
 page("/suppliers/", "Our Suppliers", "Our Suppliers | Small, Local & Vegan | Love Shack",
      "Love Shack works with small, artisanal, local suppliers: Club Cultured tempeh, Brick Lane tofu, Sanctuary Coffee, Jiddler's Tipple beer and more.",
-     suppliers, section="about", lead="Smaller, artisanal and as local as possible.", hero_img="salad")
+     suppliers, section="about", lead="Smaller, artisanal and as local as possible.", hero_img="kimchi")
 
-hire = f"""<div class="feature" style="align-items:flex-start">
-<div class="prose" style="flex:1 1 460px">
-<p style="font-size:20px">Love Shack is a restaurant, cocktail bar and large events space across three exposed-brick Victorian railway arches in Cambridge Heath. Book a corner, an arch or the whole place.</p>
-<h2>What we host</h2>
-<ul><li>Birthdays and celebrations</li><li>Kids' parties</li><li>Private hire and exclusive use</li><li>Group dinners and pre-ordered feasts</li><li>Supper clubs, talks, gigs and launches</li></ul>
-<h2>Good to know</h2>
-<ul>
-<li>Tables of 15 or more need a food pre-order. For drinks-only groups over 15, email <a href="mailto:{site['emails']['events']}">{site['emails']['events']}</a>.</li>
-<li>Everything on site is vegan, including any cake you bring. We also make celebration cakes in-house.</li>
-<li>The whole venue is dog friendly.</li>
-</ul>
-<p style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-pink" href="{site['hire_url']}">Check dates &amp; enquire</a><a class="btn btn-ghost" href="mailto:{site['emails']['hire']}">Email Lonan about space hire</a></p>
-</div>
-<div class="arch" style="flex:0 1 400px;height:520px"><img src="{ph('tacos', 800, 1040)}" alt="{alt('tacos')}" loading="lazy"></div>
-</div>"""
+E0 = site["emails"]
+hire = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">Love Shack is a restaurant, cocktail bar and large events space across three exposed-brick Victorian railway arches in Cambridge Heath. Book a corner, an arch or the whole place.</p></div>'
+        + ed("wonky", "Parties &amp; celebrations", "<p>Birthdays, engagements, leaving dos and kids\' parties. Cocktails, sharing plates and a room that\'s all yours.</p>", ("Check dates &amp; enquire", site["hire_url"]))
+        + ed("duck", "Group feasts", f"<p>Tables of 15 or more pre-order from the food menu, so everything lands at once and nobody waits. Drinks-only groups over 15: email <a href=\"mailto:{E0['events']}\">{E0['events']}</a>.</p>", ("Plan a group booking", site["hire_url"]), flip=True)
+        + ed("tickle", "Supper clubs, talks &amp; launches", "<p>From mushroom talks to raves. Bring the idea and we\'ll bring the arches, the bar and the kitchen.</p>", ("Email Lonan about space hire", f"mailto:{E0['hire']}"))
+        + '<div class="prose" style="margin-top:72px"><h2>Good to know</h2><ul><li>Everything on site is vegan, including any cake you bring. We also make celebration cakes in-house.</li><li>The whole venue is dog friendly.</li></ul></div>')
 page("/venue-hire/", "Venue Hire", "Venue Hire East London | Private Hire & Party Venue in Railway Arches | Love Shack",
      "Hire Love Shack for birthdays, kids' parties, private hire and events: three Victorian railway arches with a cocktail bar and 100% vegan kitchen in Cambridge Heath, E2.",
      hire, section="hire", lead="Three arches, a cocktail bar and a vegan kitchen. Your party.",

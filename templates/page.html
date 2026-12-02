@@ -2,14 +2,16 @@
 {% block main %}
 <section class="page-hero{% if not hero_img %} no-img{% endif %}">
   <div class="wrap">
-    <span class="lsmark stamp" aria-hidden="true"></span>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / {{ h1 }}</nav>
+    <h1 class="giant" data-fit>{{ h1 }}</h1>
     <div class="copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / {{ h1 }}</nav>
-      <h1>{{ h1 }}</h1>
       {% if lead %}<p>{{ lead }}</p>{% endif %}
       {% if ctas %}<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">{% for c in ctas %}<a class="btn {{ c[2] }}" href="{{ c[1] }}">{{ c[0] }}</a>{% endfor %}</div>{% endif %}
     </div>
-    {% if hero_img %}<div class="arch hero-img"><img src="{{ ph(hero_img, 880, 720) }}" alt="{{ alt(hero_img) }}" width="440" height="360" fetchpriority="high"></div>{% endif %}
+    {% if hero_img %}<div class="pair">
+      <div class="ph p1" data-par="0.06"><img src="{{ ph(hero_img, 1200, 900) }}" alt="{{ alt(hero_img) }}" fetchpriority="high"></div>
+      {% if hero_img2 %}<div class="ph p2" data-par="-0.05"><img src="{{ ph(hero_img2, 700, 700) }}" alt="{{ alt(hero_img2) }}" loading="lazy"></div>{% endif %}
+    </div>{% endif %}
   </div>
 </section>
 <div class="section"><div class="wrap">{{ body|safe }}</div></div>

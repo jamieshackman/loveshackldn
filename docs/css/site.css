@@ -437,3 +437,75 @@ h1 .accent,h2 .accent,h1 .mustard,h2 .mustard,h2 .pink{color:inherit}
 .btn{padding:15px 32px;min-height:54px;font-size:15px}
 .btn-sm{padding:11px 24px;min-height:46px}
 .nav .btn{padding:11px 22px;min-height:46px;font-size:13px}
+
+/* ===== SLICK & DYNAMIC (Dec 2026) ===== */
+/* giant fit-to-width titles (Knead style) */
+.page-hero{padding:0;border-bottom:0}
+.page-hero .wrap{display:block;padding-top:40px;padding-bottom:72px}
+.page-hero .crumbs{margin-bottom:8px}
+h1.giant{display:block;white-space:nowrap;font-size:clamp(64px,18vw,300px);line-height:.82;margin:0 0 40px;letter-spacing:-.005em}
+h1.giant.wrap-ok{white-space:normal}
+.page-hero .copy{display:inline-block;vertical-align:top;width:min(100%,520px);padding:0}
+.page-hero .copy p{text-transform:uppercase;font-size:15px;color:var(--text)}
+.page-hero .pair{float:right;width:min(56%,700px);margin-top:-8px}
+.page-hero::after{content:"";display:block;clear:both}
+@media (max-width:860px){.page-hero .pair{float:none;width:100%;margin-top:40px}}
+
+/* overlapping photo pairs (Hockley style) */
+.pair{position:relative;aspect-ratio:5/4}
+.pair .p1{position:absolute;inset:0 18% 14% 0}
+.pair .p2{position:absolute;width:42%;aspect-ratio:1;right:0;bottom:0;border:8px solid #fff;z-index:2}
+.bg-orange .pair .p2{border-color:var(--orange)}
+.pair.small{aspect-ratio:1}
+.ph{overflow:hidden}
+.ph img{width:100%;height:118%;object-fit:cover;will-change:transform}
+
+/* editorial rows */
+.ed{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;margin:0 0 clamp(72px,10vw,140px)}
+.ed.flip .ed-media{order:2}
+.ed-media{position:relative;aspect-ratio:6/5}
+.ed-media .e1{position:absolute;inset:0 20% 16% 0}
+.ed.flip .ed-media .e1{inset:0 0 16% 20%}
+.ed-media .e2{position:absolute;width:44%;aspect-ratio:1;right:0;bottom:0;border:8px solid #fff;z-index:2}
+.ed.flip .ed-media .e2{right:auto;left:0}
+.ed-text h2{font-size:clamp(44px,6vw,92px);margin:0 0 20px}
+.ed-text p{font-size:16px;max-width:520px}
+@media (max-width:860px){.ed{grid-template-columns:1fr}.ed.flip .ed-media{order:0}}
+
+/* arrow links */
+.arrow{display:inline-flex;align-items:center;gap:12px;margin-top:18px;font:700 15px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--btn);text-decoration:none}
+.arrow span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.arrow:hover span{transform:translateX(10px)}
+.arrow::after{content:"";display:none}
+.panel .go{transition:letter-spacing .3s ease}.panel:hover .go{letter-spacing:.06em}
+
+/* header: shrink on scroll, hide on scroll down */
+.site-header{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.site-header .wrap{transition:min-height .3s}
+.site-header.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.site-header.scrolled .wrap{min-height:64px}
+.site-header.scrolled .logo .lsmark{height:46px}
+.site-header.hide{transform:translateY(-110%)}
+.logo .lsmark{transition:height .3s}
+
+/* scroll reveals (only when JS is on) */
+.js [data-rv]{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js [data-rv].in{opacity:1;transform:none}
+.js .ph[data-rv]{clip-path:inset(12% 0 0 0);transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1),opacity .9s,transform .9s;transition-delay:var(--d,0s)}
+.js .ph[data-rv].in{clip-path:inset(0)}
+.js h2[data-rv]{transform:translateY(70px)}
+
+/* image hover */
+.strip figure img,.card-link img,.ph img{transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .6s}
+.strip figure:hover img{transform:scale(1.06)}
+
+/* hero video: text rises in */
+.js .vhero .wrap>*{opacity:0;transform:translateY(30px);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+.js .vhero .wrap>*:nth-child(2){animation-delay:.12s}.js .vhero .wrap>*:nth-child(3){animation-delay:.24s}.js .vhero .wrap>*:nth-child(4){animation-delay:.36s}
+@keyframes rise{to{opacity:1;transform:none}}
+.js h1.giant{opacity:0;transform:translateY(40px);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) .05s forwards}
+
+@media (prefers-reduced-motion:reduce){
+  .js [data-rv],.js .ph[data-rv],.js .vhero .wrap>*,.js h1.giant{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important;transition:none!important}
+  .ph img{height:100%}
+}
