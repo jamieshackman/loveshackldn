@@ -433,3 +433,13 @@ h1 .accent,h2 .accent,h1 .mustard,h2 .mustard,h2 .pink{color:inherit}
 .vhero .hero-mark,.page-hero .stamp{display:none}
 .monogram{margin:48px 0 0;justify-content:flex-start}
 .monogram .lsmark{height:clamp(90px,10vw,130px)}
+/* chunkier buttons with a black outline */
+.btn,.btn-sm{border:3px solid #111;padding:16px 30px;min-height:56px;font-size:15px}
+.btn-sm{padding:12px 22px;min-height:48px;font-size:13px}
+.btn-pink,.btn-orange,.btn-navy,.btn-ink{border-color:#111}
+.btn-ghost{border-color:#111;color:var(--btn);background:#fff}
+.vhero .btn-ghost{background:transparent;color:#fff;border-color:#fff}
+.btn{box-shadow:4px 4px 0 #111}
+.btn:hover{box-shadow:6px 6px 0 #111;transform:translate(-2px,-2px)}
+.vhero .btn-ghost{box-shadow:4px 4px 0 rgba(0,0,0,.6)}
+.chat-fab{border:3px solid #111;box-shadow:4px 4px 0 #111}
