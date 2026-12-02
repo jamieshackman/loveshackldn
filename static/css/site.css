@@ -443,3 +443,4 @@ h1 .accent,h2 .accent,h1 .mustard,h2 .mustard,h2 .pink{color:inherit}
 .btn:hover{box-shadow:6px 6px 0 #111;transform:translate(-2px,-2px)}
 .vhero .btn-ghost{box-shadow:4px 4px 0 rgba(0,0,0,.6)}
 .chat-fab{border:3px solid #111;box-shadow:4px 4px 0 #111}
+.nav .btn{padding:10px 20px;min-height:46px;font-size:13px;margin-right:6px}
