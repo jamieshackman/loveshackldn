@@ -640,7 +640,7 @@ book_body = f'''<div class="book-wrap">
 </ul></aside></div>'''
 page("/book/", "Book a Table", "Book a Table | Love Shack, Vegan Restaurant in Cambridge Heath, E2",
      "Book a table at Love Shack, the 100% vegan restaurant and cocktail bar in railway arches at Cambridge Heath, East London. Live availability for lunch, brunch and dinner.",
-     book_body, section="book", lead="Pick a time and you're in. Live availability from OpenTable.", hero_img="potatoes")
+     book_body, section="book", lead="Pick a time and you're in. Live availability from OpenTable.")
 
 # ---------- Christmas parties ----------
 H = site["hire"]
