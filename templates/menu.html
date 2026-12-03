@@ -34,7 +34,7 @@
     <div>
       {% set nb = m.breaks|length %}
       {% for s in m.sections %}
-      <section class="menu-section" id="{{ s.id }}" aria-labelledby="{{ s.id }}-h">
+      <section class="menu-section{% if s.name in ['Big Plates', 'Pickle Backs', 'Brunch', 'Coconut Rice, Curry & Dhal'] %} featured{% endif %}" id="{{ s.id }}" aria-labelledby="{{ s.id }}-h">
         <h2 id="{{ s.id }}-h">{{ s.name }}</h2>
         {% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
         <ul class="items">

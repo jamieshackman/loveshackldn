@@ -36,15 +36,19 @@
     <a class="btn btn-pink btn-sm head-book" href="{{ site.book_url }}">Book</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav" aria-label="Main">
+      <div class="nav-l">
       <a href="/menu/"{% if section == 'menu' %} aria-current="page"{% endif %}>Food &amp; Drink</a>
       <a href="{{ site.events_url }}">What's On</a>
       <a href="/groups/"{% if section == 'groups' %} aria-current="page"{% endif %}>Large Groups</a>
       <a href="/venue-hire/"{% if section == 'hire' %} aria-current="page"{% endif %}>Venue Hire</a>
+      </div>
+      <div class="nav-r">
       <a href="/gift-vouchers/"{% if section == 'gifts' %} aria-current="page"{% endif %}>Gift Vouchers</a>
-      <a href="/blog/"{% if section == 'blog' %} aria-current="page"{% endif %}>Blog</a>
       <a href="/about/"{% if section == 'about' %} aria-current="page"{% endif %}>About</a>
       <a href="/contact/"{% if section == 'contact' %} aria-current="page"{% endif %}>Find Us</a>
       <a class="btn btn-pink btn-sm" href="{{ site.book_url }}">Book a table</a>
+      </div>
+      <a class="nav-extra" href="/blog/"{% if section == 'blog' %} aria-current="page"{% endif %}>Blog</a>
     </nav>
   </div>
 </header>
@@ -57,6 +61,12 @@
   <a href="tel:{{ site.phone_intl }}">Call</a>
 </nav>
 <footer class="site-footer">
+  <div class="foot-book">
+    <h2 class="foot-book-h">Book a table</h2>
+    <p>The arches fill up fast, especially Fridays and Saturdays. Save yourself the heartbreak and book ahead.</p>
+    <p class="foot-book-addr">{{ site.address.street }}, {{ site.address.locality }} {{ site.address.postcode }}<br><a href="tel:{{ site.phone_intl }}">{{ site.phone }}</a> · <a href="mailto:{{ site.emails.hello }}">{{ site.emails.hello }}</a></p>
+    <a class="btn foot-book-btn" href="{{ site.book_url }}">Book your table</a>
+  </div>
   <div class="wrap">
     <div class="cols">
       <div>
@@ -106,6 +116,7 @@
       </form>
     </div>
     <p class="monogram" aria-hidden="true"><span class="lsmark"></span></p>
+    <p class="foot-word" aria-hidden="true" data-fit>Love Shack</p>
     <div class="fine">
       <span>© {{ year }} Arrrrrrrgh Ltd, trading as Love Shack. 100% vegan, always.</span>
       <span><a href="/faq/">FAQs</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/accessibility/">Accessibility</a> · <button class="link-btn" type="button" data-cookie-settings>Cookie settings</button> · <a href="/llms.txt">For AI assistants</a></span>
