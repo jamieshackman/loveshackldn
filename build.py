@@ -363,7 +363,7 @@ contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,min
 <div class="prose"><h2>Getting here</h2>
 <ul>
 <li><strong>Overground:</strong> Cambridge Heath station is right next to us, about 5 minutes from Liverpool Street.</li>
-<li><strong>Tube:</strong> Bethnal Green (Central line) is about a 15-minute walk.</li>
+<li><strong>Tube:</strong> Bethnal Green (Central line) is a 5-minute walk.</li>
 <li><strong>Bike:</strong> flat and quick from Shoreditch, Dalston and Mile End.</li>
 <li><strong>Step-free access:</strong> there's a small step at the entrance and we have a ramp for wheelchairs and mobility scooters. Just ask, or call ahead on <a href="tel:{site['phone_intl']}">{site['phone']}</a>.</li>
 <li><strong>Dogs:</strong> very welcome.</li>
