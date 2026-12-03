@@ -1,0 +1,118 @@
+/* ==========================================================
+   MADRE THEME (copy of the site, pushed further)
+   Whole site on deep orange, cream type, elegant serif for
+   small print, thin cream rules, inverted cream buttons.
+   Loaded only when the site is built with THEME=madre.
+   ========================================================== */
+.theme-madre{
+  --m-bg:#C2410C;          /* page red-orange */
+  --m-bg-2:#A8380A;        /* deeper band */
+  --m-cream:#FFF1E4;       /* type + rules */
+  --m-cream-2:#FFD9BF;     /* soft accent */
+  --m-dark:#2B1A12;        /* espresso band */
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --paper:var(--m-bg);--white:var(--m-bg);--text:var(--m-cream);
+  --orange:var(--m-cream);--orange-hi:#fff;--orange-deep:var(--m-cream-2);--orange-tint:var(--m-bg-2);--peach:var(--m-cream-2);
+  --btn:var(--m-bg);--ink:var(--m-cream);--ink-2:#fff;
+  background:var(--m-bg);color:var(--m-cream);
+}
+.theme-madre ::selection{background:var(--m-cream);color:var(--m-bg)}
+
+/* everything sits on the page colour unless a band says otherwise */
+.theme-madre :is(main,section,article,aside,div,figure,form,fieldset,details,summary,table,thead,tbody,tr,td,th,blockquote,li,ul,ol,dl,label,nav,header,footer){background-color:transparent}
+.theme-madre :is(h1,h2,h3,h4,h5,p,li,dt,dd,td,th,label,span,small,strong,b,em,figcaption,summary,legend,blockquote,.display){color:inherit}
+.theme-madre a{color:inherit}
+.theme-madre a:hover{color:#fff}
+.theme-madre :focus-visible{outline-color:var(--m-cream)}
+.theme-madre :is(h1,h2,.display,.giant,.accent,.pink,.mustard){color:var(--m-cream)}
+.theme-madre hr{border-color:var(--m-cream);opacity:.5}
+
+/* rules and boxes: thin cream lines instead of fills */
+.theme-madre [class*="card"],.theme-madre .rev,.theme-madre .panel,.theme-madre .space,.theme-madre .specs,.theme-madre .essentials > *,
+.theme-madre .hours,.theme-madre .hours-box,.theme-madre .fp-feature > *,.theme-madre .occ > *,.theme-madre .faq details,.theme-madre .book-aside,.theme-madre .side > *{border-color:rgba(255,241,228,.55)!important;box-shadow:none!important}
+.theme-madre :is(table,td,th){border-color:rgba(255,241,228,.45)!important}
+
+/* the serif: eyebrows, leads, dish notes, small print */
+.theme-madre .eyebrow{font:400 italic clamp(20px,1.8vw,26px)/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--m-cream-2)}
+.theme-madre :is(.vhero .lead,.hero p.lead,.page-hero p,.page-hero .copy p,.lead,.section-head p){font-family:var(--serif);font-size:clamp(21px,1.9vw,27px);line-height:1.3;letter-spacing:0}
+.theme-madre .item .body > p,.theme-madre .menu-section .note,.theme-madre .rev p,.theme-madre .rev blockquote,.theme-madre figcaption > p,.theme-madre .cap,.theme-madre .fine,.theme-madre .site-footer small,.theme-madre .site-footer .fine *{font-family:var(--serif);font-size:19px;line-height:1.35;letter-spacing:0}
+.theme-madre .item .body > p{font-style:italic;color:var(--m-cream-2)}
+.theme-madre .prose p,.theme-madre .prose li{font-family:var(--serif);font-size:21px;line-height:1.5}
+.theme-madre .prose :is(h2,h3){font-family:var(--display)}
+
+/* buttons: cream on red, dark on hover */
+.theme-madre .btn{border-radius:0}
+.theme-madre :is(.btn-pink,.btn-orange,.btn-navy,.btn-ink){background:var(--m-cream)!important;color:var(--m-bg)!important;border:2px solid var(--m-cream)!important}
+.theme-madre :is(.btn-pink,.btn-orange,.btn-navy,.btn-ink):hover{background:var(--m-dark)!important;color:var(--m-cream)!important;border-color:var(--m-dark)!important}
+.theme-madre .btn-ghost,.theme-madre .btn-outline{background:transparent!important;color:var(--m-cream)!important;border:2px solid var(--m-cream)!important}
+.theme-madre .btn-ghost:hover,.theme-madre .btn-outline:hover{background:var(--m-cream)!important;color:var(--m-bg)!important}
+.theme-madre :is(.chip,.menu-tabs a,.badge){background:transparent!important;color:var(--m-cream)!important;border:1px solid rgba(255,241,228,.6)!important}
+.theme-madre :is(.chip[aria-pressed=true],.menu-tabs a[aria-current=page]){background:var(--m-cream)!important;color:var(--m-bg)!important}
+
+/* form fields */
+.theme-madre :is(input,select,textarea){background:transparent!important;color:var(--m-cream)!important;border:1px solid var(--m-cream)!important;border-radius:0}
+.theme-madre :is(input,textarea)::placeholder{color:rgba(255,241,228,.6)}
+.theme-madre select option{color:#2B2522;background:#fff}
+
+/* header: same colour as the page, hairline under it */
+.theme-madre .site-header{background:var(--m-bg)!important;border-bottom:1px solid rgba(255,241,228,.5)!important}
+.theme-madre .nav a{color:var(--m-cream)!important}
+.theme-madre .nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.theme-madre .logo span.lsmark{color:var(--m-cream)!important}
+.theme-madre .nav-toggle{border-color:var(--m-cream)!important;color:var(--m-cream)!important;background:transparent!important}
+.theme-madre .head-book{background:var(--m-cream)!important;color:var(--m-bg)!important}
+.theme-madre .announce{background:var(--m-dark)!important;color:var(--m-cream)!important}
+@media (max-width:1180px){.theme-madre .nav{background:var(--m-bg)!important}}
+
+/* hero: frame in the page colour */
+.theme-madre .vhero{background:var(--m-bg)!important}
+
+/* bands: a deeper orange, an espresso, and an inverted cream band */
+.theme-madre .section.bg-tint,.theme-madre .bg-tint{background:var(--m-bg-2)!important}
+.theme-madre .section.bg-ink,.theme-madre .panel.bg-ink,.theme-madre .bg-ink{background:var(--m-dark)!important;color:var(--m-cream)!important}
+.theme-madre .section.bg-orange,.theme-madre .panel.bg-orange,.theme-madre .bg-orange{background:var(--m-cream)!important;color:var(--m-bg)!important}
+.theme-madre .bg-orange :is(h1,h2,h3,p,a,span,.display,.accent,.eyebrow,li,b,strong){color:var(--m-bg)!important}
+.theme-madre .bg-orange .btn{background:var(--m-bg)!important;color:var(--m-cream)!important;border-color:var(--m-bg)!important}
+.theme-madre .marquee{background:var(--m-dark)!important;color:var(--m-cream)!important}
+
+/* menus: Madre-style centred, ruled, boxed */
+.theme-madre .menu-bar{background:var(--m-bg)!important;border-color:rgba(255,241,228,.5)!important}
+.theme-madre .menu-bar a{color:var(--m-cream)!important}
+.theme-madre .menu-section h2{text-align:center;letter-spacing:.06em}
+.theme-madre .menu-section.featured{border:3px double var(--m-cream)!important;outline-color:var(--m-cream)!important}
+.theme-madre .leader{border-color:rgba(255,241,228,.55)!important}
+.theme-madre .item h3{letter-spacing:.03em}
+.theme-madre .price{color:var(--m-cream)!important}
+.theme-madre .cc span{background:transparent!important;border:1px solid rgba(255,241,228,.4)!important;color:var(--m-cream)!important}
+.theme-madre .thumb img,.theme-madre .ph img{filter:saturate(1.05)}
+
+/* photos get a thin cream keyline, like Madre's framed images */
+.theme-madre .ph,.theme-madre .strip figure,.theme-madre .post-card img,.theme-madre .ig a{outline:1px solid rgba(255,241,228,.55);outline-offset:6px}
+
+/* reviews + stars */
+.theme-madre .stars{color:var(--m-cream)!important}
+.theme-madre .rev-score,.theme-madre .rev-score *{color:var(--m-cream)!important}
+
+/* footer: stays on the page colour, cream wordmark */
+.theme-madre .site-footer{background:var(--m-bg)!important;color:var(--m-cream)!important;border-top:1px solid rgba(255,241,228,.5)}
+.theme-madre .site-footer *{color:inherit}
+.theme-madre .foot-word{color:var(--m-cream)!important}
+.theme-madre .foot-book{border-color:rgba(255,241,228,.5)!important}
+
+/* chat + mobile bar + consent */
+.theme-madre :is(.chat-btn,.chat-toggle,#chat-btn){background:var(--m-cream)!important;color:var(--m-bg)!important}
+.theme-madre :is(.chat-panel,#chat-panel,.chat){background:var(--m-bg)!important;color:var(--m-cream)!important;border:1px solid var(--m-cream)!important}
+.theme-madre .mbar{background:var(--m-dark)!important}
+.theme-madre .mbar a{color:var(--m-cream)!important}
+.theme-madre .consent{background:var(--m-dark)!important;color:var(--m-cream)!important}
+
+/* allergen matrix ticks */
+.theme-madre .allergen-table :is(td,th){color:var(--m-cream)!important}
+
+/* nav book button: keep the cream button readable */
+.theme-madre .nav a.btn{background:var(--m-cream)!important;color:var(--m-bg)!important;border-color:var(--m-cream)!important}
+.theme-madre .nav a.btn:hover{background:var(--m-dark)!important;color:var(--m-cream)!important;border-color:var(--m-dark)!important}
+
+.theme-madre .mbar .mbar-book{background:var(--m-cream)!important;color:var(--m-bg)!important}
+.theme-madre .mbar a+a{border-left-color:rgba(255,241,228,.25)!important}
+.theme-madre .site-footer .fine,.theme-madre .site-footer .fine *{text-transform:none!important}
