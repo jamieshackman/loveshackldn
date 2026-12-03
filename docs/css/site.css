@@ -665,3 +665,47 @@ main{overflow-x:clip}
 .essentials .step{padding-bottom:28px;border-bottom:1px solid rgba(0,0,0,.12)}
 .essentials .step:nth-child(4){padding-left:0;border-left:0}
 @media (max-width:860px){.essentials .steps{grid-template-columns:1fr}.essentials .step,.essentials .step+.step{padding-left:0;border-left:0}}
+
+/* ===== Fungi & Pickles ===== */
+.fp-feature{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px}
+.fp-tile{position:relative;display:block;min-height:clamp(420px,52vw,680px);overflow:hidden;color:#fff;text-decoration:none;background:var(--btn)}
+.fp-tile .ph{position:absolute;inset:0;margin:0}
+.fp-tile .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.fp-tile:hover .ph img{transform:scale(1.05)}
+.fp-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.78))}
+.fp-copy{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(24px,4vw,48px);display:grid;gap:10px}
+.fp-copy h2{font:900 clamp(80px,11vw,180px)/.82 var(--display);text-transform:uppercase;margin:0;color:#fff}
+.fp-copy p{margin:0;max-width:460px;font-size:15px;line-height:1.55}
+.fp-copy .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.fp-copy .go{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+@media (max-width:760px){.fp-feature{grid-template-columns:1fr}.fp-tile{min-height:480px}}
+.fp-strip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:40px;padding:24px 28px;background:var(--btn);color:#fff;text-decoration:none}
+.fp-strip span:first-child{font:900 clamp(36px,5vw,64px)/.9 var(--display);text-transform:uppercase}
+.fp-strip span:last-child{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.fp-jump{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.fp-jump a{display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border:2px solid var(--ink);color:var(--btn);text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.fp-jump a span{background:var(--btn);color:#fff;padding:2px 8px;font-size:12px}
+.fp-half{padding:clamp(48px,7vw,96px) 0;border-top:3px solid var(--ink);scroll-margin-top:90px}
+.fp-half .eyebrow,.pickleback .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0}
+.giant-2{font:900 clamp(110px,22vw,340px)/.8 var(--display);text-transform:uppercase;color:var(--ink);margin:4px 0 40px;letter-spacing:-.01em}
+.fp-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);margin-top:clamp(48px,6vw,80px)}
+.fp-cols h3{font:900 clamp(32px,4vw,52px)/.95 var(--display);text-transform:uppercase;color:var(--ink);margin:0 0 16px}
+@media (max-width:860px){.fp-cols{grid-template-columns:1fr}}
+.fp-list{list-style:none;padding:0;margin:0}
+.fp-list a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.12);text-decoration:none;color:inherit}
+.fp-list a:hover .fp-n{color:var(--btn)}
+.fp-n{font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:15px}
+.fp-p{font-weight:700;white-space:nowrap}
+.fp-d{grid-column:1/-1;font-size:14px;line-height:1.5;opacity:.85}
+.fp-m{grid-column:1/-1;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.fp-band{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(20px,4vw,48px);margin-top:clamp(48px,6vw,80px);padding:clamp(24px,4vw,40px);background:var(--btn);color:#fff}
+.fp-band .big{font:900 clamp(72px,9vw,128px)/.85 var(--display);display:block}
+.fp-band h3{font:900 clamp(36px,4vw,56px)/.95 var(--display);text-transform:uppercase;margin:0 0 6px;color:#fff}
+.fp-band p{margin:0}
+.fp-band>div:nth-child(2){flex:1;min-width:220px}
+.fp-band .btn{background:#fff;color:var(--btn)}
+.pickleback{margin-top:clamp(48px,6vw,80px);padding:clamp(28px,5vw,56px);border:3px solid var(--ink)}
+.pickleback h3{font:900 clamp(56px,8vw,120px)/.88 var(--display);text-transform:uppercase;color:var(--ink);margin:8px 0 20px}
+.pickleback p{max-width:680px}
+.fp-read{padding:clamp(48px,7vw,96px) 0;border-top:3px solid var(--ink)}
+.fp-read h2{font-size:clamp(40px,6vw,80px);margin:0 0 32px}

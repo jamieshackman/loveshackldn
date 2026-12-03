@@ -164,6 +164,45 @@ chat_data = {"faq": faqs, "dishes": dishes, "book": site["book_url"], "hire": si
 env.globals["chat_data"] = chat_data
 env.filters["money"] = money
 
+# ---------- fungi & pickles ----------
+FUNGI_RX = re.compile(r"mushroom|oyster|lion'?s mane|shiitake|chaga|reishi|cordyceps|portobello", re.I)
+PICKLE_RX = re.compile(r"pickl|kimchi|sauerkraut|ferment|brine|shrub", re.I)
+
+
+def find_items(rx, menu_slugs=None, sections=None, exclude=()):
+    out = []
+    for m in menus:
+        if menu_slugs and m["slug"] not in menu_slugs:
+            continue
+        for s in m["sections"]:
+            if sections and s["name"] not in sections:
+                continue
+            for i in s["items"]:
+                if i["n"] in exclude:
+                    continue
+                if rx.search(i["n"] + " " + i.get("d", "")):
+                    out.append(dict(i, menu=m, sec=s))
+    return out
+
+
+def fp_rows(items):
+    rows = []
+    for i in items:
+        price = money(i["pt"]) if i.get("pt") else money(i["p"])
+        rows.append(f'<li><a href="/menu/{i["menu"]["slug"]}/#{i["sec"]["id"]}"><span class="fp-n">{html.escape(i["n"])}</span>'
+                    f'<span class="fp-p">{price}</span><span class="fp-d">{html.escape(i.get("d", ""))}</span>'
+                    f'<span class="fp-m">{i["menu"]["short"]} · {html.escape(i["sec"]["name"])}</span></a></li>')
+    return '<ul class="fp-list">' + "".join(rows) + "</ul>"
+
+
+fungi_food = find_items(FUNGI_RX, ("evening", "brunch", "lunch"), exclude=("Eggs Benedict", "Whole Lotta Love"))
+fungi_drink = find_items(FUNGI_RX, ("drinks",))
+pickle_backs = find_items(PICKLE_RX, ("drinks",), ("Pickle Backs",))
+pickle_cocktails = find_items(PICKLE_RX, ("drinks",), ("Pickled Concoctions",))
+pickle_food = find_items(PICKLE_RX, ("evening",), exclude=("Tofu Karaage", "Pani Puri", "Beyond Meat Cheese Burger"))
+FP = {"fungi_n": len(fungi_food) + len(fungi_drink), "pickle_n": len(pickle_backs) + len(pickle_cocktails) + len(pickle_food)}
+env.globals["FP"] = FP
+
 pages = []  # (path, priority)
 
 
@@ -210,7 +249,7 @@ hub = "".join(
     for m in menus)
 page("/menu/", "Food & Drink", "Vegan Menus: Dinner, Brunch, Lunch & Cocktails | Love Shack",
      "All Love Shack menus in one place: vegan evening menu, weekend brunch, Sri Lankan weekday lunch, cocktails and drinks. Cambridge Heath, East London.",
-     f'<div class="grid">{hub}</div><p style="margin-top:48px;max-width:720px">Everything we serve is 100% vegan. Dishes are labelled for gluten, nuts, soy, sesame, mustard and coconut, and you can filter each menu. Please tell us about any allergies before you order.</p>',
+     f'<div class="grid">{hub}</div><a class="fp-strip" href="/fungi-and-pickles/"><span>Fungi &amp; Pickles</span><span>Every mushroom and pickle dish, drink and pickle back in one place →</span></a><p style="margin-top:48px;max-width:720px">Everything we serve is 100% vegan. Dishes are labelled for gluten, nuts, soy, sesame, mustard and coconut, and you can filter each menu. Please tell us about any allergies before you order.</p>',
      section="menu", lead="Fungi-fanatical food, pickled concoctions and cocktails, all 100% vegan.", ctas=[("Book a table", site["book_url"], "btn-ink")], hero_img="tacos", strip=PHOTOS_8)
 for m in menus:
     write(f"/menu/{m['slug']}/", "menu.html", m=m, section="menu", og_image=m["hero"],
@@ -523,6 +562,62 @@ for i, p in enumerate(posts):
     related = [posts[(i + k) % len(posts)] for k in (1, 2, 3)]
     write(url, "post.html", p=p, related=related, section="blog", title=f"{p['title']} | Love Shack Blog", description=p["desc"], jsonld=ld, og_image=None, og_image_url=p["cover_abs"])
 
+
+drinks_menu = next(m for m in menus if m["slug"] == "drinks")
+sec_note = {s["name"]: s.get("note", "") for s in drinks_menu["sections"]}
+
+fp_body = f'''<nav class="fp-jump" aria-label="On this page"><a href="#fungi">Fungi <span>{FP["fungi_n"]}</span></a><a href="#pickles">Pickles <span>{FP["pickle_n"]}</span></a></nav>
+
+<section id="fungi" class="fp-half" data-rv>
+<p class="eyebrow">Part one</p><h2 class="giant-2">Fungi</h2>
+<div class="space-body"><div class="prose">
+<p style="font-size:19px">Mushrooms are the backbone of our kitchen. Oyster mushrooms get shredded into duck and fried into wings, king oysters become chick'n, Lion's Mane is seared like a steak, and shiitake turns up in the butter, the bacon and even the pudding.</p>
+<p>They're also one of the lowest-impact proteins going: grown indoors on things like straw and sawdust, with little water and no sunlight. That's why our Lion's Mane steak uses 99% less water than the beef version.</p>
+<p><a class="arrow" href="/impact/">How we count it <span aria-hidden="true">→</span></a></p></div>
+<div class="pair"><div class="ph p1" data-par="0.05"><img src="{ph('duck', 900, 1100)}" alt="{alt('duck')}" loading="lazy"></div><div class="ph p2"><img src="{ph('ramen', 600, 600)}" alt="{alt('ramen')}" loading="lazy"></div></div></div>
+
+<div class="fp-cols">
+<div><h3>On the plate</h3>{fp_rows(fungi_food)}</div>
+<div><h3>In the glass</h3><p class="small">Mushroom-infused bourbon, Lion's Mane lattes and smoothies with chaga, reishi and cordyceps.</p>{fp_rows(fungi_drink)}</div>
+</div>
+
+<div class="fp-band"><div><span class="big">25%</span><span>off</span></div><div><h3>Mushroom Mondays</h3><p>25% off our mushroom dishes every Monday night. Bookings only.</p></div><a class="btn" href="{site['book_url']}">Book Monday</a></div>
+</section>
+
+<section id="pickles" class="fp-half" data-rv>
+<p class="eyebrow">Part two</p><h2 class="giant-2">Pickles</h2>
+<div class="space-body"><div class="prose">
+<p style="font-size:19px">{html.escape(sec_note.get("Pickled Concoctions", ""))}</p>
+<p>It all runs on <strong>Pickle Juice No.4</strong>, our homemade, extensively iterated brine. It goes in the cocktails, chases the bourbon and keeps the kitchen honest: pickled red onion on the wings, pickled daikon on the burger, kimchi on the side.</p></div>
+<div class="pair"><div class="ph p1" data-par="0.05"><img src="{ph('tickle', 900, 1100)}" alt="{alt('tickle')}" loading="lazy"></div><div class="ph p2"><img src="{ph('bloody-bar', 600, 600)}" alt="{alt('bloody-bar')}" loading="lazy"></div></div></div>
+
+<div class="pickleback">
+<p class="eyebrow">The pickle back</p>
+<h3>Bourbon, then brine.</h3>
+<p>{html.escape(sec_note.get("Pickle Backs", ""))}</p>
+<p>A shot of bourbon, chased by a shot of pickle juice. The brine knocks the burn right off and leaves you wanting another.</p>
+{fp_rows(pickle_backs)}
+</div>
+
+<div class="fp-cols">
+<div><h3>Pickled concoctions</h3>{fp_rows(pickle_cocktails)}</div>
+<div><h3>Pickled on the plate</h3>{fp_rows(pickle_food)}</div>
+</div>
+</section>
+
+<section class="fp-read" data-rv><h2 class="cap">Go deeper</h2><div class="post-grid">'''
+fp_posts = [p for p in posts if p["slug"] in ("the-complete-guide-to-gourmet-mushrooms-and-how-to-cook-them", "the-magic-of-functional-mushrooms-and-why-we-re-obsessed-with-them", "what-is-pickling-and-why-we-put-it-in-everything")]
+fp_body += "".join(env.get_template("_postcard.html").render(r=r) for r in fp_posts) + "</div></section>"
+
+fp_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Mushroom and pickle dishes and drinks at Love Shack",
+         "itemListElement": [{"@type": "ListItem", "position": n + 1, "item": {"@type": "MenuItem", "name": i["n"], "description": i.get("d", ""),
+                              "url": f"{site['url']}/menu/{i['menu']['slug']}/#{i['sec']['id']}"}}
+                             for n, i in enumerate(fungi_food + fungi_drink + pickle_backs + pickle_cocktails + pickle_food)]}
+page("/fungi-and-pickles/", "Fungi & Pickles", "Fungi & Pickles: Mushroom Dishes, Pickle Backs & Pickled Cocktails | Love Shack",
+     "The two things we're obsessed with: oyster mushroom wings, Lion's Mane steak, mushroom cocktails, homemade Pickle Juice No.4, pickle backs and pickled cocktails. Cambridge Heath, E2.",
+     fp_body, section="menu", lead="Two obsessions, one menu. Mushrooms in everything we can, and a pickle juice we've been perfecting for years.",
+     ctas=[("Book a table", site["book_url"], "btn-ink"), ("Pickle backs", "#pickles", "btn-ghost")], hero_img="tickle", extra_ld=[fp_ld])
+
 page("/thanks/", "Thank you!", "Thanks | Love Shack", "Thanks for getting in touch with Love Shack.",
      '<p style="font-size:20px">Got it. We\'ll be in touch soon.</p><p><a class="btn btn-pink" href="/">Back home</a></p>')
 pages.remove("/thanks/")
@@ -570,6 +665,7 @@ Key facts:
 """ + "".join(f"- [{m['name']}]({site['url']}/menu/{m['slug']}/): {m['description']}\n" for m in menus) + f"""- [About and mission]({site['url']}/about/)
 - [Climate Count / food impact]({site['url']}/impact/)
 - [Suppliers]({site['url']}/suppliers/)
+- [Fungi & Pickles]({site['url']}/fungi-and-pickles/): every mushroom and pickle dish and drink on the menu, pickle backs (bourbon with a homemade Pickle Juice No.4 chaser), Mushroom Mondays (25% off mushroom dishes).
 - [Venue hire]({site['url']}/venue-hire/): The Bunker (hidden arch behind a bookshelf, own bar and sound system; 150 standing / 80 mixed / 50 theatre / 50 dining) or the whole venue (up to 250, 3 arches, garden, cocktail bar). Evening hire Mon–Thu & Sun £150, Fri–Sat £350; daytime dry hire £50/hr; kids parties £200–£400. Book at {site['hire_url']}
 - [Large group bookings]({site['url']}/groups/)
 - [Gift vouchers]({site['url']}/gift-vouchers/)
