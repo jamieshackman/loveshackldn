@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="vhero">
+  <img class="poster" src="{{ ph('wings', 1600, 900) }}" alt="" aria-hidden="true">
+  <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="{{ ph('wings', 1600, 900) }}" aria-label="Video: food, cocktails and the candlelit arches at Love Shack">
+    <source src="{{ site.hero_video }}/720p/mp4/file.mp4" type="video/mp4" media="(min-width: 700px)">
+    <source src="{{ site.hero_video }}/480p/mp4/file.mp4" type="video/mp4">
+  </video>
+  <button class="vtoggle" type="button" aria-label="Pause background video" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
+  <div class="wrap">
+    <p class="eyebrow">[ Vegan restaurant &amp; cocktail bar · Cambridge Heath, E2 ]</p>
+    <h1>Fungi, cocktails &amp; candlelight under the arches</h1>
+    <p class="lead">A 100% vegan restaurant, cocktail bar and events space in three Victorian railway arches, halfway between Bethnal Green and Hackney.</p>
+    <div class="ctas">
+      <a class="btn btn-pink" href="{{ site.book_url }}">Book a table</a>
+      <a class="btn btn-ghost" href="/menu/">See the menus</a>
+    </div>
+  </div>
+</section>
+
+<section class="min-hours" id="hours" aria-labelledby="hours-h">
+  <h2 id="hours-h" class="vh">Opening hours</h2>
+  <p class="eyebrow">Kitchen</p>
+  {% for f in site.hours.food %}<p><a href="/menu/{{ f.menu }}/">{{ f.label }}</a> <span class="nw">{{ f.when }} {{ f.time }}</span></p>
+  {% endfor %}
+  <p class="eyebrow" style="margin-top:22px">Bar</p>
+  <p><span class="nw">Mon–Tue 18:00–22:30</span> · <span class="nw">Wed 12:00–23:00</span> · <span class="nw">Thu 12:00–midnight</span></p>
+  <p><span class="nw">Fri 12:00–03:00</span> · <span class="nw">Sat 11:00–02:30</span> · <span class="nw">Sun 11:00–22:00</span></p>
+</section>
+
+{% set blocks = [
+  ("Food & drink", "Mushroom wings, Lion's Mane steak, Sri Lankan lunches, weekend brunch and cocktails. All 100% vegan.", "Explore menus", "/menu/", "duck"),
+  ("Fungi & pickles", "Our two obsessions. Twenty-odd mushroom dishes, homemade Pickle Juice No.4 and the pickle back.", "Meet the obsessions", "/fungi-and-pickles/", "tickle"),
+  ("Mushroom Mondays", "25% off every mushroom dish, every Monday night. Bookings only.", "Book a Monday", site.book_url, "ramen"),
+  ("Groups & venue hire", "Long tables for 15 or more, The Bunker for 150, or all three arches for 250.", "Plan your event", "/venue-hire/", "bloody-bar"),
+  ("Gift vouchers", "From £10 to £250, sent by email in minutes. Good for food, drinks and everything in between.", "Buy a voucher", "/gift-vouchers/", "wonky"),
+  ("Our story", "Rated " ~ reviews.rating ~ " from " ~ reviews.count ~ " Google reviews. Here to connect people and change minds through incredible food, drinks and events.", "More about us", "/about/", "potatoes"),
+] %}
+{% for h, p, cta, href, img in blocks %}
+<section class="sblock{% if loop.index is even %} flip{% endif %} c{{ (loop.index0 % 3) + 1 }}" aria-labelledby="sb{{ loop.index }}">
+  <div class="sb-copy">
+    <h2 id="sb{{ loop.index }}">{{ h }}</h2>
+    <p>{{ p }}</p>
+    <a class="btn btn-pink" href="{{ href }}">{{ cta }}</a>
+  </div>
+  <div class="sb-photo"><img src="{{ ph(img, 1100, 1300) }}" alt="{{ alt(img) }}" loading="lazy"></div>
+</section>
+{% endfor %}
+{% endblock %}
