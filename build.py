@@ -793,6 +793,22 @@ feed += "</channel></rss>"
 
 # ---------- weekly email (design + sample issue) ----------
 ABS = ("https://jamieshackman.github.io" + BASE) if BASE else site["url"]
+
+
+def crop(key, w, h):
+    """Centre-cropped JPEG for email (email clients ignore object-fit)."""
+    from PIL import Image
+    key = ALIAS.get(key, key)
+    src = ROOT / "static/img" / f"{P[key][0]}-l.jpg"
+    out = DIST / "img/email" / f"{key}-{w}x{h}.jpg"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im = Image.open(src).convert("RGB"); sw, sh = im.size; r = w / h
+    if sw / sh > r:
+        nw = int(sh * r); im = im.crop(((sw - nw) // 2, 0, (sw - nw) // 2 + nw, sh))
+    else:
+        nh = int(sw / r); top = max(0, int((sh - nh) * 0.45)); im = im.crop((0, top, sw, top + nh))
+    im.resize((w, h), Image.LANCZOS).save(out, "JPEG", quality=82, optimize=True, progressive=True)
+    return f"/img/email/{key}-{w}x{h}.jpg"
 absu = lambda pth: ABS + pth
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 em_events = [{"day": e["date"][8:10], "mon": MON[int(e["date"][5:7]) - 1], "title": e["title"], "url": e.get("url") or site["events_url"],
@@ -808,12 +824,12 @@ email_ctx = dict(
     intro="Here's what's happening under the arches this week.",
     url=ABS, book_url=absu("/book/"), gift_url=site["gift_url"], events_url=site["events_url"], instagram=site["instagram"],
     address=f"{site['address']['street']}, {site['address']['locality']} {site['address']['postcode']}",
-    lead={"kicker": "Now booking", "title": "Christmas at the Shack", "img": absu(ph("bloody", 1600, 900)), "alt": alt("bloody"),
+    lead={"kicker": "Now booking", "title": "Christmas at the Shack", "img": absu(crop("bloody", 1200, 700)), "alt": alt("bloody"),
           "text": "Work do, friends' Christmas or a full-on party behind the bookshelf. Sharing feasts from £30pp, The Bunker for up to 150, or the whole venue for 250.",
           "url": absu("/christmas/"), "cta": "Plan your party"},
     events=em_events,
-    spotlight=[{"kicker": "Fungi", "title": "Lion's Mane steak", "img": absu(ph("ramen", 600, 600)), "alt": alt("ramen"), "text": lm["d"], "url": absu("/fungi-and-pickles/#fungi"), "cta": "Meet the mushrooms"},
-               {"kicker": "Pickles", "title": "The OG pickle back", "img": absu(ph("tickle", 600, 600)), "alt": alt("tickle"), "text": pb["d"], "url": absu("/fungi-and-pickles/#pickles"), "cta": "Do a pickle back"}],
+    spotlight=[{"kicker": "Fungi", "title": "Lion's Mane steak", "img": absu(crop("ramen", 600, 600)), "alt": alt("ramen"), "text": lm["d"], "url": absu("/fungi-and-pickles/#fungi"), "cta": "Meet the mushrooms"},
+               {"kicker": "Pickles", "title": "The OG pickle back", "img": absu(crop("tickle", 600, 600)), "alt": alt("tickle"), "text": pb["d"], "url": absu("/fungi-and-pickles/#pickles"), "cta": "Do a pickle back"}],
     post={"title": posts[0]["title"], "text": posts[0]["short"], "url": absu(f"/blog/{posts[0]['slug']}/")})
 (DIST / "email").mkdir(parents=True, exist_ok=True)
 (DIST / "email" / "weekly.html").write_text(env.get_template("email_weekly.html").render(**email_ctx))
