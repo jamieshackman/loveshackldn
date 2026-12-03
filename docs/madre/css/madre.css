@@ -175,3 +175,4 @@
 .theme-madre .min-hours .nw{white-space:nowrap}
 .theme-madre .min-hours a{margin-right:8px}
 @media (max-width:600px){.theme-madre .min-hours{font-size:14px}}
+.theme-madre #hours.min-hours{border:0}
