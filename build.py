@@ -815,10 +815,10 @@ em_events = [{"day": e["date"][8:10], "mon": MON[int(e["date"][5:7]) - 1], "titl
               "meta": " · ".join(x for x in [e.get("time"), e.get("price"), e.get("blurb")] if x)} for e in upcoming] or [
     {"day": "Sat", "mon": "& Sun", "title": "Weekend brunch", "url": absu("/menu/brunch/"), "meta": "11:00–15:00 · Eggs Benedict, the Whole Lotta Love, mushrooms on toast and a Pickled Kimchi Bloody Mary"},
     {"day": "Dec", "mon": "2026", "title": "Christmas parties", "url": absu("/christmas/"), "meta": "Sharing feasts from £30pp · The Bunker for up to 150 · enquire now"}]
-lm = by_name["Lion's Mane Steak, Roast Vegetables & Chimichurri"]
+lm = by_name["No Sin Duck Pancakes"]
 pb = by_name["Face It, Yo Basic"]
 email_ctx = dict(
-    subject="The Shack Weekly: Christmas parties, Lion's Mane & the OG pickle back",
+    subject="The Shack Weekly: Christmas parties, duck pancakes & the OG pickle back",
     preheader="Christmas parties now booking, plus what's good on the menu this week.",
     issue_label="The Shack Weekly · " + datetime.date.today().strftime("%-d %B %Y"),
     intro="Here's what's happening under the arches this week.",
@@ -828,7 +828,7 @@ email_ctx = dict(
           "text": "Work do, friends' Christmas or a full-on party behind the bookshelf. Sharing feasts from £30pp, The Bunker for up to 150, or the whole venue for 250.",
           "url": absu("/christmas/"), "cta": "Plan your party"},
     events=em_events,
-    spotlight=[{"kicker": "Fungi", "title": "Lion's Mane steak", "img": absu(crop("ramen", 600, 600)), "alt": alt("ramen"), "text": lm["d"], "url": absu("/fungi-and-pickles/#fungi"), "cta": "Meet the mushrooms"},
+    spotlight=[{"kicker": "Fungi", "title": "No Sin Duck Pancakes", "img": absu(crop("duck", 600, 600)), "alt": alt("duck"), "text": lm["d"], "url": absu("/fungi-and-pickles/#fungi"), "cta": "Meet the mushrooms"},
                {"kicker": "Pickles", "title": "The OG pickle back", "img": absu(crop("tickle", 600, 600)), "alt": alt("tickle"), "text": pb["d"], "url": absu("/fungi-and-pickles/#pickles"), "cta": "Do a pickle back"}],
     post={"title": posts[0]["title"], "text": posts[0]["short"], "url": absu(f"/blog/{posts[0]['slug']}/")})
 (DIST / "email").mkdir(parents=True, exist_ok=True)
