@@ -28,6 +28,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="announce" id="announce"><a href="/christmas/">🎄 Christmas parties at the Shack: now booking →</a><button type="button" aria-label="Hide announcement" data-close-announce>×</button></div>
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Love Shack home"><span class="lsmark" role="img" aria-label="Love Shack logo"></span></a>
@@ -72,7 +73,11 @@
           <li><a href="/menu/drinks/">Cocktails &amp; drinks</a></li>
           <li><a href="/impact/">Our impact</a></li>
           <li><a href="/suppliers/">Our suppliers</a></li>
+          <li><a href="/christmas/">Christmas parties</a></li>
           <li><a href="/fungi-and-pickles/">Fungi &amp; pickles</a></li>
+          <li><a href="/dogs/">Dogs welcome</a></li>
+          <li><a href="/allergens/">Allergens &amp; PDF menus</a></li>
+          <li><a href="/jobs/">Jobs</a></li>
           <li><a href="/groups/">Large groups</a></li>
           <li><a href="/gift-vouchers/">Gift vouchers</a></li>
           <li><a href="/blog/">Blog</a></li>
@@ -87,7 +92,7 @@
           <li><a href="{{ site.events_url }}">What's on</a></li>
         </ul>
       </div>
-      <form name="newsletter" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+      <form name="newsletter" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-track-form="newsletter_signup">
         <input type="hidden" name="form-name" value="newsletter">
         <p class="vh"><label>Leave this empty <input name="bot-field"></label></p>
         <div class="field">
@@ -97,12 +102,13 @@
             <button class="btn btn-navy" type="submit">Subscribe</button>
           </div>
         </div>
+        <p style="margin:10px 0 0;font-size:13px"><a href="/join/">Add your birthday for a treat →</a></p>
       </form>
     </div>
     <p class="monogram" aria-hidden="true"><span class="lsmark"></span></p>
     <div class="fine">
       <span>© {{ year }} Arrrrrrrgh Ltd, trading as Love Shack. 100% vegan, always.</span>
-      <span><a href="/faq/">FAQs</a> · <a href="/contact/">Contact</a> · <a href="/llms.txt">For AI assistants</a></span>
+      <span><a href="/faq/">FAQs</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/accessibility/">Accessibility</a> · <button class="link-btn" type="button" data-cookie-settings>Cookie settings</button> · <a href="/llms.txt">For AI assistants</a></span>
     </div>
   </div>
 </footer>
@@ -123,6 +129,11 @@
   </div>
   <form class="chat-form"><label class="vh" for="chat-q">Your question</label><input id="chat-q" autocomplete="off" placeholder="Ask anything…"><button type="submit">Send</button></form>
 </section>
+<div class="consent" id="consent" role="dialog" aria-label="Cookie choices" hidden>
+  <p><strong>Cookies?</strong> We'd like to use analytics and advertising cookies to see what's working and which ads bring people in. Nothing loads unless you say yes. <a href="/privacy/#cookies">More info</a></p>
+  <div class="consent-btns"><button class="btn btn-ghost btn-sm" type="button" data-consent="no">Essential only</button><button class="btn btn-pink btn-sm" type="button" data-consent="yes">Accept</button></div>
+</div>
+<script type="application/json" id="ls-config">{{ ls_config|tojson }}</script>
 <script type="application/json" id="ls-chat-data">{{ chat_data|tojson }}</script>
 <script src="/js/site.js?v={{ build_id }}" defer></script>
 </body>

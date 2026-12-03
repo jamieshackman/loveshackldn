@@ -90,6 +90,23 @@
   </div>
 </section>
 
+<section class="praise" aria-label="What others say about us">
+  <div class="wrap praise-row">
+    {% for p in site.praise %}<a class="praise-item" href="{{ p.url }}"><span class="src">{{ p.source }}</span><span class="line">{{ p.line }}</span></a>{% endfor %}
+  </div>
+</section>
+
+{% if upcoming %}
+<section class="section whatson-live" id="whats-on">
+  <div class="wrap">
+    <div class="section-head"><h2>Coming up</h2><a class="arrow" href="{{ site.events_url }}">Everything on <span aria-hidden="true">→</span></a></div>
+    <div class="ev-list">
+      {% for e in upcoming %}<a class="ev" href="{{ e.url or site.events_url }}" data-rv><span class="ev-date"><b>{{ e.date[8:10] }}</b>{{ ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][e.date[5:7]|int - 1] }}</span><span class="ev-body"><span class="ev-t">{{ e.title }}</span><span class="ev-b">{{ e.time }}{% if e.price %} · {{ e.price }}{% endif %}{% if e.blurb %} · {{ e.blurb }}{% endif %}</span></span><span class="go">Tickets →</span></a>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="section bg-orange">
   <div class="wrap feature">
     <div class="sticker" aria-hidden="true">25%<small>OFF</small></div>
@@ -141,6 +158,11 @@
     {% include "_hours.html" %}
     <p style="margin-top:36px"><a class="btn btn-pink" href="{{ site.maps_url }}">Get directions</a></p>
   </div>
+</section>
+
+<section class="ig" aria-label="Instagram">
+  <a class="ig-head wrap" href="{{ site.instagram }}"><span>Follow the groove</span><b>@loveshack_ldn</b><span class="go">On Instagram →</span></a>
+  <div class="ig-row">{% for k in ['bloody-bar','duck','wonky','kimchi','brulee','tickle'] %}<a href="{{ site.instagram }}" tabindex="-1" aria-hidden="true"><img src="{{ ph(k, 600, 600) }}" alt="" loading="lazy"></a>{% endfor %}</div>
 </section>
 
 <section class="section">

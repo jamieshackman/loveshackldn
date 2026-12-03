@@ -399,5 +399,39 @@
         "a": "You do: arrivals, names and guest lists are yours. Our front-of-house team looks after the restaurant."
       }
     ]
-  }
+  },
+  "analytics": {
+    "ga4_id": "",
+    "meta_pixel_id": "",
+    "_note": "Paste IDs here (e.g. G-XXXXXXX and the Meta pixel number). Nothing loads until a visitor accepts cookies."
+  },
+  "google_place_id": "ChIJb8gMSM8ddkgRWsfjuytKgZw",
+  "review_url": "https://search.google.com/local/writereview?placeid=ChIJb8gMSM8ddkgRWsfjuytKgZw",
+  "praise": [
+    {
+      "source": "OpenTable",
+      "line": "Neighbourhood gem · 4.8★ from diners",
+      "url": "https://www.opentable.co.uk/r/love-shack-london"
+    },
+    {
+      "source": "ManyPets Approved",
+      "line": "Top dog-friendly restaurant",
+      "url": "https://manypets.com/uk/mp-approved/london/love-shack-cambridge-heath/"
+    },
+    {
+      "source": "HappyCow",
+      "line": "“A cult classic for any vegan in London”",
+      "url": "https://www.happycow.net/reviews/love-shack-east-london-121819"
+    },
+    {
+      "source": "Google",
+      "line": "4.7★ from 1,391 reviews",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJb8gMSM8ddkgRWsfjuytKgZw"
+    }
+  ],
+  "dogs": {
+    "discount": "10% off your bill when you bring your dog",
+    "_note": "Confirm which days (blog said 'selected days')."
+  },
+  "parking": "Free parking on Parmiter Street opposite, and on Claire Street behind the Shack at weekends."
 }

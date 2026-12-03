@@ -447,5 +447,59 @@
    "Read the blog",
    "/blog/"
   ]
+ },
+ {
+  "q": "Do you do Christmas parties?",
+  "a": "Yes. Sharing feasts from £30pp for groups, a table in the restaurant, The Bunker for up to 150, or the whole venue for up to 250. December fills up fast, so enquire early.",
+  "k": [
+   "christmas",
+   "xmas",
+   "festive",
+   "work party",
+   "office party",
+   "christmas party",
+   "december",
+   "nye",
+   "new year"
+  ],
+  "link": [
+   "Christmas parties",
+   "/christmas/"
+  ]
+ },
+ {
+  "q": "Do you do takeaway?",
+  "a": "Yes, call us on 07717 756709 to order.",
+  "k": [
+   "takeaway",
+   "take away",
+   "takeout",
+   "collect",
+   "collection",
+   "to go",
+   "delivery"
+  ]
+ },
+ {
+  "q": "Do you have an allergen guide?",
+  "a": "Yes: our allergen guide shows every dish and the allergens we mark (nuts, gluten, sesame, mustard, soy, coconut, celery), plus printable PDF menus. Always tell us about allergies before you order.",
+  "k": [
+   "allergen",
+   "allergens",
+   "allergy",
+   "allergies",
+   "nut",
+   "nuts",
+   "gluten",
+   "coeliac",
+   "celiac",
+   "pdf",
+   "print",
+   "printable"
+  ],
+  "link": [
+   "Allergen guide",
+   "/allergens/"
+  ]
  }
 ]

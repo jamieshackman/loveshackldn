@@ -265,3 +265,66 @@
     el.textContent = txt; el.classList.toggle('is-open', open); el.hidden = false;
   } catch (e) {}
 })();
+
+// Announcement bar
+(function () {
+  var a = document.getElementById('announce'); if (!a) return;
+  try { if (localStorage.getItem('ls_announce_x') === a.textContent.trim().slice(0, 40)) a.hidden = true; } catch (e) {}
+  var b = a.querySelector('[data-close-announce]');
+  if (b) b.addEventListener('click', function () { a.hidden = true; try { localStorage.setItem('ls_announce_x', a.textContent.trim().slice(0, 40)); } catch (e) {} });
+})();
+
+// Cookie consent + analytics (GA4, Meta pixel) + conversion events
+(function () {
+  var cfgEl = document.getElementById('ls-config'), cfg = {};
+  try { cfg = JSON.parse(cfgEl.textContent); } catch (e) {}
+  var box = document.getElementById('consent');
+  var has = cfg.ga4 || cfg.pixel;
+  var get = function () { try { return localStorage.getItem('ls_consent'); } catch (e) { return null; } };
+  var set = function (v) { try { localStorage.setItem('ls_consent', v); } catch (e) {} };
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    if (cfg.ga4) {
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + cfg.ga4; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', cfg.ga4, { anonymize_ip: true });
+    }
+    if (cfg.pixel) {
+      !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', cfg.pixel); fbq('track', 'PageView');
+    }
+  }
+  window.lsTrack = function (name, params) {
+    if (!loaded) return;
+    try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {}
+    try {
+      if (window.fbq) {
+        var map = { book_click: 'Lead', book_opentable: 'Lead', event_enquiry: 'Lead', xmas_enquiry: 'Lead', group_enquiry: 'Lead', newsletter_signup: 'CompleteRegistration', voucher_click: 'InitiateCheckout' };
+        if (map[name]) fbq('track', map[name], params || {}); else fbq('trackCustom', name, params || {});
+      }
+    } catch (e) {}
+  };
+  if (has) {
+    var c = get();
+    if (c === 'yes') load(); else if (c !== 'no' && box) box.hidden = false;
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-consent]');
+    if (t) { var v = t.getAttribute('data-consent'); set(v); box.hidden = true; if (v === 'yes') load(); return; }
+    if (e.target.closest('[data-cookie-settings]')) { if (box) box.hidden = false; return; }
+    var a = e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '', tag = a.getAttribute('data-track');
+    if (tag) lsTrack(tag);
+    else if (/opentable\./.test(h)) lsTrack('book_opentable');
+    else if (/\/book\/?$/.test(h)) lsTrack('book_click', { location: location.pathname });
+    else if (/mylightspeed\.app\/giftcard/.test(h)) lsTrack('voucher_click');
+    else if (/events\.loveshackldn\.com/.test(h)) lsTrack('event_enquiry', { link: h });
+    else if (/^tel:/.test(h)) lsTrack('call_click');
+    else if (/^mailto:/.test(h)) lsTrack('email_click');
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target, n = f.getAttribute('data-track-form') || (f.getAttribute('name') === 'group-booking' ? 'group_enquiry' : 'form_submit_' + (f.getAttribute('name') || ''));
+    lsTrack(n);
+  });
+})();

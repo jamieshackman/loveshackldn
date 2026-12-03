@@ -13,10 +13,14 @@ DIST = Path(os.environ.get("OUT", ROOT / "dist"))
 BASE = os.environ.get("BASE", "").rstrip("/")  # e.g. /loveshack-preview for a sub-folder preview
 PREVIEW = bool(BASE) or bool(os.environ.get("NOINDEX"))
 site = json.loads((ROOT / "data/site.json").read_text())
+site["book_url_ot"] = site["book_url"]  # OpenTable (external)
+site["book_url"] = "/book/"  # on-site booking page with the OpenTable widget
 M = json.loads((ROOT / "data/menus.json").read_text())
 menus, legend = M["menus"], M["legend"]
 faqs = json.loads((ROOT / "data/faqs.json").read_text())
 reviews = json.loads((ROOT / "data/reviews.json").read_text())
+events_data = json.loads((ROOT / "data/events.json").read_text())
+upcoming = sorted([e for e in events_data["events"] if e.get("date", "") >= datetime.date.today().isoformat()], key=lambda e: e["date"])[:3]
 TODAY = datetime.date.today().isoformat()
 BUILD_ID = datetime.datetime.now().strftime("%Y%m%d%H%M")
 
@@ -109,13 +113,13 @@ restaurant = {
     "telephone": site["phone_intl"], "email": site["emails"]["hello"], "address": address,
     "image": [site["url"] + ph(m["hero"], 1600, 1200) for m in menus],
     "logo": site["logo"], "servesCuisine": ["Vegan", "Plant-based", "Mushroom", "Cocktails"], "priceRange": "££",
-    "acceptsReservations": site["book_url"],
+    "acceptsReservations": site["book_url_ot"],
     "hasMenu": [{"@type": "Menu", "name": m["name"], "url": f"{site['url']}/menu/{m['slug']}/"} for m in menus],
     "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": [DAYMAP[d] for d in h["days"]], "opens": h["open"], "closes": h["close"]} for h in site["hours"]["venue"]],
     "sameAs": [site["instagram"], site["facebook"]],
     "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Dog friendly", "value": True},
                        {"@type": "LocationFeatureSpecification", "name": "100% vegan", "value": True}],
-    "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": site["book_url"], "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "result": {"@type": "FoodEstablishmentReservation", "name": "Table booking"}},
+    "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": site["book_url_ot"], "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "result": {"@type": "FoodEstablishmentReservation", "name": "Table booking"}},
 }
 
 
@@ -158,10 +162,11 @@ for m in menus:
             dishes.append({"n": i["n"], "p": price_num(i.get("p")), "m": m["short"].lower(), "s": m["slug"]})
 DAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
 venue_by_day = {h["days"][0]: h for h in site["hours"]["venue"]}
-chat_data = {"faq": faqs, "dishes": dishes, "book": site["book_url"], "hire": site["hire_url"], "events": site["events_url"],
+chat_data = {"faq": faqs, "dishes": dishes, "book": site["book_url_ot"], "hire": site["hire_url"], "events": site["events_url"],
              "maps": site["maps_url"], "base": BASE, "email": site["emails"]["hello"], "phone": site["phone"],
              "hours": [{"label": venue_by_day[d]["label"], "open": venue_by_day[d]["open"], "close": venue_by_day[d]["close"]} for d in DAYS]}
 env.globals["chat_data"] = chat_data
+env.globals["ls_config"] = {"ga4": site["analytics"].get("ga4_id", ""), "pixel": site["analytics"].get("meta_pixel_id", "")}
 env.filters["money"] = money
 
 # ---------- fungi & pickles ----------
@@ -240,7 +245,7 @@ faves = [by_name[n] for n in ["No Sin Duck Pancakes", "Papas Arrugadas (Canarian
 website_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Love Shack", "url": site["url"] + "/", "publisher": {"@id": ORG_ID}}
 write("/", "home.html", title="Love Shack | Vegan Restaurant & Cocktail Bar, Cambridge Heath, East London",
       description="100% vegan restaurant, cocktail bar and events space in railway arches at Cambridge Heath, E2. Mushroom wings, weekend brunch, pickle backs and Mushroom Mondays. Book a table.",
-      faves=faves, faqs=faqs, reviews=reviews, jsonld=[restaurant, website_ld])
+      faves=faves, faqs=faqs, reviews=reviews, upcoming=upcoming, jsonld=[restaurant, website_ld])
 
 # ---------- menus ----------
 hub = "".join(
@@ -391,7 +396,7 @@ contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,min
 <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
 <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
 <button class="btn btn-pink" type="submit">Send message</button>
-<p style="margin:0;font-size:14px">To book a table, please use <a href="{site['book_url']}">OpenTable</a>.</p>
+<p style="margin:0;font-size:14px">To book a table, use our <a href="{site['book_url']}">booking page</a>.</p>
 </form></div>
 <div id="hours" class="bg-ink" style="margin-top:72px;padding:clamp(24px,5vw,48px)">
 <h2 style="font-size:40px;margin-bottom:28px">Hours &amp; <span class="mustard">location</span></h2>
@@ -420,14 +425,14 @@ page("/faq/", "FAQs", "FAQs: Bookings, Dogs, Allergies, Groups & More | Love Sha
 
 # ---------- large groups ----------
 gift_url = site.get("gift_url") or f"mailto:{E['hello']}?subject=Gift%20voucher"
-groups = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">Birthdays, leaving dos, team nights and long-table feasts. Smaller groups can book straight through <a href="' + site["book_url"] + '">OpenTable</a>. For 15 or more, tell us what you\'re planning below and the events team will set it up.</p></div>'
+groups = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">Birthdays, leaving dos, team nights and long-table feasts. Smaller groups can <a href="' + site["book_url"] + '">book online</a>. For 15 or more, tell us what you\'re planning below and the events team will set it up.</p></div>'
           + ed("duck", "Long-table feasts", "<p>Tables of 15 or more pre-order from the food menu, so every plate lands together and nobody waits. Sharing plates, mushroom wings, duck pancakes, the lot.</p>", ("Send an enquiry", "#enquire"))
           + ed("wonky", "Drinks &amp; dancing", "<p>Drinks-only groups over 15 need a heads-up so we can save you space. For something more private, The Bunker hides behind a bookcase with its own bar.</p>", ("Send an enquiry", "#enquire"), flip=True)
           + ed("potatoes", "Take over the whole place", "<p>Three arches, a cocktail bar, a garden and a vegan kitchen for up to 250 guests, with nobody else on site.</p>", ("Venue hire", "/venue-hire/"))
           + f"""<div id="enquire" class="enquire" data-rv>
 <div><h2 class="cap">Group enquiry</h2><p>Fill this in and the events team will email you back with availability and next steps. Prefer email? <a href="mailto:{E['events']}">{E['events']}</a></p>
 <ul class="ticks"><li>15+ guests: food pre-order</li><li>Drinks-only 15+: let us know first</li><li>Everything's vegan, including any cake you bring</li><li>Dogs welcome</li></ul></div>
-<form name="group-booking" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="form-grid">
+<form name="group-booking" data-track-form="group_enquiry" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="form-grid">
 <input type="hidden" name="form-name" value="group-booking"><p class="vh"><label>Leave this empty <input name="bot-field"></label></p>
 <div class="field"><label for="g-name">Your name</label><input id="g-name" name="name" autocomplete="name" required></div>
 <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" autocomplete="email" required></div>
@@ -443,7 +448,7 @@ groups = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20p
 page("/groups/", "Large Groups", "Large Group Bookings in East London | Vegan Group Dining | Love Shack",
      "Book a large group at Love Shack, Cambridge Heath: long-table vegan feasts, birthdays, team dinners and drinks for 15+. Send a group enquiry to our events team.",
      groups, section="groups", lead="Long tables, big plates, bigger cocktails. Bring everyone.",
-     ctas=[("Send a group enquiry", "#enquire", "btn-ink"), ("Book under 15 on OpenTable", site["book_url"], "btn-ghost")], hero_img="ramen")
+     ctas=[("Send a group enquiry", "#enquire", "btn-ink"), ("Book under 15 online", site["book_url"], "btn-ghost")], hero_img="ramen")
 
 # ---------- gift vouchers ----------
 gifts = (f"""<div class="steps" data-rv>
@@ -618,6 +623,200 @@ page("/fungi-and-pickles/", "Fungi & Pickles", "Fungi & Pickles: Mushroom Dishes
      fp_body, section="menu", lead="Two obsessions, one menu. Mushrooms in everything we can, and a pickle juice we've been perfecting for years.",
      ctas=[("Book a table", site["book_url"], "btn-ink"), ("Pickle backs", "#pickles", "btn-ghost")], hero_img="tickle", extra_ld=[fp_ld])
 
+# ---------- book (OpenTable widget on-site) ----------
+OT = site["book_url_ot"]
+book_body = f'''<div class="book-wrap">
+<div class="book-widget" id="ot-widget"><script src="https://www.opentable.co.uk/widget/reservation/loader?rid=249474&amp;type=standard&amp;theme=wide&amp;color=1&amp;dark=false&amp;iframe=true&amp;domain=couk&amp;lang=en-GB&amp;newtab=false&amp;ot_source=Restaurant%20website&amp;cfe=true"></script>
+<noscript><a class="btn btn-pink" href="{OT}">Book on OpenTable</a></noscript></div>
+<aside class="book-side prose">
+<h2>Good to know</h2>
+<ul>
+<li><strong>Can't see the booking form?</strong> <a href="{OT}" data-track="book_opentable">Book on OpenTable instead</a>.</li>
+<li><strong>15 or more?</strong> Groups that size pre-order food. <a href="/groups/">Send a group enquiry</a>.</li>
+<li><strong>Mondays</strong> are Mushroom Mondays: 25% off mushroom dishes, bookings only.</li>
+<li><strong>Dogs</strong> are welcome. <a href="/dogs/">More for dog owners</a>.</li>
+<li><strong>Allergies?</strong> Tell us when you book, and see our <a href="/allergens/">allergen guide</a>.</li>
+<li><strong>Takeaway:</strong> call <a href="tel:{site['phone_intl']}">{site['phone']}</a>.</li>
+</ul></aside></div>'''
+page("/book/", "Book a Table", "Book a Table | Love Shack, Vegan Restaurant in Cambridge Heath, E2",
+     "Book a table at Love Shack, the 100% vegan restaurant and cocktail bar in railway arches at Cambridge Heath, East London. Live availability for lunch, brunch and dinner.",
+     book_body, section="book", lead="Pick a time and you're in. Live availability from OpenTable.", hero_img="potatoes")
+
+# ---------- Christmas parties ----------
+H = site["hire"]
+xmas = (f'''<div class="prose" style="margin-bottom:56px"><p style="font-size:20px">Work do, friends' Christmas, a big family feed or a full-on party behind the bookshelf. Three railway arches, a cocktail bar and a 100% vegan kitchen that'll win over the meat-eaters at your table.</p></div>
+<section class="hire-cols" data-rv>
+<div><h2 class="cap">Feast</h2><p>Pre-order sharing feasts from our own kitchen. Everything lands at once, everyone eats together.</p>{ptable([(f["what"], f["price"]) for f in H["food"]])}<p class="small">Groups of 15+ pre-order at least 7 days before. Food counts towards your minimum bar spend.</p></div>
+<div><h2 class="cap">Party</h2><p>Take <strong>The Bunker</strong>, our hidden arch behind the bookshelf, with its own bar and sound system (up to 150), or the whole venue (up to 250).</p>{ptable([(r["when"], r["price"]) for r in H["fees"] if "Kids" not in r["when"]])}<p class="small">{H["fees_note"]}</p></div>
+</section>
+<div class="steps" data-rv>
+<div class="step"><span class="num">01</span><h3>Pick your size</h3><p>A long table in the restaurant, The Bunker, or the whole place.</p></div>
+<div class="step"><span class="num">02</span><h3>Hold the date</h3><p>Enquire online. £50 holds your date for 48 hours while we confirm.</p></div>
+<div class="step"><span class="num">03</span><h3>Pre-order</h3><p>Choose your feast at least 7 days before. Add a celebration cake if you like.</p></div>
+<div class="step"><span class="num">04</span><h3>Turn up</h3><p>Cocktails, food, music. We do the rest (you run the door).</p></div>
+</div>
+<div class="gift-cta" data-rv><div><h2 class="cap">December fills up fast</h2><p>Tables for under 15 can book online now. Bigger groups and private hire: start an enquiry and we'll come back with availability.</p></div>
+<a class="btn" href="{BOOK_EV}" data-track="xmas_enquiry">Enquire about your party</a></div>
+<p style="margin-top:24px"><a class="arrow" href="/book/">Booking a table for under 15? <span aria-hidden="true">→</span></a> &nbsp; <a class="arrow" href="/gift-vouchers/">Or give a Love Shack gift voucher <span aria-hidden="true">→</span></a></p>''')
+page("/christmas/", "Christmas Parties", "Vegan Christmas Party Venue East London | Christmas Parties 2026 | Love Shack",
+     "Vegan Christmas parties in Cambridge Heath, E2: sharing feasts from £30pp, The Bunker for up to 150, or the whole venue for 250. Work dos, friends and family. Enquire now.",
+     xmas, section="xmas", lead="Festive feasts, cocktails and a hidden party arch. Christmas, the Love Shack way.",
+     ctas=[("Enquire about a party", BOOK_EV, "btn-ink"), ("Book a table", site["book_url"], "btn-ghost")], hero_img="bloody",
+     extra_ld=[{"@context": "https://schema.org", "@type": "Offer", "name": "Christmas party sharing feast", "price": "30", "priceCurrency": "GBP", "seller": {"@id": ORG_ID}, "url": f"{site['url']}/christmas/"}])
+
+# ---------- dogs ----------
+dogs = (f'''<div class="specs-wrap" data-rv><ul class="specs"><li><span class="n">10%</span><span class="l">off with your dog</span></li><li><span class="n">1</span><span class="l">garden</span></li><li><span class="n">0</span><span class="l">grumpy faces</span></li></ul></div>
+<div class="space-body" data-rv><div class="prose">
+<p style="font-size:19px">Dogs have been welcome at Love Shack since the day we opened. Bring yours and get <strong>{site['dogs']['discount']}</strong>.</p>
+<h2>Walk, then dinner</h2>
+<ul><li><strong>Victoria Park</strong> is a 15-minute walk away: one of London's best parks.</li>
+<li><strong>The Regent's Canal towpath</strong> between Cambridge Heath and Hackney is quiet and popular with dog walkers.</li></ul>
+<h2>Tips for a good night</h2>
+<ul><li>Mention your dog when you <a href="/book/">book</a>, and we'll find you a good spot (the sofas are a favourite).</li>
+<li>Bring a mat or blanket your dog knows.</li><li>Feed them before you come. A hungry dog under a table of mushroom wings is a lot to ask.</li></ul>
+<p>As featured by <a href="{site['praise'][1]['url']}">ManyPets Approved</a> as a top dog-friendly restaurant.</p>
+</div><div class="pair"><div class="ph p1" data-par="0.05"><img src="{ph('smoothie', 900, 1100)}" alt="{alt('smoothie')}" loading="lazy"></div><div class="ph p2"><img src="{ph('potatoes', 600, 600)}" alt="{alt('potatoes')}" loading="lazy"></div></div></div>''')
+page("/dogs/", "Dogs Welcome", "Dog-Friendly Restaurant East London | 10% Off With Your Dog | Love Shack",
+     "Love Shack is a dog-friendly vegan restaurant in Cambridge Heath, E2: dogs welcome, 10% off when you bring your dog, near Victoria Park and the canal.",
+     dogs, section="about", lead="Dogs welcome, plus 10% off when you bring yours.", ctas=[("Book a table", site["book_url"], "btn-ink")], hero_img="smoothie")
+
+# ---------- jobs ----------
+jobs = (f'''<div class="space-body" data-rv><div class="prose">
+<p style="font-size:19px">We're always keen to hear from people who love food, drink and looking after people. Kitchen, bar, floor and events: if you'd fit in at the Shack, say hello.</p>
+<h2>What it's like</h2><ul><li>A 100% vegan kitchen and a cocktail bar with its own pickle juice.</li><li>100% of the 12.5% service charge goes directly to the team.</li><li>Three railway arches, a garden and The Bunker: no two nights are the same.</li></ul>
+<h2>Open roles</h2><p>Nothing specific advertised right now, but we keep every application on file. Send yours below or email <a href="mailto:{E['jobs']}">{E['jobs']}</a>.</p>
+</div>
+<form name="jobs" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" class="form-grid">
+<input type="hidden" name="form-name" value="jobs"><p class="vh"><label>Leave this empty <input name="bot-field"></label></p>
+<div class="field"><label for="j-name">Your name</label><input id="j-name" name="name" autocomplete="name" required></div>
+<div class="field"><label for="j-email">Email</label><input id="j-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="j-phone">Phone</label><input id="j-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="j-role">Role you're after</label><select id="j-role" name="role"><option>Kitchen</option><option>Bar</option><option>Floor / front of house</option><option>Events</option><option>Anything</option></select></div>
+<div class="field full"><label for="j-cv">CV (PDF or Word)</label><input id="j-cv" name="cv" type="file" accept=".pdf,.doc,.docx"></div>
+<div class="field full"><label for="j-msg">Tell us about you</label><textarea id="j-msg" name="message" rows="4"></textarea></div>
+<button class="btn btn-pink full" type="submit">Send application</button>
+</form></div>''')
+page("/jobs/", "Work With Us", "Jobs at Love Shack | Vegan Restaurant & Bar Jobs in East London",
+     "Work at Love Shack, a vegan restaurant, cocktail bar and events space in Cambridge Heath, E2. Kitchen, bar, floor and events roles. 100% of service charge goes to the team.",
+     jobs, section="about", lead="Kitchen, bar, floor and events. Come and join the Shack.", hero_img="noodles")
+
+# ---------- join (email sign-up) ----------
+join = ('''<div class="space-body" data-rv><div class="prose">
+<p style="font-size:19px">One email a week, tops: what's on, new dishes, Mushroom Monday specials and first dibs on parties and events.</p>
+<ul class="ticks"><li>First to hear about events and tickets</li><li>New menus and specials before anyone else</li><li>A birthday treat from us (tell us when it is)</li></ul>
+<p class="small">Unsubscribe any time. We'll never share your details. See our <a href="/privacy/">privacy policy</a>.</p></div>
+<form name="newsletter-full" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="form-grid" data-track-form="newsletter_signup">
+<input type="hidden" name="form-name" value="newsletter-full"><p class="vh"><label>Leave this empty <input name="bot-field"></label></p>
+<div class="field"><label for="n-first">First name</label><input id="n-first" name="first_name" autocomplete="given-name"></div>
+<div class="field"><label for="n-email">Email</label><input id="n-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="n-bday">Birthday (day)</label><select id="n-bday" name="birthday_day"><option value="">–</option>''' + "".join(f"<option>{d}</option>" for d in range(1, 32)) + '''</select></div>
+<div class="field"><label for="n-bmon">Birthday (month)</label><select id="n-bmon" name="birthday_month"><option value="">–</option>''' + "".join(f"<option>{m}</option>" for m in ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]) + '''</select></div>
+<fieldset class="field full checks"><legend>What do you want to hear about?</legend>
+<label><input type="checkbox" name="interests" value="events" checked> Events &amp; parties</label>
+<label><input type="checkbox" name="interests" value="food" checked> Food, drink &amp; specials</label>
+<label><input type="checkbox" name="interests" value="kids"> Kids parties</label>
+<label><input type="checkbox" name="interests" value="hire"> Private hire</label></fieldset>
+<label class="field full consent"><input type="checkbox" name="consent" value="yes" required> Yes, send me the Love Shack email. I can unsubscribe at any time.</label>
+<button class="btn btn-pink full" type="submit">Sign me up</button>
+</form></div>''')
+page("/join/", "Join the List", "Join the Love Shack Email List | Events, Specials & Birthday Treats",
+     "Get the Love Shack weekly email: events, new dishes, Mushroom Monday specials, first dibs on parties, and a birthday treat.",
+     join, section="about", lead="Get the good news first, plus a little something on your birthday.", hero_img="tickle")
+
+# ---------- allergens ----------
+AL = legend["allergens"]
+al_rows = ""
+for m in menus:
+    al_rows += f'<tr class="al-menu"><th colspan="{len(AL) + 2}" scope="colgroup">{m["name"]}</th></tr>'
+    for s in m["sections"]:
+        for i in s["items"]:
+            cells = "".join(f'<td>{"●" if k in (i.get("a") or []) else ""}</td>' for k in AL)
+            gf = "GF" if "GF" in (i.get("diet") or []) else ("GF option" if "GFO" in (i.get("diet") or []) else "")
+            al_rows += f'<tr><th scope="row">{html.escape(i["n"])}</th>{cells}<td>{gf}</td></tr>'
+al_body = (f'''<div class="prose" style="margin-bottom:32px"><p>Everything we serve is 100% vegan, so there's no dairy, egg, fish, crustaceans or molluscs on site. This chart shows the allergens marked on our menus. Recipes change, so <strong>always tell us about allergies before you order</strong> and we'll check with the kitchen. {" ".join(legend["notes"][1:2])}</p>
+<p><a class="btn btn-pink" href="javascript:window.print()" onclick="window.print();return false;">Print this chart</a></p></div>
+<div class="al-wrap"><table class="al"><thead><tr><th scope="col">Dish</th>''' + "".join(f'<th scope="col"><span>{v}</span></th>' for v in AL.values()) + '<th scope="col"><span>Gluten-free</span></th></tr></thead><tbody>' + al_rows + '</tbody></table></div>'
+           + '<div class="prose" style="margin-top:40px"><h2>Printable menus</h2><ul>' + "".join(f'<li><a href="/menus/love-shack-{m["slug"]}-menu.pdf" download>{m["name"]} (PDF)</a></li>' for m in menus) + '</ul></div>')
+page("/allergens/", "Allergen Guide", "Allergen Guide & Printable Menus | Love Shack Vegan Restaurant",
+     "Allergen chart for every Love Shack dish (nuts, gluten, sesame, mustard, soy, coconut, celery) plus printable PDF menus. 100% vegan.",
+     al_body, section="menu", lead="Every dish, every allergen we mark, on one page. Plus printable menus.", hero_img="kimchi")
+
+# ---------- review shortcut ----------
+review_body = f'''<div class="prose"><p style="font-size:19px">Thanks for coming in! A Google review is the single best way to help a small independent like us. It takes a minute.</p>
+<p><a class="btn btn-pink" href="{site['review_url']}" data-track="review_click">Leave a Google review</a></p>
+<p class="small">Taking you to Google…</p></div>
+<script>setTimeout(function(){{location.href={json.dumps(site['review_url'])};}},1500);</script>'''
+page("/review/", "Thank You!", "Leave Us a Review | Love Shack", "Leave Love Shack a Google review.", review_body, section="about", hero_img="smoothie")
+
+# ---------- legal ----------
+COMPANY = "Arrrrrrrgh Ltd, trading as Love Shack"
+privacy = f'''<div class="prose legal">
+<p class="small">Last updated: {datetime.date.today().strftime("%-d %B %Y")}</p>
+<h2>Who we are</h2><p>{COMPANY}, {site['address']['street']}, {site['address']['locality']} {site['address']['postcode']} ("we", "us"). We're the data controller for personal information collected through this website. Questions: <a href="mailto:{E['hello']}">{E['hello']}</a>.</p>
+<h2>What we collect and why</h2><ul>
+<li><strong>Enquiry, group booking, contact and job forms:</strong> your name, contact details and what you tell us, so we can reply and arrange what you asked for (legitimate interests / taking steps to enter a contract). Job applications are kept for up to 12 months.</li>
+<li><strong>Email list:</strong> your email, first name, birthday (day and month only) and interests, to send you our newsletter and a birthday treat (consent). Unsubscribe any time using the link in every email.</li>
+<li><strong>Table bookings</strong> are made through OpenTable, and <strong>gift vouchers</strong> through Lightspeed. They process your data under their own privacy policies.</li>
+<li><strong>Private hire</strong> enquiries and bookings are handled on our events site, events.loveshackldn.com.</li>
+<li><strong>Analytics and advertising cookies</strong> (Google Analytics, Meta pixel) only if you accept them. They tell us which pages and ads people find useful.</li></ul>
+<h2>Who we share it with</h2><p>Only the services that help us run things: our website host and form provider (Netlify), our email platform, OpenTable, Lightspeed, Google and Meta (only with your cookie consent). We never sell your data.</p>
+<h2>How long we keep it</h2><p>Enquiries: up to 2 years. Email list: until you unsubscribe. Job applications: 12 months.</p>
+<h2>Your rights</h2><p>You can ask to see, correct or delete your data, object to how we use it, or withdraw consent at any time by emailing <a href="mailto:{E['hello']}">{E['hello']}</a>. You can also complain to the Information Commissioner's Office (ico.org.uk).</p>
+<h2 id="cookies">Cookies</h2><p>We use a small number of essential cookies and local storage to make the site work (for example, remembering your cookie choice). With your permission we also use:</p>
+<ul><li><strong>Google Analytics</strong>: counts visits and how people use the site.</li><li><strong>Meta pixel</strong>: measures whether our Facebook and Instagram ads lead to bookings.</li></ul>
+<p>You can change your choice any time: <button class="link-btn" type="button" data-cookie-settings>cookie settings</button>.</p>
+</div>'''
+page("/privacy/", "Privacy & Cookies", "Privacy & Cookie Policy | Love Shack", "How Love Shack collects, uses and protects your personal data, and how we use cookies.", privacy, section="about")
+
+access = f'''<div class="prose legal">
+<h2>Getting in</h2><p>There's a small step at our entrance. We have a ramp for wheelchairs and mobility scooters: just ask when you arrive, or call ahead on <a href="tel:{site['phone_intl']}">{site['phone']}</a> and we'll have it ready.</p>
+<h2>This website</h2><p>We want everyone to be able to use this site. It's built to meet WCAG 2.1 AA where we can:</p>
+<ul><li>Text and buttons meet colour-contrast guidelines.</li><li>Everything works with a keyboard, and there's a "skip to content" link.</li><li>Images have descriptions, and headings are in a logical order.</li><li>Menus are real text (not pictures), so screen readers can read every dish, price and allergen.</li><li>Animations switch off if your device is set to reduce motion.</li></ul>
+<h2>Something not working?</h2><p>Tell us at <a href="mailto:{E['hello']}">{E['hello']}</a> and we'll fix it or help another way.</p></div>'''
+page("/accessibility/", "Accessibility", "Accessibility | Love Shack", "Access to the Love Shack venue and the accessibility of this website.", access, section="about")
+
+# ---------- weekly feed (for the email platform's RSS-to-email automation) ----------
+def rfc822(d):
+    return datetime.datetime.fromisoformat(d[:19]).strftime("%a, %d %b %Y %H:%M:%S +0000")
+feed_items = []
+for e in upcoming:
+    feed_items.append((e["date"] + "T12:00:00", e["title"], e.get("url", site["events_url"]), e.get("blurb", "")))
+for p in posts[:5]:
+    feed_items.append((p["firstPublishedDate"], p["title"], f"{site['url']}/blog/{p['slug']}/", p["short"]))
+feed = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel>'
+feed += f'<title>Love Shack</title><link>{site["url"]}/</link><description>What\'s on, new dishes and stories from Love Shack, Cambridge Heath.</description><atom:link href="{site["url"]}/feed.xml" rel="self" type="application/rss+xml"/>'
+for d, t, u, s_ in feed_items:
+    feed += f"<item><title>{html.escape(t)}</title><link>{html.escape(u)}</link><guid>{html.escape(u)}</guid><pubDate>{rfc822(d)}</pubDate><description>{html.escape(s_)}</description></item>"
+feed += "</channel></rss>"
+(DIST / "feed.xml").write_text(feed)
+
+
+# ---------- weekly email (design + sample issue) ----------
+ABS = ("https://jamieshackman.github.io" + BASE) if BASE else site["url"]
+absu = lambda pth: ABS + pth
+MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+em_events = [{"day": e["date"][8:10], "mon": MON[int(e["date"][5:7]) - 1], "title": e["title"], "url": e.get("url") or site["events_url"],
+              "meta": " · ".join(x for x in [e.get("time"), e.get("price"), e.get("blurb")] if x)} for e in upcoming] or [
+    {"day": "Sat", "mon": "& Sun", "title": "Weekend brunch", "url": absu("/menu/brunch/"), "meta": "11:00–15:00 · Eggs Benedict, the Whole Lotta Love, mushrooms on toast and a Pickled Kimchi Bloody Mary"},
+    {"day": "Dec", "mon": "2026", "title": "Christmas parties", "url": absu("/christmas/"), "meta": "Sharing feasts from £30pp · The Bunker for up to 150 · enquire now"}]
+lm = by_name["Lion's Mane Steak, Roast Vegetables & Chimichurri"]
+pb = by_name["Face It, Yo Basic"]
+email_ctx = dict(
+    subject="The Shack Weekly: Christmas parties, Lion's Mane & the OG pickle back",
+    preheader="Christmas parties now booking, plus what's good on the menu this week.",
+    issue_label="The Shack Weekly · " + datetime.date.today().strftime("%-d %B %Y"),
+    intro="Here's what's happening under the arches this week.",
+    url=ABS, book_url=absu("/book/"), gift_url=site["gift_url"], events_url=site["events_url"], instagram=site["instagram"],
+    address=f"{site['address']['street']}, {site['address']['locality']} {site['address']['postcode']}",
+    lead={"kicker": "Now booking", "title": "Christmas at the Shack", "img": absu(ph("bloody", 1600, 900)), "alt": alt("bloody"),
+          "text": "Work do, friends' Christmas or a full-on party behind the bookshelf. Sharing feasts from £30pp, The Bunker for up to 150, or the whole venue for 250.",
+          "url": absu("/christmas/"), "cta": "Plan your party"},
+    events=em_events,
+    spotlight=[{"kicker": "Fungi", "title": "Lion's Mane steak", "img": absu(ph("ramen", 600, 600)), "alt": alt("ramen"), "text": lm["d"], "url": absu("/fungi-and-pickles/#fungi"), "cta": "Meet the mushrooms"},
+               {"kicker": "Pickles", "title": "The OG pickle back", "img": absu(ph("tickle", 600, 600)), "alt": alt("tickle"), "text": pb["d"], "url": absu("/fungi-and-pickles/#pickles"), "cta": "Do a pickle back"}],
+    post={"title": posts[0]["title"], "text": posts[0]["short"], "url": absu(f"/blog/{posts[0]['slug']}/")})
+(DIST / "email").mkdir(parents=True, exist_ok=True)
+(DIST / "email" / "weekly.html").write_text(env.get_template("email_weekly.html").render(**email_ctx))
 page("/thanks/", "Thank you!", "Thanks | Love Shack", "Thanks for getting in touch with Love Shack.",
      '<p style="font-size:20px">Got it. We\'ll be in touch soon.</p><p><a class="btn btn-pink" href="/">Back home</a></p>')
 pages.remove("/thanks/")
@@ -653,7 +852,7 @@ Key facts:
 - Venue hours: {venue_hours}
 - Food service: {food_hours}
 - Mushroom Mondays: 25% off mushroom dishes on Monday nights, bookings only.
-- Book a table: {site['book_url']}
+- Book a table: {site['book_url_ot']}
 - Events and tickets: {site['events_url']} · Private hire: {site['hire_url']}
 - Contact: {E['hello']}, {site['phone']}. Events: {E['events']}
 - Rated {reviews['rating']} on Google from {reviews['count']} reviews (as of {reviews['as_of']}).
@@ -665,6 +864,11 @@ Key facts:
 """ + "".join(f"- [{m['name']}]({site['url']}/menu/{m['slug']}/): {m['description']}\n" for m in menus) + f"""- [About and mission]({site['url']}/about/)
 - [Climate Count / food impact]({site['url']}/impact/)
 - [Suppliers]({site['url']}/suppliers/)
+- [Book a table]({site['url']}/book/)
+- [Christmas parties]({site['url']}/christmas/): sharing feasts from £30pp, The Bunker (150) or whole venue (250).
+- [Dogs welcome]({site['url']}/dogs/): 10% off when you bring your dog.
+- [Allergen guide & PDF menus]({site['url']}/allergens/)
+- [Jobs]({site['url']}/jobs/)
 - [Fungi & Pickles]({site['url']}/fungi-and-pickles/): every mushroom and pickle dish and drink on the menu, pickle backs (bourbon with a homemade Pickle Juice No.4 chaser), Mushroom Mondays (25% off mushroom dishes).
 - [Venue hire]({site['url']}/venue-hire/): The Bunker (hidden arch behind a bookshelf, own bar and sound system; 150 standing / 80 mixed / 50 theatre / 50 dining) or the whole venue (up to 250, 3 arches, garden, cocktail bar). Evening hire Mon–Thu & Sun £150, Fri–Sat £350; daytime dry hire £50/hr; kids parties £200–£400. Book at {site['hire_url']}
 - [Large group bookings]({site['url']}/groups/)
