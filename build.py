@@ -271,15 +271,70 @@ page("/suppliers/", "Our Suppliers", "Our Suppliers | Small, Local & Vegan | Lov
      suppliers, section="about", lead="Smaller, artisanal and as local as possible.", hero_img="kimchi")
 
 E0 = site["emails"]
-hire = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">Love Shack is a restaurant, cocktail bar and large events space across three exposed-brick Victorian railway arches in Cambridge Heath. Book a corner, an arch or the whole place.</p></div>'
-        + ed("wonky", "Parties &amp; celebrations", "<p>Birthdays, engagements, leaving dos and kids\' parties. Cocktails, sharing plates and a room that\'s all yours.</p>", ("Check dates &amp; enquire", site["hire_url"]))
-        + ed("duck", "Group feasts", f"<p>Tables of 15 or more pre-order from the food menu, so everything lands at once and nobody waits. Drinks-only groups over 15: email <a href=\"mailto:{E0['events']}\">{E0['events']}</a>.</p>", ("Plan a group booking", "/groups/"), flip=True)
-        + ed("bloody", "Supper clubs, talks &amp; launches", "<p>From mushroom talks to raves. Bring the idea and we\'ll bring the arches, the bar and the kitchen.</p>", ("Email the events team", f"mailto:{E0['events']}"))
-        + '<div class="prose" style="margin-top:72px"><h2>Good to know</h2><ul><li>Everything on site is vegan, including any cake you bring. We also make celebration cakes in-house.</li><li>The whole venue is dog friendly.</li></ul></div>')
-page("/venue-hire/", "Venue Hire", "Venue Hire East London | Private Hire & Party Venue in Railway Arches | Love Shack",
-     "Hire Love Shack for birthdays, kids' parties, private hire and events: three Victorian railway arches with a cocktail bar and 100% vegan kitchen in Cambridge Heath, E2.",
-     hire, section="hire", lead="Three arches, a cocktail bar and a vegan kitchen. Your party.",
-     ctas=[("Check dates & enquire", site["hire_url"], "btn-ink"), ("What's on", site["events_url"], "btn-ghost")], hero_img="noodles")
+EV = site["hire_url"].rstrip("/")
+BOOK_EV = EV + "/#enquire"
+H = site["hire"]
+
+
+def specs(rows):
+    return '<ul class="specs">' + "".join(f'<li><span class="n">{n}</span><span class="l">{l}</span></li>' for n, l in rows) + "</ul>"
+
+
+def ptable(rows):
+    return '<table class="ptable"><tbody>' + "".join(f"<tr><th scope=\"row\">{a}</th><td>{b}</td></tr>" for a, b in rows) + "</tbody></table>"
+
+
+hire = (f'''<section class="space" data-rv>
+<p class="eyebrow">The hidden arch</p><h2 class="cap">The Bunker</h2>
+{specs([(c["n"], c["l"]) for c in H["bunker"]["capacity"]])}
+<div class="space-body"><div class="prose"><p>{H["bunker"]["about"]}</p>
+<ul>{"".join(f"<li>{x}</li>" for x in H["bunker"]["good_for"])}</ul>
+<p><a class="arrow" href="{EV}/bunker">See The Bunker <span aria-hidden="true">→</span></a></p></div>
+<div class="pair"><div class="ph p1" data-par="0.05"><img src="{ph('bloody-bar',900,1100)}" alt="{alt('bloody-bar')}" loading="lazy"></div><div class="ph p2"><img src="{ph('wonky',600,600)}" alt="{alt('wonky')}" loading="lazy"></div></div></div>
+</section>
+
+<section class="space" data-rv>
+<p class="eyebrow">Full venue hire</p><h2 class="cap">The whole place</h2>
+{specs([(c["n"], c["l"]) for c in H["venue"]["capacity"]])}
+<div class="space-body"><div class="prose"><p>{H["venue"]["about"]}</p>
+<ul>{"".join(f"<li>{x}</li>" for x in H["venue"]["good_for"])}</ul>
+<p><a class="arrow" href="{BOOK_EV}">Enquire about the full site <span aria-hidden="true">→</span></a></p></div>
+<div class="pair"><div class="ph p1" data-par="0.05"><img src="{ph('noodles',900,1100)}" alt="{alt('noodles')}" loading="lazy"></div><div class="ph p2"><img src="{ph('ramen',600,600)}" alt="{alt('ramen')}" loading="lazy"></div></div></div>
+</section>
+
+<section class="occasions" data-rv><h2 class="cap">What are you planning?</h2><div class="occ-grid">'''
+        + "".join(f'<a class="occ" href="{EV + o["href"] if o["href"].startswith("/") else o["href"]}"><span class="tag">{o["tag"]}</span><h3>{o["title"]}</h3><ul>{"".join(f"<li>{x}</li>" for x in o["items"])}</ul><span class="from">{o["from"]}</span><span class="go">{o["cta"]} →</span></a>' for o in H["occasions"])
+        + f'''</div></section>
+
+<section class="hire-cols" data-rv>
+<div><h2 class="cap">Hire fees</h2>{ptable([(r["when"], r["price"]) for r in H["fees"]])}<p class="small">{H["fees_note"]}</p></div>
+<div><h2 class="cap">In every hire</h2><ul class="ticks">{"".join(f"<li>{x}</li>" for x in H["included"])}</ul>
+<h3>Add-ons</h3>{ptable([(a["what"], a["price"]) for a in H["addons"]])}</div>
+</section>
+
+<section class="hire-cols" data-rv>
+<div><h2 class="cap">Food for a crowd</h2><p>All from our own kitchen, 100% plant-based. Pre-order at least 7 days before; groups of 15+ must pre-order. Food counts towards your minimum bar spend.</p>{ptable([(f["what"], f["price"]) for f in H["food"]])}</div>
+<div><h2 class="cap">Kids parties</h2><p>{H["kids"]["about"]}</p>{ptable([(k["what"], k["price"]) for k in H["kids"]["packages"]])}<p><a class="arrow" href="{EV}/kids">See kids parties <span aria-hidden="true">→</span></a></p></div>
+</section>
+
+<section class="essentials" data-rv><h2 class="cap">What you need to know</h2><div class="steps">'''
+        + "".join(f'<div class="step"><span class="num">{i:02d}</span><h3>{e["q"]}</h3><p>{e["a"]}</p></div>' for i, e in enumerate(H["essentials"], 1))
+        + f'''</div></section>
+
+<div class="gift-cta" data-rv><div><h2 class="cap">Tell us about your night</h2><p>Five quick steps on our events site. £50 holds your date for 48 hours while we confirm and send the proposal.</p></div>
+<a class="btn" href="{BOOK_EV}">Start your enquiry</a></div>''')
+
+venue_ld = {"@context": "https://schema.org", "@type": "EventVenue", "@id": f"{site['url']}/venue-hire/#bunker", "name": "The Bunker at Love Shack",
+            "description": H["bunker"]["about"], "maximumAttendeeCapacity": 150, "containedInPlace": {"@id": ORG_ID},
+            "address": {"@type": "PostalAddress", "streetAddress": site["address"]["street"], "addressLocality": "London", "postalCode": site["address"]["postcode"], "addressCountry": "GB"},
+            "url": f"{site['url']}/venue-hire/", "sameAs": EV + "/bunker"}
+whole_ld = {"@context": "https://schema.org", "@type": "EventVenue", "name": "Love Shack (whole venue hire)", "maximumAttendeeCapacity": 250,
+            "description": H["venue"]["about"], "containedInPlace": {"@id": ORG_ID}, "url": f"{site['url']}/venue-hire/"}
+hire_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": e["q"], "acceptedAnswer": {"@type": "Answer", "text": e["a"]}} for e in H["essentials"]]}
+page("/venue-hire/", "Venue Hire", "Venue Hire East London | The Bunker Private Party Venue, Railway Arches | Love Shack",
+     "Hire The Bunker (up to 150) or the whole Love Shack (up to 250) in Cambridge Heath, E2: three Victorian railway arches, cocktail bar, PA and lighting, vegan food. Evening hire from £150.",
+     hire, section="hire", lead="Three Victorian railway arches in Cambridge Heath. Book The Bunker, our hidden arch behind the bookshelf, or take the whole lot. Tell us what you\'re planning and we\'ll sort the rest.",
+     ctas=[("Check dates & book", BOOK_EV, "btn-ink"), ("Hire FAQ", EV + "/#faq", "btn-ghost")], hero_img="brulee", extra_ld=[venue_ld, whole_ld, hire_faq_ld])
 
 E = site["emails"]
 contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px">
@@ -329,7 +384,7 @@ gift_url = site.get("gift_url") or f"mailto:{E['hello']}?subject=Gift%20voucher"
 groups = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">Birthdays, leaving dos, team nights and long-table feasts. Smaller groups can book straight through <a href="' + site["book_url"] + '">OpenTable</a>. For 15 or more, tell us what you\'re planning below and the events team will set it up.</p></div>'
           + ed("duck", "Long-table feasts", "<p>Tables of 15 or more pre-order from the food menu, so every plate lands together and nobody waits. Sharing plates, mushroom wings, duck pancakes, the lot.</p>", ("Send an enquiry", "#enquire"))
           + ed("wonky", "Drinks &amp; dancing", "<p>Drinks-only groups over 15 need a heads-up so we can save you space. For something more private, The Bunker hides behind a bookcase with its own bar.</p>", ("Send an enquiry", "#enquire"), flip=True)
-          + ed("potatoes", "Take over the whole place", "<p>Three arches, a cocktail bar and a vegan kitchen for 100+ guests. Full venue hire runs through our events team.</p>", ("Venue hire", "/venue-hire/"))
+          + ed("potatoes", "Take over the whole place", "<p>Three arches, a cocktail bar, a garden and a vegan kitchen for up to 250 guests, with nobody else on site.</p>", ("Venue hire", "/venue-hire/"))
           + f"""<div id="enquire" class="enquire" data-rv>
 <div><h2 class="cap">Group enquiry</h2><p>Fill this in and the events team will email you back with availability and next steps. Prefer email? <a href="mailto:{E['events']}">{E['events']}</a></p>
 <ul class="ticks"><li>15+ guests: food pre-order</li><li>Drinks-only 15+: let us know first</li><li>Everything's vegan, including any cake you bring</li><li>Dogs welcome</li></ul></div>
@@ -515,7 +570,7 @@ Key facts:
 """ + "".join(f"- [{m['name']}]({site['url']}/menu/{m['slug']}/): {m['description']}\n" for m in menus) + f"""- [About and mission]({site['url']}/about/)
 - [Climate Count / food impact]({site['url']}/impact/)
 - [Suppliers]({site['url']}/suppliers/)
-- [Venue hire]({site['url']}/venue-hire/)
+- [Venue hire]({site['url']}/venue-hire/): The Bunker (hidden arch behind a bookshelf, own bar and sound system; 150 standing / 80 mixed / 50 theatre / 50 dining) or the whole venue (up to 250, 3 arches, garden, cocktail bar). Evening hire Mon–Thu & Sun £150, Fri–Sat £350; daytime dry hire £50/hr; kids parties £200–£400. Book at {site['hire_url']}
 - [Large group bookings]({site['url']}/groups/)
 - [Gift vouchers]({site['url']}/gift-vouchers/)
 - [Blog]({site['url']}/blog/)

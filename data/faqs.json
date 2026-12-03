@@ -191,7 +191,7 @@
  },
  {
   "q": "Can I hire the venue or throw a party?",
-  "a": "Yes! We host birthdays, kids' parties, private hire and all sorts across our three arches. Check availability and enquire on our events site.",
+  "a": "Yes. Hire The Bunker, our hidden arch behind the bookshelf (up to 150 standing, 50 seated), or the whole venue (up to 250). Evening hire from £150 (Fri–Sat £350), daytime dry hire £50/hr, kids parties from £200. £50 holds your date for 48 hours.",
   "k": [
    "hire",
    "private",
@@ -203,11 +203,18 @@
    "corporate",
    "exclusive",
    "kids party",
-   "christening"
+   "christening",
+   "bunker",
+   "capacity",
+   "how many",
+   "wedding",
+   "kids party",
+   "birthday party",
+   "dry hire"
   ],
   "link": [
-   "Plan your event",
-   "HIRE"
+   "Venue hire details",
+   "/venue-hire/"
   ]
  },
  {

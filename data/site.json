@@ -160,5 +160,244 @@
     ]
   },
   "hero_video": "https://video.wixstatic.com/video/f623b9_bed04dd7999e46009f63ebe106f673fb",
-  "gift_url": "https://mylightspeed.app/giftcard/4979aac2-4dec-40f1-b3a5-b97a0bff74fa"
+  "gift_url": "https://mylightspeed.app/giftcard/4979aac2-4dec-40f1-b3a5-b97a0bff74fa",
+  "hire": {
+    "_source": "events.loveshackldn.com (Dec 2026). Keep in step with the events site.",
+    "bunker": {
+      "capacity": [
+        {
+          "n": "150",
+          "l": "standing"
+        },
+        {
+          "n": "80",
+          "l": "mixed style"
+        },
+        {
+          "n": "50",
+          "l": "theatre"
+        },
+        {
+          "n": "50",
+          "l": "dining"
+        },
+        {
+          "n": "50",
+          "l": "kids"
+        }
+      ],
+      "about": "Tucked away behind a bookshelf at the back of the restaurant, The Bunker is a private Victorian railway arch with its own bar, street access and a pumping sound system. Kids' parties, away-days, screenings, late-night launches: one arch, set up however you need it.",
+      "good_for": [
+        "Birthdays &amp; weddings",
+        "Kids parties &amp; screenings",
+        "Performances &amp; launches",
+        "Quiet daytime dry hire"
+      ]
+    },
+    "venue": {
+      "capacity": [
+        {
+          "n": "250",
+          "l": "max capacity"
+        },
+        {
+          "n": "3",
+          "l": "arches"
+        },
+        {
+          "n": "1",
+          "l": "garden"
+        },
+        {
+          "n": "1",
+          "l": "cocktail bar"
+        }
+      ],
+      "about": "For the big ones: weddings, brand activations, parties, shoots, press launches and summer takeovers. Three connected arches (restaurant, Bunker, bar and garden) with nobody else on site.",
+      "good_for": [
+        "Bigger private parties",
+        "Shoots &amp; brand takeovers",
+        "Launches &amp; press events",
+        "Summer spill-out to the garden"
+      ]
+    },
+    "occasions": [
+      {
+        "tag": "Birthdays · Weddings · Hens",
+        "title": "Birthdays, engagements, weddings and everything in between",
+        "items": [
+          "DJ &amp; CDJ hire",
+          "Full PA &amp; lighting",
+          "Late licence available"
+        ],
+        "from": "From £150",
+        "cta": "Plan the night",
+        "href": "/#enquire"
+      },
+      {
+        "tag": "Kids parties",
+        "title": "Kids parties to be remembered",
+        "items": [
+          "Disco party",
+          "Karaoke",
+          "Circus skills",
+          "Soft play add-on",
+          "Vegan party food"
+        ],
+        "from": "From £200",
+        "cta": "See kids parties",
+        "href": "/kids"
+      },
+      {
+        "tag": "Gigs · Comedy · Screenings",
+        "title": "Plug in, sound check, keep the door take",
+        "items": [
+          "Pro PA system",
+          "Stage area",
+          "Projector &amp; screen",
+          "Keep the door"
+        ],
+        "from": "From £150",
+        "cta": "Run a show",
+        "href": "/#enquire"
+      },
+      {
+        "tag": "Away-days · Launches · Off-sites",
+        "title": "An away-day that doesn't feel like one",
+        "items": [
+          "Sharing platters",
+          "Projector &amp; screen",
+          "Fast wifi",
+          "VAT receipts"
+        ],
+        "from": "From £50/hr",
+        "cta": "Get a quote",
+        "href": "/#enquire"
+      }
+    ],
+    "fees": [
+      {
+        "when": "Mon–Fri daytime (11:00–17:00), dry hire",
+        "price": "£50/hr"
+      },
+      {
+        "when": "Mon–Thu evening",
+        "price": "£150"
+      },
+      {
+        "when": "Fri–Sat evening",
+        "price": "£350"
+      },
+      {
+        "when": "Sun evening",
+        "price": "£150"
+      },
+      {
+        "when": "Kids parties (Sat &amp; Sun)",
+        "price": "£200–£400"
+      },
+      {
+        "when": "Whole venue",
+        "price": "On request"
+      }
+    ],
+    "fees_note": "Fees include VAT. A minimum bar spend applies separately from the hire fee; drinks, platters and pre-ordered food all count towards it.",
+    "included": [
+      "Exclusive use of The Bunker",
+      "The Love Shack bar and bar staff",
+      "Full PA and lighting rig",
+      "Tables, chairs and wifi"
+    ],
+    "addons": [
+      {
+        "what": "CDJ decks + mixer (incl. damage insurance)",
+        "price": "£150"
+      },
+      {
+        "what": "Projector + screen (talks, screenings)",
+        "price": "£30"
+      },
+      {
+        "what": "Screen only",
+        "price": "£15"
+      },
+      {
+        "what": "Lasers",
+        "price": "£20"
+      },
+      {
+        "what": "Little Ones soft-play setup",
+        "price": "£25"
+      }
+    ],
+    "food": [
+      {
+        "what": "Sharing platters (7 dishes, groups of 10–30)",
+        "price": "£30pp"
+      },
+      {
+        "what": "Platters + main course",
+        "price": "£45pp"
+      },
+      {
+        "what": "Add dessert",
+        "price": "+£8pp"
+      },
+      {
+        "what": "Celebration cakes, made in-house (7 days' notice)",
+        "price": "from £55"
+      },
+      {
+        "what": "Bringing your own vegan cake",
+        "price": "£50 per cake"
+      }
+    ],
+    "kids": {
+      "about": "Saturdays and Sundays, two sessions: 10:30–13:00 and 14:30–17:00. 12–50 children, best for ages 3–10. The bar's open for parents throughout.",
+      "packages": [
+        {
+          "what": "Dry hire",
+          "price": "£200 + £300 min spend"
+        },
+        {
+          "what": "Karaoke party",
+          "price": "£300 + £300 min spend"
+        },
+        {
+          "what": "Disco party",
+          "price": "£400 + £300 min spend"
+        },
+        {
+          "what": "Party food",
+          "price": "£12.50 per child"
+        }
+      ]
+    },
+    "essentials": [
+      {
+        "q": "How does booking work?",
+        "a": "Fill in the form on our events site and pay a £50 holding deposit. That holds your date for 48 hours while we confirm. If we can't take your event, you get it back."
+      },
+      {
+        "q": "When is the balance due?",
+        "a": "28 days before the event, or within 48 hours of confirmation if you book closer than that."
+      },
+      {
+        "q": "What time does it finish?",
+        "a": "Fri &amp; Sat: last track 02:15, everyone out by 02:30. Mon–Thu &amp; Sun: out by 22:30. A late licence can be booked in advance; overruns are £50/hr."
+      },
+      {
+        "q": "When does food need ordering?",
+        "a": "At least 7 days before. Groups of 15+ must pre-order. Everything is 100% plant-based."
+      },
+      {
+        "q": "Can I bring a DJ?",
+        "a": "Yes, or hire our CDJs and mixer for £150. Our system takes XLR male inputs. There's no resident DJ or sound tech."
+      },
+      {
+        "q": "Who runs the door?",
+        "a": "You do: arrivals, names and guest lists are yours. Our front-of-house team looks after the restaurant."
+      }
+    ]
+  }
 }
