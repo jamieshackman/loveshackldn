@@ -171,7 +171,7 @@ env.filters["money"] = money
 env.globals["theme"] = os.environ.get("THEME", "")
 MISSION = "We're here to show people that we don't need to abuse animals to make food and drinks that are <span class=\"f-word\">fucking</span> delicious, whilst leaving as light an environmental footprint as possible and fighting social injustices."
 env.globals["MISSION"] = MISSION
-VENUE = ["v-bunker", "v-gig", "v-bar", "v-lounge", "v-backbar", "v-dance", "v-spread", "v-shots"]
+VENUE = ["v-bunker", "v-gig", "v-bar", "v-lounge", "v-backbar", "v-dance", "v-spread"]
 def venue_gallery(keys=VENUE, title="The space", intro="Three exposed-brick Victorian railway arches: a candlelit restaurant, a cocktail bar, a lounge full of plants and old sofas, and The Bunker for gigs, parties and raves."):
     figs = "".join(f'<figure class="vg-{i}"><img src="{ph(k, 1200, 1200) if i == 0 else ph(k, 900, 900)}" alt="{html.escape(alt(k))}" loading="lazy"></figure>' for i, k in enumerate(keys))
     return f'<section class="venue-gal" aria-label="{html.escape(title)}"><div class="vg-head"><h2>{title}</h2><p>{intro}</p></div><div class="vg-grid">{figs}</div></section>'
