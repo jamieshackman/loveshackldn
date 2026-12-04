@@ -868,3 +868,4 @@ main{overflow-x:clip}
 /* Climate Count in the header */
 .nav a.nav-cc::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7BC96F;margin-right:7px;vertical-align:middle;position:relative;top:-1px}
 .mission-text .f-word,.mission-hero .f-word{color:#111}
+.nav a{white-space:nowrap}
