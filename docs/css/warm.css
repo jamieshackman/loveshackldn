@@ -107,3 +107,17 @@
 .theme-warm .min-hours a{font-weight:600;text-transform:none;letter-spacing:0;color:#5A5551;margin-right:2px;text-decoration:underline;text-decoration-color:rgba(0,0,0,.2);text-underline-offset:3px}
 @media (max-width:600px){.theme-warm .min-hours{font-size:12px!important}}
 .theme-warm .getting-here .map{border-color:var(--w-red)}
+
+/* ---------- meet-in-the-middle: mostly white, colour used sparingly ---------- */
+.theme-warm .section.bg-ink,.theme-warm .bg-ink{background:#fff!important;color:var(--w-ink)!important;border-top:1px solid #eee}
+.theme-warm .bg-ink :is(p,li,dd,dt,span,a:not(.btn)){color:var(--w-ink)!important}
+.theme-warm .bg-ink :is(h2,h3,.accent,.mustard,.display){color:var(--w-red)!important}
+.theme-warm .bg-ink .btn{background:var(--w-red)!important;color:#fff!important;border-color:var(--w-red)!important}
+.theme-warm .bg-ink .eyebrow{color:var(--w-red)!important}
+.theme-warm #hours .hours h3{border-color:var(--w-red)}
+.theme-warm .marquee{background:#fff!important;color:var(--w-red)!important;border-top:1px solid #eee;border-bottom:1px solid #eee}
+.theme-warm .section h2 .accent,.theme-warm .section h2 .mustard{color:var(--w-red)}
+.theme-warm .mission-band{border-top:1px solid #eee;border-bottom:1px solid #eee}
+.theme-warm :is(.mission-text,.mission-hero blockquote p){font-family:var(--display);font-weight:900;font-stretch:112%;letter-spacing:-.02em;color:var(--w-red)}
+.theme-warm .mission-band .eyebrow,.theme-warm .mission-hero .eyebrow{color:var(--w-ink)}
+.theme-warm .values>div{border-color:var(--w-amber)}

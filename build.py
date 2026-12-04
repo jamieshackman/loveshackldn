@@ -244,7 +244,7 @@ shutil.copytree(ROOT / "static", DIST)
 by_name = {i["n"]: i for m in menus for s in m["sections"] for i in s["items"]}
 faves = [by_name[n] for n in ["No Sin Duck Pancakes", "Papas Arrugadas (Canarian Potatoes)", "Tickle My Pickle", "Wonky Pirate"]]
 website_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Love Shack", "url": site["url"] + "/", "publisher": {"@id": ORG_ID}}
-write("/", "home_min.html" if os.environ.get("THEME") else "home.html", title="Love Shack | Vegan Restaurant & Cocktail Bar, Cambridge Heath, East London",
+write("/", "home_min.html" if os.environ.get("THEME") == "madre" else "home.html", title="Love Shack | Vegan Restaurant & Cocktail Bar, Cambridge Heath, East London",
       description="100% vegan restaurant, cocktail bar and events space in railway arches at Cambridge Heath, E2. Mushroom wings, weekend brunch, pickle backs and Mushroom Mondays. Book a table.",
       faves=faves, faqs=faqs, reviews=reviews, upcoming=upcoming, jsonld=[restaurant, website_ld])
 
@@ -263,24 +263,89 @@ for m in menus:
           jsonld=[menu_ld(m), crumbs(("Menus", "/menu/"), (m["short"], f"/menu/{m['slug']}/"))])
 
 # ---------- content pages ----------
-about = f"""<div class="split"><div class="prose">
-<p>Love Shack is a vegan restaurant, cocktail bar and events space in three exposed-brick Victorian railway arches at Cambridge Heath, between Bethnal Green and Hackney. The name is a playful nod to the B-52's (only partly intentional, honest).</p>
-<p>We wanted to build a place of peace, love and community for everyone, vegan or not, where chefs, baristas and mixologists could make really good things and where the events could range from mushroom talks to raves.</p>
-<h2>A pop-up that stayed up</h2>
-<p>When we found it, the building was a former car garage: an empty shell with dangerous electrics and a hole in the kitchen floor. We sold most of what we owned to fund it, opened as a pop-up, and never left.</p>
-<p>Protecting animals and the environment sits at the centre of everything we do. We reuse, repurpose and recycle wherever we can, and we work with small, local suppliers who share our values.</p>
-<h2 id="mission">Our mission</h2>
-<p style="font:24px/1.4 var(--groove)">"Love Shack is here to connect individuals &amp; communities, to fight social injustices and raise awareness around environmental issues through the promotion of veganism to the average Joe via incredible food, drinks &amp; events."</p>
-<p>Day to day, that means excellent hospitality, building a sustainable community and culture, and inspiring people to live in harmony with themselves, each other and the planet.</p>
-<h2>Fungi fanatics</h2>
-<p>We're obsessed with mushrooms. Oyster mushrooms become crispy wings and chick'n burgers, Lion's Mane becomes a steak, and functional mushrooms like chaga, cordyceps and reishi end up in our lattes, smoothies and even our bourbon.</p>
-<h2>Want to get involved?</h2>
-<p>We're always open to conversations with people who want to invest in or partner with Love Shack. Email <a href="mailto:{site['emails']['hello']}">{site['emails']['hello']}</a>.</p>
-<p style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-pink" href="{site['book_url']}">Book a table</a><a class="btn btn-ghost" href="/suppliers/">Meet our suppliers</a></p>
-</div><div class="side-photos"><div class="arch"><img src="{ph('rum', 840, 920)}" alt="{alt('rum')}" loading="lazy"></div><div class="ph"><img src="{ph('tacos', 840, 520)}" alt="{alt('tacos')}" loading="lazy"></div></div></div>"""
+def wx(fid, w, h, ext="jpg", mode="fill"):
+    return f"https://static.wixstatic.com/media/{fid}/v1/{mode}/w_{w},h_{h},q_82,enc_auto/image.{ext}"
+AB = {
+ "founders": ("f623b9_eaace294bd2e49619dfd6d81a57ba4c8~mv2.png", "The Love Shack founders behind a juice stall piled with coconuts and fruit, in the early days"),
+ "build": ("f623b9_ca552ad9fe4941c0a97345ebcf6e00a5~mv2.png", "Building Love Shack's garden by hand from pallets and timber in Cambridge Heath"),
+ "garden": ("f623b9_2351a721ef204431a5407edd782c70b9~mv2.png", "In the finished Love Shack garden under the railway, with a dog on a lead"),
+ "rave": ("f623b9_c158de8c64a04f6c84d9a1a48acb7baf~mv2.jpg", "A packed night under the lit brick arch at Love Shack"),
+ "mending": ("f623b9_d45681aa4ef842dabc1b18645b11991b~mv2.png", "The Mending Station at a Love Shack community event"),
+ "latte": ("f623b9_f310f4e31693466dacb4118b4049ae77~mv2.png", "A pink latte served in the Love Shack garden"),
+ "life": ("f623b9_17d801ccc95d4b2ba7a75db38b9a8154~mv2.png", "The Love Shack team at a climate march with a Choose Life sign"),
+}
+STK = {k: f"https://static.wixstatic.com/media/{v}/v1/fit/w_360,h_360,q_85,enc_auto/image.png" for k, v in {
+ "daisy": "f623b9_2e33c96e8a9346ba9a83997ee5dd4836~mv2.png", "sun": "f623b9_68d25958499141e39e21bb76672084e7~mv2.png",
+ "shrooms": "f623b9_300ddea7a5984c17aaa2e9093670a610~mv2.png", "smiley": "f623b9_ed984ac5194f49a7ae193a7cad7dfef5~mv2.png",
+ "toadstool": "f623b9_fb6facf2ab784da998fd775f3e702fef~mv2.png", "peace": "f623b9_2d7469149f5447508f581c5c82f711fc~mv2.png"}.items()}
+def abph(k, w=900, h=1000):
+    fid, a = AB[k]
+    return f'<figure class="ab-ph"><img src="{wx(fid, w, h)}" alt="{html.escape(a)}" loading="lazy" width="{w}" height="{h}"></figure>'
+def stk(k, cls):
+    return f'<img class="stk {cls}" src="{STK[k]}" alt="" aria-hidden="true" loading="lazy">'
+about = f"""<div class="ab">
+<section class="ab-row">
+  <div class="ab-copy">{stk('sun','stk-tr')}
+    <h2>Let's start with the name</h2>
+    <p>As much as it amuses us when people burst into song when walking past, a bricks &amp; mortar tribute to the B-52's was neigh our intention. Or perhaps somewhere deep in our subconscious it was: listen to the lyrics and a lot rings true.</p>
+    <p>A retrofitted likeness if you will, but also undeniably in harmony with our dreams to create a space of peace, love &amp; community.</p>
+  </div>
+  {abph('founders', 900, 870)}
+</section>
+<section class="ab-row flip">
+  <div class="ab-copy">{stk('daisy','stk-bl')}
+    <h2>A space like no other</h2>
+    <p>We set out to build a space like no other, a place where you walk through the door and are made to feel instantly welcomed and appreciated, where the service is as familiar on your 1st visit as it is on your 100th.</p>
+    <p>Where like-minded vegans, and more importantly, non-vegans, could come and enjoy incredible food cooked and prepared by passionate chefs, baristas and mixologists, and where you could come to a talk on mushroom cultivation one day and a rave the next.</p>
+    <p>A space that would educate, inspire and change opinions, whilst at the same time keeping things informal and fun.</p>
+  </div>
+  {abph('rave', 900, 680)}
+</section>
+<section class="ab-row">
+  <div class="ab-copy">{stk('toadstool','stk-tr')}
+    <h2>Not Cambridge, not a heath</h2>
+    <p>When we found this little rundown patch of land on the outskirts of Shoreditch in Cambridge Heath, which, it was recently pointed out, is nothing like either Cambridge, nor a heath, it was not in the best state. But ever the optimists, we took a punt, and applied a 'build it and they <em>might</em> come' attitude.</p>
+    <p>Love Shack was a car garage in a previous life, complete with wall-to-ceiling mirrors, and after that had taken many shapes, chewed up and spat out many previous tenants, and was nothing but an empty shell, with dangerous electrics, free-roaming waste water pipes and a large hole in the kitchen floor as a result.</p>
+  </div>
+  {abph('build', 900, 1100)}
+</section>
+<section class="ab-row flip">
+  <div class="ab-copy">{stk('shrooms','stk-tr')}
+    <h2>The pop-up that stayed up</h2>
+    <p>We'd fallen in love with the place way before we got close to figuring out how the fuck we could afford it. We sold pretty much everything we had, battened down the hatches and hit the streets looking for abandoned treasure so any customers we did get could at least sit down.</p>
+    <p>'Build it and they will come' was a phrase bandied around any time the magnitude of the project hit and humbled us.</p>
+    <p>Following this dream with absolutely nothing but passion in our corner, the potential pushed us in and our naivety held our head under. "We're the pop-up that stayed up," we would tell all new customers.</p>
+  </div>
+  {abph('garden', 900, 1100)}
+</section>
+<blockquote class="ab-quote">{stk('smiley','stk-q')}<p>We were once described as "aggressively anti-corporate". It was one of the best compliments we've ever received!</p></blockquote>
+<section class="ab-row">
+  <div class="ab-copy">
+    <h2>Learning the ropes</h2>
+    <p>Our mission is to provide the very best hospitality we can and to create a culture where every team member goes above and beyond to make every customer feel comfortable enough to have an incredible time with us.</p>
+    <p>We've learnt the ropes on the go, learned how to make new rope, tripped over a lot of ropes and have climbed a mountain with no ropes at all. It's been quite the journey.</p>
+    <p>Navigating a pandemic, near-constant building, fixing and tinkering, learning how to run a restaurant, how to manage an ever-growing team: it's a lot. Particularly whilst trying to add balance to the mix and enjoy everything from the interactions with our beautiful customers, through to incredible events, friendships, nights spent putting the world to rights, and nights in, spent dancing like the world was about to end.</p>
+  </div>
+  <div class="ab-pair">{abph('mending', 600, 800)}{abph('latte', 600, 800)}</div>
+</section>
+<section class="ab-row flip" id="mission">
+  <div class="ab-copy">{stk('peace','stk-tr')}
+    <h2>What we stand for</h2>
+    <p>As individuals and as a business, the protection of animals and our planet are of paramount importance, and these ethics underlie everything we do. Our menu is shaped by these decisions and so are our actions. Harking back to our first few penniless weeks and months (and years), we still reuse, repurpose and recycle everything we possibly can.</p>
+    <p>Our mission with Love Shack is to take over the world (in a very nice way) by becoming a global space for positive disruption, social action and universal love. We do this by creating a new sustainable community, movement and culture to challenge stale and conventional systems. As a result we inspire and empower every single person to live with love and harmony with themselves, others and the planet.</p>
+  </div>
+  {abph('life', 900, 1000)}
+</section>
+<section class="ab-end">
+  <p>We started this place with no money and built everything ourselves from the ground up. Our dreams are gigantic and our passion is still endless.</p>
+  <p>We adore what we do, and if you get a feel of that and would like to hop on for the ride and invest in us, <a href="mailto:{site['emails']['hello']}">drop us a line</a>. We have plenty of space aboard this funny old ship.</p>
+  <p class="ab-sign">Make yourselves at home and enjoy your stay.<br>Love Shack x</p>
+  <p style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><a class="btn btn-pink" href="{site['book_url']}">Book a table</a><a class="btn btn-ghost" href="/mission/">Our mission &amp; suppliers</a></p>
+</section>
+</div>"""
 page("/about/", "About Love Shack", "About Love Shack | Vegan Restaurant in Railway Arches, Hackney & Bethnal Green",
      "The story of Love Shack: a former car garage in Cambridge Heath turned into a 100% vegan restaurant, cocktail bar and events space. Our mission and values.",
-     about, section="about", lead="A former car garage turned fungi-fanatical vegan restaurant, cocktail bar and events space.", hero_img="cocktail", strip=PHOTOS_8)
+     about, section="about", lead="A former car garage turned fungi-fanatical vegan restaurant, cocktail bar and events space. The pop-up that stayed up.")
 
 cc_rows = "".join(f'<div style="background:#fff;padding:24px;border:2px solid var(--ink)"><h3 style="font-size:22px;margin:0 0 6px">{c["label"]}</h3><p style="margin:0">{c["text"]}</p></div>' for c in legend["climate"]["icons"])
 impact = f"""<div class="prose"><p style="font-size:20px">{legend['climate']['intro']}</p>
@@ -311,9 +376,23 @@ suppliers = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:
              + ed("bloody-bar", "Jiddler\'s Tipple", "<p>Award-winning, gluten-free, carbon-negative craft beer brewed in North London.</p>", flip=True)
              + ed("ramen", "The Fungi Folk", "<p>Our cordyceps come from The Fungi Folk in Wales, the backbone of our mushroomy drinks.</p>")
              + ed("potatoes", "Friends &amp; neighbours", "<p>Some of the first products we ever stocked came from friends\' small businesses, and we still love championing them.</p>", flip=True))
-page("/suppliers/", "Our Suppliers", "Our Suppliers | Small, Local & Vegan | Love Shack",
-     "Love Shack works with small, artisanal, local suppliers: Club Cultured tempeh, Brick Lane tofu, Sanctuary Coffee, Jiddler's Tipple beer and more.",
-     suppliers, section="about", lead="Smaller, artisanal and as local as possible.", hero_img="kimchi")
+MISSION = "Love Shack is here to connect individuals &amp; communities, to fight social injustices and raise awareness around environmental issues through the promotion of veganism to the average Joe via incredible food, drinks &amp; events."
+env.globals["MISSION"] = MISSION
+mission_body = f"""<section class="mission-hero"><p class="eyebrow">[ Our mission ]</p><blockquote><p>{MISSION}</p></blockquote></section>
+<div class="values">
+  <div><h3>Hospitality first</h3><p>The very best hospitality we can give, from a team that goes above and beyond so every guest feels comfortable enough to have an incredible time. As familiar on your 1st visit as on your 100th.</p></div>
+  <div><h3>Animals &amp; the planet</h3><p>Protecting animals and our planet underlies everything we do. Our menu is shaped by it, every dish carries a <a href="/impact/">Climate Count</a>, and we still reuse, repurpose and recycle everything we possibly can.</p></div>
+  <div><h3>Positive disruption</h3><p>A space for social action and universal love: building a sustainable community, movement and culture that challenges stale, conventional systems, from mushroom talks to raves.</p></div>
+</div>
+<section id="suppliers" class="sup-head"><h2>Our suppliers</h2></section>
+{suppliers}"""
+page("/mission/", "Mission & Suppliers", "Our Mission & Suppliers | Love Shack, Vegan Restaurant E2",
+     "Love Shack's mission: to connect people and communities, fight social injustice and raise environmental awareness through vegan food, drinks and events. Plus the small, local suppliers we work with.",
+     mission_body, section="about", lead="Why we do what we do, and who we do it with.", hero_img="kimchi")
+# old suppliers address forwards to the shared page
+sup_redirect = '<p>Our suppliers now share a page with our mission. <a href="/mission/#suppliers">Take me there</a>.</p><script>location.replace(document.querySelector(\'a[href$="/mission/#suppliers"]\').href);</script>'
+page("/suppliers/", "Our Suppliers", "Our Suppliers | Love Shack", "Love Shack's suppliers.", sup_redirect, section="about")
+pages.remove("/suppliers/")
 
 E0 = site["emails"]
 EV = site["hire_url"].rstrip("/")
@@ -880,7 +959,7 @@ Key facts:
 - [All menus]({site['url']}/menu/)
 """ + "".join(f"- [{m['name']}]({site['url']}/menu/{m['slug']}/): {m['description']}\n" for m in menus) + f"""- [About and mission]({site['url']}/about/)
 - [Climate Count / food impact]({site['url']}/impact/)
-- [Suppliers]({site['url']}/suppliers/)
+- [Mission & suppliers]({site['url']}/mission/)
 - [Book a table]({site['url']}/book/)
 - [Christmas parties]({site['url']}/christmas/): sharing feasts from £30pp, The Bunker (150) or whole venue (250).
 - [Dogs welcome]({site['url']}/dogs/): 10% off when you bring your dog.
@@ -933,7 +1012,8 @@ Sitemap: {site['url']}/sitemap.xml
 /lunch-menu                      /menu/lunch/          301
 /menu-veganfood-hackney          /menu/                301
 /about-cafe-restaurant-hackney   /about/               301
-/mission                         /about/#mission       301
+/suppliers                       /mission/#suppliers   301
+/suppliers/                      /mission/#suppliers   301
 /east-london-venue-hire          /venue-hire/          301
 /contact-us                      /contact/             301
 /restaurant-impact-calculator    /impact/              301

@@ -176,3 +176,6 @@
 .theme-madre .min-hours a{margin-right:8px}
 @media (max-width:600px){.theme-madre .min-hours{font-size:14px}}
 .theme-madre #hours.min-hours{border:0}
+.theme-madre .mission-band{background:var(--m-dark)!important;color:#fff}
+.theme-madre :is(.mission-text,.mission-hero blockquote p){color:#fff}
+.theme-madre .values>div{border-color:var(--m-cyan)}
