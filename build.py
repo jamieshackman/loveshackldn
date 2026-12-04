@@ -419,7 +419,7 @@ hire = venue_gallery(title="Have a look round", intro="The Bunker, the bar, the 
 <div class="space-body"><div class="prose"><p>{H["bunker"]["about"]}</p>
 <ul>{"".join(f"<li>{x}</li>" for x in H["bunker"]["good_for"])}</ul>
 <p><a class="arrow" href="{EV}/bunker">See The Bunker <span aria-hidden="true">→</span></a></p></div>
-<div class="pair"><div class="ph p1" data-par="0.05"><img src="{ph('bloody-bar',900,1100)}" alt="{alt('bloody-bar')}" loading="lazy"></div><div class="ph p2"><img src="{ph('wonky',600,600)}" alt="{alt('wonky')}" loading="lazy"></div></div></div>
+<div class="pair"><div class="ph p1" data-par="0.05"><img src="{ph('v-dance',900,1100)}" alt="{alt('v-dance')}" loading="lazy"></div><div class="ph p2"><img src="{ph('v-backbar',600,600)}" alt="{alt('v-backbar')}" loading="lazy"></div></div></div>
 </section>
 
 <section class="space" data-rv>
@@ -428,7 +428,7 @@ hire = venue_gallery(title="Have a look round", intro="The Bunker, the bar, the 
 <div class="space-body"><div class="prose"><p>{H["venue"]["about"]}</p>
 <ul>{"".join(f"<li>{x}</li>" for x in H["venue"]["good_for"])}</ul>
 <p><a class="arrow" href="{BOOK_EV}">Enquire about the full site <span aria-hidden="true">→</span></a></p></div>
-<div class="pair"><div class="ph p1" data-par="0.05"><img src="{ph('noodles',900,1100)}" alt="{alt('noodles')}" loading="lazy"></div><div class="ph p2"><img src="{ph('ramen',600,600)}" alt="{alt('ramen')}" loading="lazy"></div></div></div>
+<div class="pair"><div class="ph p1" data-par="0.05"><img src="{ph('v-gig',900,1100)}" alt="{alt('v-gig')}" loading="lazy"></div><div class="ph p2"><img src="{ph('v-bar',600,600)}" alt="{alt('v-bar')}" loading="lazy"></div></div></div>
 </section>
 
 <section class="occasions" data-rv><h2 class="cap">What are you planning?</h2><div class="occ-grid">'''
@@ -463,7 +463,7 @@ hire_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity
 page("/venue-hire/", "Venue Hire", "Venue Hire East London | The Bunker Private Party Venue, Railway Arches | Love Shack",
      "Hire The Bunker (up to 150) or the whole Love Shack (up to 250) in Cambridge Heath, E2: three Victorian railway arches, cocktail bar, PA and lighting, vegan food. Evening hire from £150.",
      hire, section="hire", lead="Three Victorian railway arches in Cambridge Heath. Book The Bunker, our hidden arch behind the bookshelf, or take the whole lot. Tell us what you\'re planning and we\'ll sort the rest.",
-     ctas=[("Check dates & book", BOOK_EV, "btn-ink"), ("Hire FAQ", EV + "/#faq", "btn-ghost")], hero_img="v-bunker", hero_img2="v-lounge", extra_ld=[venue_ld, whole_ld, hire_faq_ld])
+     ctas=[("Check dates & book", BOOK_EV, "btn-ink"), ("Hire FAQ", EV + "/#faq", "btn-ghost")], hero_img="v-bunker", hero_img2="v-shots", extra_ld=[venue_ld, whole_ld, hire_faq_ld])
 
 E = site["emails"]
 contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px">
