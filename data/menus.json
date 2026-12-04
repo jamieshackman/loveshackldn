@@ -454,7 +454,8 @@
                 "0",
                 "-64%",
                 "None"
-              ]
+              ],
+              "img": "mushtoast"
             },
             {
               "n": "French Toast",
@@ -470,7 +471,8 @@
                 "0",
                 "-50%",
                 "None"
-              ]
+              ],
+              "img": "frenchtoast"
             },
             {
               "n": "Eggs Benedict",
@@ -536,7 +538,9 @@
       ],
       "hero": "bloody",
       "breaks": [
-        "bloody-bar"
+        "mushtoast",
+        "bloody-bar",
+        "frenchtoast"
       ]
     },
     {
@@ -673,7 +677,8 @@
       ],
       "hero": "kimchi",
       "breaks": [
-        "ramen"
+        "ramen-side",
+        "ramen-top"
       ]
     },
     {

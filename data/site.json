@@ -201,6 +201,26 @@
     "stirred": [
       "stirred",
       "A stirred cocktail over a clear ice cube, finished with a coffee bean, at the Love Shack bar"
+    ],
+    "frenchtoast": [
+      "frenchtoast",
+      "Brioche French toast with roasted pear, raspberries, blueberries and syrup"
+    ],
+    "tofuburger": [
+      "tofuburger",
+      "Tofu burger in a glazed bun with red cabbage slaw, carrot, daikon and spicy mayo"
+    ],
+    "ramen-top": [
+      "ramen-top",
+      "Mushroom ramen with lotus root and edamame, chocolate mousse and a coffee, from above"
+    ],
+    "ramen-side": [
+      "ramen-side",
+      "Bowl of mushroom ramen with shimeji, lotus root and coriander"
+    ],
+    "mushtoast": [
+      "mushtoast",
+      "Mixed mushrooms on toast with chives and pea shoots"
     ]
   },
   "hero_video": "https://video.wixstatic.com/video/f623b9_bed04dd7999e46009f63ebe106f673fb",
