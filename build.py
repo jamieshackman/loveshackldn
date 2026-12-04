@@ -765,6 +765,31 @@ page("/dogs/", "Dogs Welcome", "Dog-Friendly Restaurant East London | 10% Off Wi
      "Love Shack is a dog-friendly vegan restaurant in Cambridge Heath, E2: dogs welcome, 10% off when you bring your dog, near Victoria Park and the canal.",
      dogs, section="about", lead="Dogs welcome, plus 10% off when you bring yours.", ctas=[("Book a table", site["book_url"], "btn-ink")], hero_img="smoothie")
 
+# ---------- self love shack (treatments, run by Scratch Emporium) ----------
+SE_URL = "https://jamieshackman.github.io/scratch-emporium"  # swap for Scratch Emporium's own domain once live
+selflove = (f'''<div class="space-body" data-rv><div class="prose">
+<p style="font-size:19px">Self Love Shack is our treatment space inside the arches. It's run by <a href="{SE_URL}/" rel="noopener">Scratch Emporium</a>: one room, one guest, by appointment only.</p>
+<p>Over-18s only. Treatments are strictly non-sexual: please read the <a href="{SE_URL}/conduct.html" rel="noopener">Code of Conduct</a> before you book.</p>
+</div></div>
+<section id="book-treatment" class="sls-book" data-rv>
+<h2 class="cap">Book a treatment</h2>
+<iframe id="se-frame" src="{SE_URL}/booking.html?embed=1" title="Book a Self Love Shack treatment with Scratch Emporium" loading="lazy"
+  style="display:block;width:100%;min-height:640px;border:0;background:#fff"
+  sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe>
+<p style="font-size:14px;margin-top:12px">Booking not loading? <a href="{SE_URL}/booking.html" rel="noopener">Book on the Scratch Emporium site</a>.</p>
+</section>
+<script>
+addEventListener("message", function (e) {{
+  if (e.origin !== "https://jamieshackman.github.io" || !e.data || e.data.source !== "scratch-emporium") return;
+  var f = document.getElementById("se-frame");
+  if (e.data.type === "height" && e.data.h) f.style.height = (e.data.h + 8) + "px";
+  if (e.data.type === "top") f.scrollIntoView({{ behavior: "smooth", block: "start" }});
+}});
+</script>''')
+page("/self-love-shack/", "Self Love Shack", "Self Love Shack | Treatments at Love Shack, Cambridge Heath E2",
+     "Self Love Shack is the treatment room inside Love Shack's railway arches in Cambridge Heath, E2, run by Scratch Emporium. One room, one guest, by appointment only.",
+     selflove, section="about", lead="Treatments in the arches, run by Scratch Emporium.", ctas=[("Book a treatment", "#book-treatment", "btn-ink")])
+
 # ---------- jobs ----------
 jobs = (f'''<div class="space-body" data-rv><div class="prose">
 <p style="font-size:19px">We're always keen to hear from people who love food, drink and looking after people. Kitchen, bar, floor and events: if you'd fit in at the Shack, say hello.</p>
@@ -968,6 +993,7 @@ Key facts:
 - [Book a table]({site['url']}/book/)
 - [Christmas parties]({site['url']}/christmas/): sharing feasts from £30pp, The Bunker (150) or whole venue (250).
 - [Dogs welcome]({site['url']}/dogs/): 10% off when you bring your dog.
+- [Self Love Shack]({site['url']}/self-love-shack/): treatment room inside Love Shack, run by Scratch Emporium; book online, one guest at a time, by appointment only, over-18s.
 - [Allergen guide & PDF menus]({site['url']}/allergens/)
 - [Jobs]({site['url']}/jobs/)
 - [Fungi & Pickles]({site['url']}/fungi-and-pickles/): every mushroom and pickle dish and drink on the menu, pickle backs (bourbon with a homemade Pickle Juice No.4 chaser), Mushroom Mondays (25% off mushroom dishes).
