@@ -404,7 +404,7 @@ contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,min
 {env.get_template('_hours.html').render()}
 <p style="margin-top:28px"><a class="btn btn-pink" href="{site['maps_url']}">Open in Google Maps</a></p></div>
 <div class="getting-here">
-<div class="map"><iframe title="Map showing Love Shack at Cambridge Heath Road, London E2 9HA" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.0640%2C51.5295%2C-0.0505%2C51.5350&amp;layer=mapnik&amp;marker=51.532254%2C-0.057219" loading="lazy"></iframe></div>
+<div class="map"><iframe title="Map showing Love Shack at Cambridge Heath Road, London E2 9HA" src="https://maps.google.com/maps?q=Love+Shack,+Arch+298-299+Cambridge+Heath+Road,+London+E2+9HA&amp;z=16&amp;output=embed" loading="lazy"></iframe></div>
 <div class="prose"><h2>Getting here</h2>
 <ul>
 <li><strong>Overground:</strong> Cambridge Heath station is right next to us, about 5 minutes from Liverpool Street.</li>

@@ -106,3 +106,4 @@
 .theme-warm .min-hours b{font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--w-ink);margin-right:6px}
 .theme-warm .min-hours a{font-weight:600;text-transform:none;letter-spacing:0;color:#5A5551;margin-right:2px;text-decoration:underline;text-decoration-color:rgba(0,0,0,.2);text-underline-offset:3px}
 @media (max-width:600px){.theme-warm .min-hours{font-size:12px!important}}
+.theme-warm .getting-here .map{border-color:var(--w-red)}
