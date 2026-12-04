@@ -142,3 +142,7 @@
   .theme-warm .nav-r a[href$="/gift-vouchers/"]{display:none}
 }
 .theme-warm .vg-head h2{color:var(--w-red)}
+/* section headings: brighter red, Eat Drink Groove in black */
+.theme-warm{--w-bright:#FF3D00}
+.theme-warm .section h2,.theme-warm .section-head h2,.theme-warm .vg-head h2,.theme-warm .section h2 :is(.accent,.mustard){color:var(--w-bright)}
+.theme-warm .section h2.h-black,.theme-warm .section h2.h-black *{color:var(--w-ink)!important}
