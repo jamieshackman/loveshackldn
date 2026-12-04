@@ -206,7 +206,8 @@
                 "0",
                 "-48%",
                 "None"
-              ]
+              ],
+              "img": "hispi"
             }
           ]
         },
@@ -400,6 +401,7 @@
       "hero": "duck",
       "breaks": [
         "noodles",
+        "cauli",
         "potatoes",
         "ramen"
       ]
@@ -1328,6 +1330,7 @@
       ],
       "hero": "tickle",
       "breaks": [
+        "stirred",
         "wonky",
         "bloody-bar",
         "smoothie",

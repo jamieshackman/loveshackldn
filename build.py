@@ -48,7 +48,7 @@ P = site["photos"]
 
 ALIAS = {"wings": "duck", "mushrooms": "ramen", "rum": "bloody-bar", "cocktail": "wonky", "cabbage": "potatoes",
          "english": "brulee", "bowl": "noodles", "tacos": "tickle", "salad": "kimchi", "spread": "bloody"}
-ALL_PHOTOS = ["duck", "tickle", "potatoes", "bloody-bar", "kimchi", "wonky", "noodles", "brulee", "ramen", "bloody", "smoothie"]
+ALL_PHOTOS = ["duck", "tickle", "cauli", "potatoes", "bloody-bar", "kimchi", "stirred", "wonky", "noodles", "hispi", "brulee", "ramen", "bloody", "smoothie"]
 
 
 def ph(key, w=900, h=900):

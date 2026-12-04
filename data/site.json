@@ -189,6 +189,18 @@
     "v-dance": [
       "v-dance",
       "A busy dancefloor with a DJ at Love Shack"
+    ],
+    "hispi": [
+      "hispi",
+      "Grilled hispi cabbage with whipped lemon butter, pea shoots and herb oil"
+    ],
+    "cauli": [
+      "cauli",
+      "Roasted cauliflower with seared oyster and king oyster mushrooms, creamy sauce and crispy sage"
+    ],
+    "stirred": [
+      "stirred",
+      "A stirred cocktail over a clear ice cube, finished with a coffee bean, at the Love Shack bar"
     ]
   },
   "hero_video": "https://video.wixstatic.com/video/f623b9_bed04dd7999e46009f63ebe106f673fb",
