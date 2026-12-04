@@ -171,6 +171,11 @@ env.filters["money"] = money
 env.globals["theme"] = os.environ.get("THEME", "")
 MISSION = "We're here to show people that we don't need to abuse animals to make food and drinks that are <span class=\"f-word\">fucking</span> delicious, whilst leaving as light an environmental footprint as possible and fighting social injustices."
 env.globals["MISSION"] = MISSION
+VENUE = ["v-bunker", "v-gig", "v-bar", "v-lounge", "v-backbar", "v-dance", "v-spread", "v-shots"]
+def venue_gallery(keys=VENUE, title="The space", intro="Three exposed-brick Victorian railway arches: a candlelit restaurant, a cocktail bar, a lounge full of plants and old sofas, and The Bunker for gigs, parties and raves."):
+    figs = "".join(f'<figure class="vg-{i}"><img src="{ph(k, 1200, 1200) if i == 0 else ph(k, 900, 900)}" alt="{html.escape(alt(k))}" loading="lazy"></figure>' for i, k in enumerate(keys))
+    return f'<section class="venue-gal" aria-label="{html.escape(title)}"><div class="vg-head"><h2>{title}</h2><p>{intro}</p></div><div class="vg-grid">{figs}</div></section>'
+env.globals["venue_gallery"] = venue_gallery
 
 # ---------- fungi & pickles ----------
 FUNGI_RX = re.compile(r"mushroom|oyster|lion'?s mane|shiitake|chaga|reishi|cordyceps|portobello", re.I)
@@ -408,7 +413,7 @@ def ptable(rows):
     return '<table class="ptable"><tbody>' + "".join(f"<tr><th scope=\"row\">{a}</th><td>{b}</td></tr>" for a, b in rows) + "</tbody></table>"
 
 
-hire = (f'''<section class="space" data-rv>
+hire = venue_gallery(title="Have a look round", intro="The Bunker, the bar, the lounge and the arches. All of it can be yours for the night.") + (f'''<section class="space" data-rv>
 <p class="eyebrow">The hidden arch</p><h2 class="cap">The Bunker</h2>
 {specs([(c["n"], c["l"]) for c in H["bunker"]["capacity"]])}
 <div class="space-body"><div class="prose"><p>{H["bunker"]["about"]}</p>
@@ -458,7 +463,7 @@ hire_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity
 page("/venue-hire/", "Venue Hire", "Venue Hire East London | The Bunker Private Party Venue, Railway Arches | Love Shack",
      "Hire The Bunker (up to 150) or the whole Love Shack (up to 250) in Cambridge Heath, E2: three Victorian railway arches, cocktail bar, PA and lighting, vegan food. Evening hire from £150.",
      hire, section="hire", lead="Three Victorian railway arches in Cambridge Heath. Book The Bunker, our hidden arch behind the bookshelf, or take the whole lot. Tell us what you\'re planning and we\'ll sort the rest.",
-     ctas=[("Check dates & book", BOOK_EV, "btn-ink"), ("Hire FAQ", EV + "/#faq", "btn-ghost")], hero_img="brulee", extra_ld=[venue_ld, whole_ld, hire_faq_ld])
+     ctas=[("Check dates & book", BOOK_EV, "btn-ink"), ("Hire FAQ", EV + "/#faq", "btn-ghost")], hero_img="v-bunker", hero_img2="v-lounge", extra_ld=[venue_ld, whole_ld, hire_faq_ld])
 
 E = site["emails"]
 contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px">
@@ -494,7 +499,7 @@ contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,min
 </ul></div></div>"""
 page("/contact/", "Find Us", "Contact & Opening Hours | Love Shack, Cambridge Heath Road, London E2 9HA",
      "Find Love Shack at Arch 298–299, Cambridge Heath Road, London E2 9HA. Opening hours, food service times, phone, email and directions.",
-     contact, section="contact", hero_img="rum", lead=f"{site['address']['street']}, {site['address']['locality']} {site['address']['postcode']}. Halfway between Bethnal Green and Hackney.")
+     contact, section="contact", hero_img="v-bar", hero_img2="v-backbar", lead=f"{site['address']['street']}, {site['address']['locality']} {site['address']['postcode']}. Halfway between Bethnal Green and Hackney.")
 
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faqs]}
 faq_body = '<div class="faq" style="max-width:860px">' + "".join(f'<details><summary>{html.escape(f["q"])}</summary><p>{html.escape(f["a"])}</p></details>' for f in faqs) + "</div>" \
@@ -528,7 +533,7 @@ groups = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20p
 page("/groups/", "Large Groups", "Large Group Bookings in East London | Vegan Group Dining | Love Shack",
      "Book a large group at Love Shack, Cambridge Heath: long-table vegan feasts, birthdays, team dinners and drinks for 15+. Send a group enquiry to our events team.",
      groups, section="groups", lead="Long tables, big plates, bigger cocktails. Bring everyone.",
-     ctas=[("Send a group enquiry", "#enquire", "btn-ink"), ("Book under 15 online", site["book_url"], "btn-ghost")], hero_img="ramen")
+     ctas=[("Send a group enquiry", "#enquire", "btn-ink"), ("Book under 15 online", site["book_url"], "btn-ghost")], hero_img="v-shots", hero_img2="v-spread")
 
 # ---------- gift vouchers ----------
 gifts = (f"""<div class="steps" data-rv>

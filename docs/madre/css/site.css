@@ -869,3 +869,16 @@ main{overflow-x:clip}
 .nav a.nav-cc::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7BC96F;margin-right:7px;vertical-align:middle;position:relative;top:-1px}
 .mission-text .f-word,.mission-hero .f-word{color:#111}
 .nav a{white-space:nowrap}
+/* ---------- venue gallery ---------- */
+.venue-gal{padding:clamp(56px,7vw,100px) 0}
+.vg-head{max-width:1280px;margin:0 auto 28px;padding:0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.vg-head h2{font-size:clamp(40px,6vw,88px);margin:0}
+.vg-head p{max-width:480px;margin:0;line-height:1.55}
+.vg-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(160px,17vw,280px);gap:8px;padding:0 8px}
+.vg-grid figure{margin:0;overflow:hidden}
+.vg-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.vg-grid figure:hover img{transform:scale(1.04)}
+.vg-0{grid-column:span 2;grid-row:span 2}
+.vg-1{grid-row:span 2}
+.vg-5{grid-column:span 2}
+@media (max-width:800px){.vg-grid{grid-template-columns:1fr 1fr;grid-auto-rows:42vw}.vg-0{grid-column:span 2}.vg-1{grid-row:span 1}.vg-5{grid-column:span 2}}
