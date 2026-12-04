@@ -12,7 +12,7 @@
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ site.url }}{{ path }}">
-<meta property="og:image" content="{% if og_image_url %}{{ og_image_url }}{% else %}{{ site.url }}{{ ph(og_image or 'duck', 1600, 900) }}{% endif %}">
+<meta property="og:image" content="{% if og_image_url %}{{ og_image_url }}{% else %}{% set ogi = ph(og_image or 'duck', 1600, 900) %}{{ ogi if ogi.startswith('http') else site.url ~ ogi }}{% endif %}">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{% if theme %}#CF4510{% else %}#F05A1E{% endif %}">

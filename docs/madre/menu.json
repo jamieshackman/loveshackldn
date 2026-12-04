@@ -406,13 +406,14 @@
      "id": "desserts"
     }
    ],
-   "hero": "duck",
+   "hero": "g-burger",
    "breaks": [
     "noodles",
     "cauli",
     "potatoes",
     "ramen"
-   ]
+   ],
+   "hero2": "g-cauli"
   },
   {
    "slug": "brunch",
@@ -546,12 +547,13 @@
      "id": "smaller-folk"
     }
    ],
-   "hero": "bloody",
+   "hero": "g-mushtoast",
    "breaks": [
     "mushtoast",
     "bloody-bar",
     "frenchtoast"
-   ]
+   ],
+   "hero2": "g-sentia"
   },
   {
    "slug": "lunch",
@@ -688,11 +690,12 @@
      "id": "tasty-extras"
     }
    ],
-   "hero": "kimchi",
+   "hero": "g-salad",
    "breaks": [
     "ramen-side",
     "ramen-top"
-   ]
+   ],
+   "hero2": "g-soup"
   },
   {
    "slug": "drinks",
@@ -1361,14 +1364,15 @@
      "id": "bar-snacks"
     }
    ],
-   "hero": "tickle",
+   "hero": "g-negroni",
    "breaks": [
     "stirred",
     "wonky",
     "bloody-bar",
     "smoothie",
     "brulee"
-   ]
+   ],
+   "hero2": "g-sentia"
   }
  ]
 }

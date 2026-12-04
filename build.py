@@ -53,6 +53,8 @@ ALL_PHOTOS = ["duck", "tickle", "mushtoast", "cauli", "potatoes", "bloody-bar", 
 
 def ph(key, w=900, h=900):
     key = ALIAS.get(key, key)
+    if P[key][0].startswith("wix:"):  # photos from the main grid on the old Wix homepage
+        return f"https://static.wixstatic.com/media/f623b9_{P[key][0][4:]}~mv2.jpg/v1/fill/w_{w},h_{h},al_c,q_82,enc_auto/{key}.jpg"
     return f"/img/{P[key][0]}-{'l' if max(w, h) > 950 else 'm'}.jpg"
 
 
@@ -111,7 +113,7 @@ restaurant = {
     "@context": "https://schema.org", "@type": ["Restaurant", "BarOrPub"], "@id": ORG_ID,
     "name": site["name"], "description": site["description"], "url": site["url"] + "/",
     "telephone": site["phone_intl"], "email": site["emails"]["hello"], "address": address,
-    "image": [site["url"] + ph(m["hero"], 1600, 1200) for m in menus],
+    "image": [ph(m["hero"], 1600, 1200) for m in menus],
     "logo": site["logo"], "servesCuisine": ["Vegan", "Plant-based", "Mushroom", "Cocktails"], "priceRange": "££",
     "acceptsReservations": site["book_url_ot"],
     "hasMenu": [{"@type": "Menu", "name": m["name"], "url": f"{site['url']}/menu/{m['slug']}/"} for m in menus],
@@ -263,7 +265,7 @@ hub = "".join(
 page("/menu/", "Food & Drink", "Vegan Menus: Dinner, Brunch, Lunch & Cocktails | Love Shack",
      "All Love Shack menus in one place: vegan evening menu, weekend brunch, Sri Lankan weekday lunch, cocktails and drinks. Cambridge Heath, East London.",
      f'<div class="grid">{hub}</div><a class="fp-strip" href="/fungi-and-pickles/"><span>Fungi &amp; Pickles</span><span>Every mushroom and pickle dish, drink and pickle back in one place →</span></a><p style="margin-top:48px;max-width:720px">Everything we serve is 100% vegan. Dishes are labelled for gluten, nuts, soy, sesame, mustard and coconut, and you can filter each menu. Please tell us about any allergies before you order.</p>',
-     section="menu", lead="Fungi-fanatical food, pickled concoctions and cocktails, all 100% vegan.", ctas=[("Book a table", site["book_url"], "btn-ink")], hero_img="tacos", strip=PHOTOS_8)
+     section="menu", lead="Fungi-fanatical food, pickled concoctions and cocktails, all 100% vegan.", ctas=[("Book a table", site["book_url"], "btn-ink")], hero_img="g-trio", hero_img2="g-negroni", strip=PHOTOS_8)
 for m in menus:
     write(f"/menu/{m['slug']}/", "menu.html", m=m, section="menu", og_image=m["hero"],
           title=f"{m['title']} | Love Shack, Cambridge Heath E2", description=m["description"],
@@ -373,7 +375,7 @@ impact = f"""<div class="prose"><p style="font-size:20px">{legend['climate']['in
 </div>"""
 page("/impact/", "Our Food Impact", "The Climate Count: Our Vegan Food's Environmental Impact | Love Shack",
      "Love Shack's Climate Count shows the water, emissions, deforestation and biodiversity saving of every vegan dish compared with its meat equivalent, backed by peer-reviewed research.",
-     impact, lead="You've seen a calorie count on a menu. This is a Climate Count.", hero_img="cabbage", strip=PHOTOS_6)
+     impact, lead="You've seen a calorie count on a menu. This is a Climate Count.", hero_img="g-salad", hero_img2="g-cabbage", strip=PHOTOS_6)
 
 suppliers = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">We\'d always rather work with suppliers who are smaller, artisanal and as local as possible.</p>'
              '<p>When we choose who to work with we look beyond the product. Is the business vegan? Where do the ingredients come from and how transparent is the supply chain? How is it packaged, delivered and produced? And does it fit who we are?</p></div>'
@@ -463,7 +465,7 @@ hire_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity
 page("/venue-hire/", "Venue Hire", "Venue Hire East London | The Bunker Private Party Venue, Railway Arches | Love Shack",
      "Hire The Bunker (up to 150) or the whole Love Shack (up to 250) in Cambridge Heath, E2: three Victorian railway arches, cocktail bar, PA and lighting, vegan food. Evening hire from £150.",
      hire, section="hire", lead="Three Victorian railway arches in Cambridge Heath. Book The Bunker, our hidden arch behind the bookshelf, or take the whole lot. Tell us what you\'re planning and we\'ll sort the rest.",
-     ctas=[("Check dates & book", BOOK_EV, "btn-ink"), ("Hire FAQ", EV + "/#faq", "btn-ghost")], hero_img="v-bunker", hero_img2="v-shots", extra_ld=[venue_ld, whole_ld, hire_faq_ld])
+     ctas=[("Check dates & book", BOOK_EV, "btn-ink"), ("Hire FAQ", EV + "/#faq", "btn-ghost")], hero_img="g-lounge", hero_img2="g-umbrellas", extra_ld=[venue_ld, whole_ld, hire_faq_ld])
 
 E = site["emails"]
 contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px">
@@ -499,14 +501,14 @@ contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,min
 </ul></div></div>"""
 page("/contact/", "Find Us", "Contact & Opening Hours | Love Shack, Cambridge Heath Road, London E2 9HA",
      "Find Love Shack at Arch 298–299, Cambridge Heath Road, London E2 9HA. Opening hours, food service times, phone, email and directions.",
-     contact, section="contact", hero_img="v-bar", hero_img2="v-backbar", lead=f"{site['address']['street']}, {site['address']['locality']} {site['address']['postcode']}. Halfway between Bethnal Green and Hackney.")
+     contact, section="contact", hero_img="g-umbrellas", hero_img2="g-sentia", lead=f"{site['address']['street']}, {site['address']['locality']} {site['address']['postcode']}. Halfway between Bethnal Green and Hackney.")
 
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faqs]}
 faq_body = '<div class="faq" style="max-width:860px">' + "".join(f'<details><summary>{html.escape(f["q"])}</summary><p>{html.escape(f["a"])}</p></details>' for f in faqs) + "</div>" \
     + f'<p style="margin-top:40px">Still stuck? Email <a href="mailto:{E["hello"]}">{E["hello"]}</a> or call <a href="tel:{site["phone_intl"]}">{site["phone"]}</a>.</p>'
 page("/faq/", "FAQs", "FAQs: Bookings, Dogs, Allergies, Groups & More | Love Shack",
      "Answers to common questions about Love Shack: bookings, opening hours, dogs, gluten-free and allergies, large groups, cakes, payment and private hire.",
-     faq_body, lead="Everything you wanted to know, and a few things you didn't.", extra_ld=[faq_ld], hero_img="english", strip=PHOTOS_6)
+     faq_body, lead="Everything you wanted to know, and a few things you didn't.", extra_ld=[faq_ld], hero_img="g-burger", hero_img2="g-toffee", strip=PHOTOS_6)
 
 # ---------- large groups ----------
 gift_url = site.get("gift_url") or f"mailto:{E['hello']}?subject=Gift%20voucher"
@@ -533,7 +535,7 @@ groups = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20p
 page("/groups/", "Large Groups", "Large Group Bookings in East London | Vegan Group Dining | Love Shack",
      "Book a large group at Love Shack, Cambridge Heath: long-table vegan feasts, birthdays, team dinners and drinks for 15+. Send a group enquiry to our events team.",
      groups, section="groups", lead="Long tables, big plates, bigger cocktails. Bring everyone.",
-     ctas=[("Send a group enquiry", "#enquire", "btn-ink"), ("Book under 15 online", site["book_url"], "btn-ghost")], hero_img="v-shots", hero_img2="v-spread")
+     ctas=[("Send a group enquiry", "#enquire", "btn-ink"), ("Book under 15 online", site["book_url"], "btn-ghost")], hero_img="g-friends", hero_img2="g-wings")
 
 # ---------- gift vouchers ----------
 gifts = (f"""<div class="steps" data-rv>
@@ -551,7 +553,7 @@ gifts = (f"""<div class="steps" data-rv>
 page("/gift-vouchers/", "Gift Vouchers", "Gift Vouchers | Vegan Restaurant & Cocktail Bar Gift Card, East London | Love Shack",
      "Buy a Love Shack gift voucher online. Emailed instantly with a QR code and spent on vegan food and cocktails at our railway arches in Cambridge Heath, E2.",
      gifts, section="gifts", lead="Food, cocktails and a good night out, wrapped up and emailed in minutes.",
-     ctas=[("Buy a gift voucher", gift_url, "btn-ink")], hero_img="smoothie")
+     ctas=[("Buy a gift voucher", gift_url, "btn-ink")], hero_img="g-toffee", hero_img2="g-sentia")
 
 # ---------- blog ----------
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -706,7 +708,7 @@ fp_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Mushroo
 page("/fungi-and-pickles/", "Fungi & Pickles", "Fungi & Pickles: Mushroom Dishes, Pickle Backs & Pickled Cocktails | Love Shack",
      "The two things we're obsessed with: oyster mushroom wings, Lion's Mane steak, mushroom cocktails, homemade Pickle Juice No.4, pickle backs and pickled cocktails. Cambridge Heath, E2.",
      fp_body, section="menu", lead="Two obsessions, one menu. Mushrooms in everything we can, and a pickle juice we've been perfecting for years.",
-     ctas=[("Book a table", site["book_url"], "btn-ink"), ("Pickle backs", "#pickles", "btn-ghost")], hero_img="tickle", extra_ld=[fp_ld])
+     ctas=[("Book a table", site["book_url"], "btn-ink"), ("Pickle backs", "#pickles", "btn-ghost")], hero_img="g-mushtoast", hero_img2="g-wings", extra_ld=[fp_ld])
 
 # ---------- book (OpenTable widget on-site) ----------
 OT = site["book_url_ot"]
@@ -746,7 +748,7 @@ xmas = (f'''<div class="prose" style="margin-bottom:56px"><p style="font-size:20
 page("/christmas/", "Christmas Parties", "Vegan Christmas Party Venue East London | Christmas Parties 2026 | Love Shack",
      "Vegan Christmas parties in Cambridge Heath, E2: sharing feasts from £30pp, The Bunker for up to 150, or the whole venue for 250. Work dos, friends and family. Enquire now.",
      xmas, section="xmas", lead="Festive feasts, cocktails and a hidden party arch. Christmas, the Love Shack way.",
-     ctas=[("Enquire about a party", BOOK_EV, "btn-ink"), ("Book a table", site["book_url"], "btn-ghost")], hero_img="bloody",
+     ctas=[("Enquire about a party", BOOK_EV, "btn-ink"), ("Book a table", site["book_url"], "btn-ghost")], hero_img="g-umbrellas", hero_img2="g-burger",
      extra_ld=[{"@context": "https://schema.org", "@type": "Offer", "name": "Christmas party sharing feast", "price": "30", "priceCurrency": "GBP", "seller": {"@id": ORG_ID}, "url": f"{site['url']}/christmas/"}])
 
 # ---------- dogs ----------
@@ -763,7 +765,7 @@ dogs = (f'''<div class="specs-wrap" data-rv><ul class="specs"><li><span class="n
 </div><div class="pair"><div class="ph p1" data-par="0.05"><img src="{ph('smoothie', 900, 1100)}" alt="{alt('smoothie')}" loading="lazy"></div><div class="ph p2"><img src="{ph('potatoes', 600, 600)}" alt="{alt('potatoes')}" loading="lazy"></div></div></div>''')
 page("/dogs/", "Dogs Welcome", "Dog-Friendly Restaurant East London | 10% Off With Your Dog | Love Shack",
      "Love Shack is a dog-friendly vegan restaurant in Cambridge Heath, E2: dogs welcome, 10% off when you bring your dog, near Victoria Park and the canal.",
-     dogs, section="about", lead="Dogs welcome, plus 10% off when you bring yours.", ctas=[("Book a table", site["book_url"], "btn-ink")], hero_img="smoothie")
+     dogs, section="about", lead="Dogs welcome, plus 10% off when you bring yours.", ctas=[("Book a table", site["book_url"], "btn-ink")], hero_img="g-plate", hero_img2="g-soup")
 
 # ---------- self love shack (treatments, run by Scratch Emporium) ----------
 SE_URL = "https://jamieshackman.github.io/scratch-emporium"  # swap for Scratch Emporium's own domain once live
@@ -808,7 +810,7 @@ jobs = (f'''<div class="space-body" data-rv><div class="prose">
 </form></div>''')
 page("/jobs/", "Work With Us", "Jobs at Love Shack | Vegan Restaurant & Bar Jobs in East London",
      "Work at Love Shack, a vegan restaurant, cocktail bar and events space in Cambridge Heath, E2. Kitchen, bar, floor and events roles. 100% of service charge goes to the team.",
-     jobs, section="about", lead="Kitchen, bar, floor and events. Come and join the Shack.", hero_img="noodles")
+     jobs, section="about", lead="Kitchen, bar, floor and events. Come and join the Shack.", hero_img="g-negroni", hero_img2="g-lounge")
 
 # ---------- join (email sign-up) ----------
 join = ('''<div class="space-body" data-rv><div class="prose">
@@ -831,7 +833,7 @@ join = ('''<div class="space-body" data-rv><div class="prose">
 </form></div>''')
 page("/join/", "Join the List", "Join the Love Shack Email List | Events, Specials & Birthday Treats",
      "Get the Love Shack weekly email: events, new dishes, Mushroom Monday specials, first dibs on parties, and a birthday treat.",
-     join, section="about", lead="Get the good news first, plus a little something on your birthday.", hero_img="tickle")
+     join, section="about", lead="Get the good news first, plus a little something on your birthday.", hero_img="g-sentia", hero_img2="g-tatin")
 
 # ---------- allergens ----------
 AL = legend["allergens"]
@@ -849,14 +851,14 @@ al_body = (f'''<div class="prose" style="margin-bottom:32px"><p>Everything we se
            + '<div class="prose" style="margin-top:40px"><h2>Printable menus</h2><ul>' + "".join(f'<li><a href="/menus/love-shack-{m["slug"]}-menu.pdf" download>{m["name"]} (PDF)</a></li>' for m in menus) + '</ul></div>')
 page("/allergens/", "Allergen Guide", "Allergen Guide & Printable Menus | Love Shack Vegan Restaurant",
      "Allergen chart for every Love Shack dish (nuts, gluten, sesame, mustard, soy, coconut, celery) plus printable PDF menus. 100% vegan.",
-     al_body, section="menu", lead="Every dish, every allergen we mark, on one page. Plus printable menus.", hero_img="kimchi")
+     al_body, section="menu", lead="Every dish, every allergen we mark, on one page. Plus printable menus.", hero_img="g-salad", hero_img2="g-plate")
 
 # ---------- review shortcut ----------
 review_body = f'''<div class="prose"><p style="font-size:19px">Thanks for coming in! A Google review is the single best way to help a small independent like us. It takes a minute.</p>
 <p><a class="btn btn-pink" href="{site['review_url']}" data-track="review_click">Leave a Google review</a></p>
 <p class="small">Taking you to Google…</p></div>
 <script>setTimeout(function(){{location.href={json.dumps(site['review_url'])};}},1500);</script>'''
-page("/review/", "Thank You!", "Leave Us a Review | Love Shack", "Leave Love Shack a Google review.", review_body, section="about", hero_img="smoothie")
+page("/review/", "Thank You!", "Leave Us a Review | Love Shack", "Leave Love Shack a Google review.", review_body, section="about", hero_img="g-cauli", hero_img2="g-toffee")
 
 # ---------- legal ----------
 COMPANY = "Arrrrrrrgh Ltd, trading as Love Shack"
