@@ -169,7 +169,7 @@ env.globals["chat_data"] = chat_data
 env.globals["ls_config"] = {"ga4": site["analytics"].get("ga4_id", ""), "pixel": site["analytics"].get("meta_pixel_id", "")}
 env.filters["money"] = money
 env.globals["theme"] = os.environ.get("THEME", "")
-MISSION = "We're here to show people that we don't need to abuse animals to make food and drinks that are fucking delicious, whilst leaving as light an environmental footprint as possible and fighting social injustices."
+MISSION = "We're here to show people that we don't need to abuse animals to make food and drinks that are <span class=\"f-word\">fucking</span> delicious, whilst leaving as light an environmental footprint as possible and fighting social injustices."
 env.globals["MISSION"] = MISSION
 
 # ---------- fungi & pickles ----------

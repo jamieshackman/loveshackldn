@@ -865,3 +865,6 @@ main{overflow-x:clip}
 .values p{margin:0;line-height:1.6}
 .sup-head h2{font-size:clamp(36px,5vw,72px);margin:0 0 32px}
 @media (max-width:800px){.values{grid-template-columns:1fr}}
+/* Climate Count in the header */
+.nav a.nav-cc::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7BC96F;margin-right:7px;vertical-align:middle;position:relative;top:-1px}
+.mission-text .f-word,.mission-hero .f-word{color:#111}
