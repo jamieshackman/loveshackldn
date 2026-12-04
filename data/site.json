@@ -247,8 +247,8 @@
       "Crispy oyster mushroom wings and a cocktail"
     ],
     "g-soup": [
-      "wix:cfbb5cdb879f4acb8e511fd76e442776",
-      "A dish in golden broth topped with greens and mushrooms"
+      "g-soup",
+      "Crab parcel with beurre blanc: savoy cabbage parcel topped with mushrooms in a golden sauce"
     ],
     "g-lounge": [
       "wix:93eb31f6b6b0431b9bbf8cd1f9de532a",
@@ -285,6 +285,14 @@
     "g-mushtoast": [
       "wix:e4648b00a03f4f8e9eb374e4c9502035",
       "Mixed mushrooms on toast with chives and pea shoots"
+    ],
+    "sage-negroni": [
+      "sage-negroni",
+      "Burnt Sage & Pear Negroni over a clear ice cube with a sage leaf"
+    ],
+    "bar-room": [
+      "bar-room",
+      "The cocktail bar room at Love Shack: red lanterns, the back bar shelves and full tables"
     ]
   },
   "hero_video": "https://video.wixstatic.com/video/f623b9_bed04dd7999e46009f63ebe106f673fb",

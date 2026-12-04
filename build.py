@@ -465,7 +465,7 @@ hire_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity
 page("/venue-hire/", "Venue Hire", "Venue Hire East London | The Bunker Private Party Venue, Railway Arches | Love Shack",
      "Hire The Bunker (up to 150) or the whole Love Shack (up to 250) in Cambridge Heath, E2: three Victorian railway arches, cocktail bar, PA and lighting, vegan food. Evening hire from £150.",
      hire, section="hire", lead="Three Victorian railway arches in Cambridge Heath. Book The Bunker, our hidden arch behind the bookshelf, or take the whole lot. Tell us what you\'re planning and we\'ll sort the rest.",
-     ctas=[("Check dates & book", BOOK_EV, "btn-ink"), ("Hire FAQ", EV + "/#faq", "btn-ghost")], hero_img="g-lounge", hero_img2="g-umbrellas", extra_ld=[venue_ld, whole_ld, hire_faq_ld])
+     ctas=[("Check dates & book", BOOK_EV, "btn-ink"), ("Hire FAQ", EV + "/#faq", "btn-ghost")], hero_img="bar-room", hero_img2="g-umbrellas", extra_ld=[venue_ld, whole_ld, hire_faq_ld])
 
 E = site["emails"]
 contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px">
@@ -748,7 +748,7 @@ xmas = (f'''<div class="prose" style="margin-bottom:56px"><p style="font-size:20
 page("/christmas/", "Christmas Parties", "Vegan Christmas Party Venue East London | Christmas Parties 2026 | Love Shack",
      "Vegan Christmas parties in Cambridge Heath, E2: sharing feasts from £30pp, The Bunker for up to 150, or the whole venue for 250. Work dos, friends and family. Enquire now.",
      xmas, section="xmas", lead="Festive feasts, cocktails and a hidden party arch. Christmas, the Love Shack way.",
-     ctas=[("Enquire about a party", BOOK_EV, "btn-ink"), ("Book a table", site["book_url"], "btn-ghost")], hero_img="g-umbrellas", hero_img2="g-burger",
+     ctas=[("Enquire about a party", BOOK_EV, "btn-ink"), ("Book a table", site["book_url"], "btn-ghost")], hero_img="bar-room", hero_img2="g-burger",
      extra_ld=[{"@context": "https://schema.org", "@type": "Offer", "name": "Christmas party sharing feast", "price": "30", "priceCurrency": "GBP", "seller": {"@id": ORG_ID}, "url": f"{site['url']}/christmas/"}])
 
 # ---------- dogs ----------
@@ -810,7 +810,7 @@ jobs = (f'''<div class="space-body" data-rv><div class="prose">
 </form></div>''')
 page("/jobs/", "Work With Us", "Jobs at Love Shack | Vegan Restaurant & Bar Jobs in East London",
      "Work at Love Shack, a vegan restaurant, cocktail bar and events space in Cambridge Heath, E2. Kitchen, bar, floor and events roles. 100% of service charge goes to the team.",
-     jobs, section="about", lead="Kitchen, bar, floor and events. Come and join the Shack.", hero_img="g-negroni", hero_img2="g-lounge")
+     jobs, section="about", lead="Kitchen, bar, floor and events. Come and join the Shack.", hero_img="g-lounge", hero_img2="sage-negroni")
 
 # ---------- join (email sign-up) ----------
 join = ('''<div class="space-body" data-rv><div class="prose">
