@@ -20,12 +20,8 @@
 
 <section class="min-hours" id="hours" aria-labelledby="hours-h">
   <h2 id="hours-h" class="vh">Opening hours</h2>
-  <p class="eyebrow">Kitchen</p>
-  {% for f in site.hours.food %}<p><a href="/menu/{{ f.menu }}/">{{ f.label }}</a> <span class="nw">{{ f.when }} {{ f.time }}</span></p>
-  {% endfor %}
-  <p class="eyebrow" style="margin-top:22px">Bar</p>
-  <p><span class="nw">Mon–Tue 18:00–22:30</span> · <span class="nw">Wed 12:00–23:00</span> · <span class="nw">Thu 12:00–midnight</span></p>
-  <p><span class="nw">Fri 12:00–03:00</span> · <span class="nw">Sat 11:00–02:30</span> · <span class="nw">Sun 11:00–22:00</span></p>
+  <p><b>Kitchen</b> {% for f in site.hours.food %}<span class="nw"><a href="/menu/{{ f.menu }}/">{{ f.label }}</a> {{ f.when }} {{ f.time }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  <p><b>Bar</b> <span class="nw">Mon–Tue 18:00–22:30</span> · <span class="nw">Wed 12:00–23:00</span> · <span class="nw">Thu 12:00–midnight</span> · <span class="nw">Fri 12:00–03:00</span> · <span class="nw">Sat 11:00–02:30</span> · <span class="nw">Sun 11:00–22:00</span></p>
 </section>
 
 {% set blocks = [
