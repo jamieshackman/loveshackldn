@@ -33,10 +33,10 @@
       var w = h.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       h.classList.remove('wrap-ok');
       h.style.display = 'inline-block'; h.style.fontSize = '100px';
-      var nat = h.getBoundingClientRect().width || 1;
+      var nat = Math.max(h.getBoundingClientRect().width, h.scrollWidth) || 1;
       h.style.display = '';
       var size = Math.min(100 * w / nat * 0.99, 320);
-      if (size < 60) {
+      if (size < 60 && !h.classList.contains('foot-word')) {
         h.classList.add('wrap-ok');
         var words = h.textContent.trim().split(/\s+/), longest = 1, probe = document.createElement('span');
         probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;font-size:100px;text-transform:uppercase';
