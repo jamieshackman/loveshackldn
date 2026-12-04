@@ -169,6 +169,8 @@ env.globals["chat_data"] = chat_data
 env.globals["ls_config"] = {"ga4": site["analytics"].get("ga4_id", ""), "pixel": site["analytics"].get("meta_pixel_id", "")}
 env.filters["money"] = money
 env.globals["theme"] = os.environ.get("THEME", "")
+MISSION = "We're here to show people that we don't need to abuse animals to make food and drinks that are fucking delicious, whilst leaving as light an environmental footprint as possible and fighting social injustices."
+env.globals["MISSION"] = MISSION
 
 # ---------- fungi & pickles ----------
 FUNGI_RX = re.compile(r"mushroom|oyster|lion'?s mane|shiitake|chaga|reishi|cordyceps|portobello", re.I)
@@ -376,8 +378,6 @@ suppliers = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:
              + ed("bloody-bar", "Jiddler\'s Tipple", "<p>Award-winning, gluten-free, carbon-negative craft beer brewed in North London.</p>", flip=True)
              + ed("ramen", "The Fungi Folk", "<p>Our cordyceps come from The Fungi Folk in Wales, the backbone of our mushroomy drinks.</p>")
              + ed("potatoes", "Friends &amp; neighbours", "<p>Some of the first products we ever stocked came from friends\' small businesses, and we still love championing them.</p>", flip=True))
-MISSION = "We're here to show people that we don't need to abuse animals to make food and drinks that are fucking delicious, whilst leaving as light an environmental footprint as possible and fighting social injustices."
-env.globals["MISSION"] = MISSION
 mission_body = f"""<section class="mission-hero"><p class="eyebrow">[ Our mission ]</p><blockquote><p>{MISSION}</p></blockquote></section>
 <div class="values">
   <div><h3>Hospitality first</h3><p>The very best hospitality we can give, from a team that goes above and beyond so every guest feels comfortable enough to have an incredible time. As familiar on your 1st visit as on your 100th.</p></div>
@@ -388,7 +388,7 @@ mission_body = f"""<section class="mission-hero"><p class="eyebrow">[ Our missio
 {suppliers}"""
 page("/mission/", "Mission & Suppliers", "Our Mission & Suppliers | Love Shack, Vegan Restaurant E2",
      "Love Shack's mission: showing that food and drink can be delicious without harming animals, with as light an environmental footprint as possible, while fighting social injustice. Plus the small, local suppliers we work with.",
-     mission_body, section="about", lead="Why we do what we do, and who we do it with.", hero_img="kimchi")
+     mission_body, section="about", lead="Why we do what we do, and who we do it with.")
 # old suppliers address forwards to the shared page
 sup_redirect = '<p>Our suppliers now share a page with our mission. <a href="/mission/#suppliers">Take me there</a>.</p><script>location.replace(document.querySelector(\'a[href$="/mission/#suppliers"]\').href);</script>'
 page("/suppliers/", "Our Suppliers", "Our Suppliers | Love Shack", "Love Shack's suppliers.", sup_redirect, section="about")
