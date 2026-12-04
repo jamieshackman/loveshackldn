@@ -376,7 +376,7 @@ suppliers = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:
              + ed("bloody-bar", "Jiddler\'s Tipple", "<p>Award-winning, gluten-free, carbon-negative craft beer brewed in North London.</p>", flip=True)
              + ed("ramen", "The Fungi Folk", "<p>Our cordyceps come from The Fungi Folk in Wales, the backbone of our mushroomy drinks.</p>")
              + ed("potatoes", "Friends &amp; neighbours", "<p>Some of the first products we ever stocked came from friends\' small businesses, and we still love championing them.</p>", flip=True))
-MISSION = "Love Shack is here to connect individuals &amp; communities, to fight social injustices and raise awareness around environmental issues through the promotion of veganism to the average Joe via incredible food, drinks &amp; events."
+MISSION = "We're here to show people that we don't need to abuse animals to make food and drinks that are fucking delicious, whilst leaving as light an environmental footprint as possible and fighting social injustices."
 env.globals["MISSION"] = MISSION
 mission_body = f"""<section class="mission-hero"><p class="eyebrow">[ Our mission ]</p><blockquote><p>{MISSION}</p></blockquote></section>
 <div class="values">
@@ -387,7 +387,7 @@ mission_body = f"""<section class="mission-hero"><p class="eyebrow">[ Our missio
 <section id="suppliers" class="sup-head"><h2>Our suppliers</h2></section>
 {suppliers}"""
 page("/mission/", "Mission & Suppliers", "Our Mission & Suppliers | Love Shack, Vegan Restaurant E2",
-     "Love Shack's mission: to connect people and communities, fight social injustice and raise environmental awareness through vegan food, drinks and events. Plus the small, local suppliers we work with.",
+     "Love Shack's mission: showing that food and drink can be delicious without harming animals, with as light an environmental footprint as possible, while fighting social injustice. Plus the small, local suppliers we work with.",
      mission_body, section="about", lead="Why we do what we do, and who we do it with.", hero_img="kimchi")
 # old suppliers address forwards to the shared page
 sup_redirect = '<p>Our suppliers now share a page with our mission. <a href="/mission/#suppliers">Take me there</a>.</p><script>location.replace(document.querySelector(\'a[href$="/mission/#suppliers"]\').href);</script>'
