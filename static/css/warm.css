@@ -131,3 +131,13 @@
 .theme-warm .mission-hero blockquote p{font-size:clamp(26px,3.3vw,50px)}
 .theme-warm .f-word{color:var(--w-ink)}
 @media (min-width:1181px){.theme-warm .nav-l,.theme-warm .nav-r{gap:clamp(14px,1.6vw,28px)}.theme-warm .nav a{font-size:13px;letter-spacing:.08em}}
+/* header nav fit with Climate Count added */
+@media (min-width:1181px){
+  .theme-warm .nav a{font-size:12px;letter-spacing:.07em}
+  .theme-warm .nav-l{padding-right:26px}
+  .theme-warm .nav-r{padding-left:26px}
+  .theme-warm .nav a.btn{padding:12px 18px}
+}
+@media (min-width:1181px) and (max-width:1380px){
+  .theme-warm .nav-r a[href$="/gift-vouchers/"]{display:none}
+}
