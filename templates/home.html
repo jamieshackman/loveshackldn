@@ -23,7 +23,7 @@
 
 <div class="strip" role="list" aria-label="Food and drink at Love Shack">
   {% for k, cl in collage(ALL_PHOTOS) %}
-  <figure role="listitem" class="{{ cl }}"><img src="{{ ph(k, 900, 900) }}" alt="{{ alt(k) }}" loading="lazy" width="340" height="420"></figure>
+  <figure role="listitem" {{ cl|safe }}><img src="{{ ph(k, 900, 900) }}" alt="{{ alt(k) }}" loading="lazy" width="340" height="420"></figure>
   {% endfor %}
 </div>
 
@@ -45,7 +45,7 @@
       {% for m in menus %}
       <a class="card-link" href="/menu/{{ m.slug }}/">
         <div class="ph"><img src="{{ ph(m.hero, 600, 800) }}" alt="{{ alt(m.hero) }}" loading="lazy" width="300" height="400"></div>
-        <div class="cap">{{ m.name }}</div>
+        <div class="cap">{{ m.short }}</div>
         <div class="sub">{{ m.served }}</div>
       </a>
       {% endfor %}

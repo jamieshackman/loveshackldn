@@ -209,8 +209,7 @@
         "0",
         "-48%",
         "None"
-       ],
-       "img": "hispi"
+       ]
       }
      ],
      "id": "smaller-stuff-sharers"
@@ -235,7 +234,8 @@
         "0",
         "-60%",
         "No chickens"
-       ]
+       ],
+       "img": "g-burger"
       },
       {
        "n": "Lion's Mane Steak, Roast Vegetables & Chimichurri",
@@ -408,10 +408,10 @@
    ],
    "hero": "g-burger",
    "breaks": [
-    "noodles",
     "cauli",
     "potatoes",
-    "ramen"
+    "g-trio",
+    "g-plate"
    ],
    "hero2": "g-cauli"
   },
@@ -692,8 +692,8 @@
    ],
    "hero": "g-salad",
    "breaks": [
-    "ramen-side",
-    "ramen-top"
+    "g-salad",
+    "g-soup"
    ],
    "hero2": "g-soup"
   },
@@ -731,8 +731,7 @@
        "n": "Wonky Pirate",
        "p": "13",
        "tag": "Helps save sea turtles",
-       "d": "Hawksbill pineapple and spiced rum, apple juice, ginger syrup, fresh lime, orange bitters.",
-       "img": "wonky"
+       "d": "Hawksbill pineapple and spiced rum, apple juice, ginger syrup, fresh lime, orange bitters."
       },
       {
        "n": "Mick Chaga",
@@ -819,8 +818,7 @@
        "p": "12",
        "pt": "12 / Michelada 10",
        "tag": "Happy Hour",
-       "d": "East London vodka, tomato and cucumber shrub, kimchi ferment, Pickle Juice No.4, Worcestershire, hot sauce, horseradish, lemon, tomato juice.",
-       "img": "bloody"
+       "d": "East London vodka, tomato and cucumber shrub, kimchi ferment, Pickle Juice No.4, Worcestershire, hot sauce, horseradish, lemon, tomato juice."
       },
       {
        "n": "Pickled Rhubarb Cooler",
@@ -1367,10 +1365,10 @@
    "hero": "g-negroni",
    "breaks": [
     "stirred",
-    "wonky",
+    "g-negroni",
     "bloody-bar",
-    "smoothie",
-    "brulee"
+    "bar-room",
+    "tickle"
    ],
    "hero2": "sage-negroni"
   }

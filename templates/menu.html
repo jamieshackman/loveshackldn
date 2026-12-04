@@ -77,5 +77,5 @@
     </aside>
   </div>
 </div>
-<div class="strip" role="list" aria-label="More from Love Shack" style="margin-top:64px">{% for k, cl in collage(ALL_PHOTOS) %}<figure role="listitem" class="{{ cl }}"><img src="{{ ph(k, 900, 900) }}" alt="{{ alt(k) }}" loading="lazy" width="340" height="420"></figure>{% endfor %}</div>
+<div class="strip" role="list" aria-label="More from Love Shack" style="margin-top:64px">{% for k, cl in collage(ALL_PHOTOS) %}<figure role="listitem" {{ cl|safe }}><img src="{{ ph(k, 900, 900) }}" alt="{{ alt(k) }}" loading="lazy" width="340" height="420"></figure>{% endfor %}</div>
 {% endblock %}

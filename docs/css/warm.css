@@ -146,3 +146,6 @@
 .theme-warm{--w-bright:#FF3D00}
 .theme-warm .section h2,.theme-warm .section-head h2,.theme-warm .vg-head h2,.theme-warm .section h2 :is(.accent,.mustard){color:var(--w-bright)}
 .theme-warm .section h2.h-black,.theme-warm .section h2.h-black *{color:var(--w-ink)!important}
+
+/* menu cards: short names, sized to fit the column */
+.theme-warm .card-link .cap{font-size:clamp(26px,3.2vw,48px);line-height:.95;overflow-wrap:anywhere;margin-top:16px}

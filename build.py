@@ -48,36 +48,73 @@ P = site["photos"]
 
 ALIAS = {"wings": "duck", "mushrooms": "ramen", "rum": "bloody-bar", "cocktail": "wonky", "cabbage": "potatoes",
          "english": "brulee", "bowl": "noodles", "tacos": "tickle", "salad": "kimchi", "spread": "bloody"}
-ALL_PHOTOS = ["duck", "tickle", "mushtoast", "cauli", "potatoes", "bloody-bar", "frenchtoast", "kimchi", "stirred", "tofuburger", "wonky", "noodles", "ramen-side", "hispi", "brulee", "ramen-top", "bloody", "smoothie"]
+# Photos Jamie asked to drop (Dec 2026). Anywhere they were used now shows the stand-in instead.
+DROPPED = {"wonky": "stirred", "noodles": "g-trio", "ramen": "mushtoast", "ramen-side": "mushtoast", "ramen-top": "g-soup",
+           "hispi": "cauli", "brulee": "g-toffee", "bloody": "bloody-bar", "smoothie": "g-sentia"}
+ALL_PHOTOS = ["duck", "tickle", "mushtoast", "cauli", "potatoes", "bloody-bar", "frenchtoast", "kimchi", "stirred", "tofuburger",
+              "g-trio", "g-negroni", "bar-room", "sage-negroni", "g-burger", "g-salad", "g-umbrellas", "g-toffee"]
+
+
+def resolve(key):
+    key = ALIAS.get(key, key)
+    return DROPPED.get(key, key)
 
 
 def ph(key, w=900, h=900):
-    key = ALIAS.get(key, key)
+    key = resolve(key)
     if P[key][0].startswith("wix:"):  # photos from the main grid on the old Wix homepage
         return f"https://static.wixstatic.com/media/f623b9_{P[key][0][4:]}~mv2.jpg/v1/fill/w_{w},h_{h},al_c,q_82,enc_auto/{key}.jpg"
     return f"/img/{P[key][0]}-{'l' if max(w, h) > 950 else 'm'}.jpg"
 
 
 def alt(key):
-    return P[ALIAS.get(key, key)][1]
+    return P[resolve(key)][1]
+
+
+def _pack(n, cols, rng, sizes):
+    """Pack n tiles of random sizes into `cols` columns with no holes. Returns [(col, row, w, h)] or None."""
+    height = [0] * cols
+    out = []
+    for i in range(n):
+        lo = min(height); c = height.index(lo)
+        room = 1
+        while c + room < cols and height[c + room] == lo:
+            room += 1
+        w, h = rng.choice([s for s in sizes if s[0] <= room])
+        out.append([c, lo, w, h])
+        for k in range(c, c + w):
+            height[k] = lo + h
+    top = max(height)
+    for c in range(cols):  # stretch the bottom tile of any short column down to the floor
+        while height[c] < top:
+            t = next((t for t in reversed(out) if t[0] <= c < t[0] + t[2] and t[1] + t[3] == height[c]), None)
+            if not t or any(height[k] != height[c] for k in range(t[0], t[0] + t[2])) or t[3] >= 2:
+                return None
+            t[3] += 1
+            for k in range(t[0], t[0] + t[2]):
+                height[k] += 1
+    return out
 
 
 def collage(keys, cols=4):
-    """Span classes so a 4-column (desktop) / 2-column (mobile) grid fills every row exactly."""
-    n = len(keys)
-    cls = [""] * n
-    if n >= 3:
-        cls[0] = "big"
-    total = n + (3 if n >= 3 else 0)
-    wide = (cols - total % cols) % cols
-    order = list(range(3, n, 3)) + [j for j in range(1, n) if j % 3]
-    for j in order:
-        if not wide:
-            break
-        cls[j] = (cls[j] + " wide").strip(); wide -= 1
-    if (n + (3 if n >= 3 else 0)) % 2:  # mobile: 2 columns, wides collapse to 1
-        cls[-1] = (cls[-1] + " mwide").strip()
-    return list(zip(keys, cls))
+    """Random mosaic: mixed big, wide, tall and small tiles that always fill the grid exactly.
+    Desktop and mobile get separate layouts. Seeded by the photo list so a page is stable between builds."""
+    import random
+    keys = list(keys)
+    rng = random.Random("|".join(keys))
+    rng.shuffle(keys)
+    big = [(1, 1)] * 7 + [(2, 1)] * 2 + [(1, 2)] * 2 + [(2, 2)]
+    small = [(1, 1)] * 3 + [(2, 1), (1, 2)]
+    desk = mob = None
+    limit = -(-len(keys) * 3 // 8)  # keep the mosaic about as compact as a plain grid plus a few feature tiles
+    while not desk or max(r + h for c, r, w, h in desk) > limit:
+        desk = _pack(len(keys), 4, rng, big)
+    while not mob:
+        mob = _pack(len(keys), 2, rng, small)
+    attrs = []
+    for (c, r, w, h), (mc, mr, mw, mh) in zip(desk, mob):
+        attrs.append(f'class="tile" style="--c:{c+1};--r:{r+1};--w:{w};--h:{h};--mc:{mc+1};--mr:{mr+1};--mw:{mw};--mh:{mh}"')
+    return list(zip(keys, attrs))
 
 
 def ed(key, title, text, link=None, flip=False):
@@ -236,8 +273,8 @@ def write(path, tpl, **ctx):
 
 
 SECOND = {"wonky": "bloody", "bloody-bar": "tickle", "potatoes": "kimchi", "kimchi": "noodles", "tickle": "wonky", "brulee": "smoothie", "duck": "potatoes", "noodles": "ramen", "ramen": "brulee", "bloody": "potatoes", "smoothie": "duck"}
-PHOTOS_8 = ["wonky", "potatoes", "bloody", "noodles", "brulee", "tickle", "ramen", "smoothie"]
-PHOTOS_6 = ["duck", "kimchi", "bloody-bar", "brulee", "tickle", "potatoes"]
+PHOTOS_8 = ["g-trio", "potatoes", "bloody-bar", "g-negroni", "g-toffee", "tickle", "mushtoast", "bar-room"]
+PHOTOS_6 = ["duck", "kimchi", "bloody-bar", "g-burger", "tickle", "potatoes"]
 
 
 def page(path, h1, title, description, body, section=None, lead=None, ctas=None, extra_ld=None, hero_img=None, strip=None, hero_img2=None):
@@ -251,7 +288,7 @@ shutil.copytree(ROOT / "static", DIST)
 
 # ---------- home ----------
 by_name = {i["n"]: i for m in menus for s in m["sections"] for i in s["items"]}
-faves = [by_name[n] for n in ["No Sin Duck Pancakes", "Papas Arrugadas (Canarian Potatoes)", "Tickle My Pickle", "Wonky Pirate"]]
+faves = [by_name[n] for n in ["No Sin Duck Pancakes", "Papas Arrugadas (Canarian Potatoes)", "Tickle My Pickle", "Hot Honey & Kimchi Chick'n Burger"]]
 website_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Love Shack", "url": site["url"] + "/", "publisher": {"@id": ORG_ID}}
 write("/", "home_min.html" if os.environ.get("THEME") == "madre" else "home.html", title="Love Shack | Vegan Restaurant & Cocktail Bar, Cambridge Heath, East London",
       description="100% vegan restaurant, cocktail bar and events space in railway arches at Cambridge Heath, E2. Mushroom wings, weekend brunch, pickle backs and Mushroom Mondays. Book a table.",
@@ -910,7 +947,7 @@ ABS = ("https://jamieshackman.github.io" + BASE) if BASE else site["url"]
 def crop(key, w, h):
     """Centre-cropped JPEG for email (email clients ignore object-fit)."""
     from PIL import Image
-    key = ALIAS.get(key, key)
+    key = resolve(key)
     src = ROOT / "static/img" / f"{P[key][0]}-l.jpg"
     out = DIST / "img/email" / f"{key}-{w}x{h}.jpg"
     out.parent.mkdir(parents=True, exist_ok=True)
