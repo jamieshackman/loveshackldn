@@ -1,4 +1,4 @@
-/* Orange-led with deep teal accents: generated from warm.css, Dec 2026 */
+/* Hot coral: generated from warm.css, Dec 2026 */
 /* ==========================================================
    WARM THEME: a balance between the white site and the
    colour-block copy. White pages, bold red / orange / yellow
@@ -6,13 +6,13 @@
    Loaded only when built with THEME=warm.
    ========================================================== */
 .theme-diva{
-  --w-red:#FF6A13;      /* white text passes AA */
-  --w-orange:#0F6E73;   /* dark text only */
-  --w-amber:#0F6E73;    /* dark text only */
-  --w-pale:#E6F3F3;     /* soft yellow tint */
-  --w-ink:#FF6A13;      /* near-black text on yellow/orange */
+  --w-red:#FF5E5B;      /* white text passes AA */
+  --w-orange:#D93F3B;   /* dark text only */
+  --w-amber:#D93F3B;    /* dark text only */
+  --w-pale:#FFECE9;     /* soft yellow tint */
+  --w-ink:#FF5E5B;      /* near-black text on yellow/orange */
   --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
-  --orange:var(--w-red);--btn:var(--w-red);--orange-deep:#D9530A;--orange-hi:#FF8A3D;--orange-tint:var(--w-pale);--ink:var(--w-red);--ink-2:#FF8A3D;
+  --orange:var(--w-red);--btn:var(--w-red);--orange-deep:#E5484A;--orange-hi:#FF7F7C;--orange-tint:var(--w-pale);--ink:var(--w-red);--ink-2:#FF7F7C;
   --text:var(--w-ink);
 }
 .theme-diva ::selection{background:var(--w-amber);color:var(--w-ink)}
@@ -144,7 +144,7 @@
 }
 .theme-diva .vg-head h2{color:var(--w-red)}
 /* section headings: brighter red, Eat Drink Groove in black */
-.theme-diva{--w-bright:#0F6E73}
+.theme-diva{--w-bright:#D93F3B}
 .theme-diva .section h2,.theme-diva .section-head h2,.theme-diva .vg-head h2,.theme-diva .section h2 :is(.accent,.mustard){color:var(--w-bright)}
 .theme-diva .section h2.h-black,.theme-diva .section h2.h-black *{color:var(--w-ink)!important}
 
@@ -163,8 +163,10 @@
 .theme-diva .mission-text,.theme-diva .mission-hero blockquote p{font-size:clamp(24px,3vw,46px);line-height:1.1}
 .mw-m,.mw-l,.mw-xl{font-size:1em!important;line-height:inherit!important}
 
-.theme-diva .site-footer::before{background:linear-gradient(90deg,#0F6E73 0 50%,#FF6A13 50%)}
-.theme-diva .marquee{background:#0F6E73;color:#fff}.theme-diva .marquee *{color:#fff}
+.theme-diva .site-footer::before{background:linear-gradient(90deg,#D93F3B 0 50%,#FF5E5B 50%)}
+.theme-diva .marquee{background:#D93F3B;color:#fff}.theme-diva .marquee *{color:#fff}
 .theme-diva .btn,.theme-diva a.btn{color:#fff!important}
 .theme-diva .announce,.theme-diva .announce a{color:#fff!important}
 .theme-diva .vhero .btn,.theme-diva .vhero a.btn,.theme-diva .btn-ink,.theme-diva .hero-ctas .btn:first-child{color:#fff!important}
+.theme-diva{--w-ink:#2B1B1B}
+.theme-diva h2.h-black,.theme-diva h2.h-black *{color:#2B1B1B!important}
