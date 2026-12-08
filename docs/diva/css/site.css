@@ -900,3 +900,5 @@ main{overflow-x:clip}
 .sec-break span{display:inline-block;font:900 18px/1 var(--display),sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--btn,#E03200);animation:secbreak 40s linear infinite}
 @keyframes secbreak{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.sec-break span{animation:none}}
+/* divider: simple teal-blue line */
+hr.sec-break{border:0;height:4px;background:#1FA3B8;max-width:min(1200px,calc(100% - 48px));margin:8px auto;padding:0}
