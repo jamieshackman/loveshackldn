@@ -194,7 +194,8 @@
         "0",
         "-60%",
         "No chickens"
-       ]
+       ],
+       "img": "karaage"
       },
       {
        "n": "Hispi Cabbage with Whipped Lemon Butter",
@@ -209,7 +210,8 @@
         "0",
         "-48%",
         "None"
-       ]
+       ],
+       "img": "g-cabbage"
       }
      ],
      "id": "smaller-stuff-sharers"
@@ -690,7 +692,7 @@
      "id": "tasty-extras"
     }
    ],
-   "hero": "g-salad",
+   "hero": "lunch-spread",
    "breaks": [
     "g-salad",
     "g-soup"
