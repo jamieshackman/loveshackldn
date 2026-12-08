@@ -288,7 +288,7 @@ shutil.copytree(ROOT / "static", DIST)
 
 # ---------- home ----------
 by_name = {i["n"]: i for m in menus for s in m["sections"] for i in s["items"]}
-faves = [by_name[n] for n in ["No Sin Duck Pancakes", "Papas Arrugadas (Canarian Potatoes)", "Tickle My Pickle", "Hot Honey & Kimchi Chick'n Burger"]]
+faves = [by_name[n] for n in ["No Sin Duck Pancakes", "Tofu Karaage", "Tickle My Pickle", "Hot Honey & Kimchi Chick'n Burger"]]
 website_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Love Shack", "url": site["url"] + "/", "publisher": {"@id": ORG_ID}}
 write("/", "home_min.html" if os.environ.get("THEME") == "madre" else "home.html", title="Love Shack | Vegan Restaurant & Cocktail Bar, Cambridge Heath, East London",
       description="100% vegan restaurant, cocktail bar and events space in railway arches at Cambridge Heath, E2. Mushroom wings, weekend brunch, pickle backs and Mushroom Mondays. Book a table.",
