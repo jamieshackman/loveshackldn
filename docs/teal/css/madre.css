@@ -1,0 +1,181 @@
+/* ==========================================================
+   MADRE THEME (copy of the site, pushed further)
+   Whole site on deep orange, cream type, elegant serif for
+   small print, thin cream rules, inverted cream buttons.
+   Loaded only when the site is built with THEME=madre.
+   ========================================================== */
+.theme-madre{
+  --m-bg:#E03200;          /* bright reddy orange (white text passes AA) */
+  --m-bg-2:#C42C00;        /* deeper band */
+  --m-cream:#FFFFFF;       /* type + rules */
+  --m-cream-2:#FFE3D3;     /* soft accent */
+  --m-dark:#2C4A72;        /* navy band */
+  --m-navy-2:#1E3556;
+  --m-cyan:#00B4DB;
+  --m-amber:#FFB300;
+  --m-orange:#FF7F00;
+  --m-red:#FF3D00;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --paper:var(--m-bg);--white:var(--m-bg);--text:var(--m-cream);
+  --orange:var(--m-cream);--orange-hi:#fff;--orange-deep:var(--m-cream-2);--orange-tint:var(--m-bg-2);--peach:var(--m-cream-2);
+  --btn:var(--m-bg);--ink:var(--m-cream);--ink-2:#fff;
+  background:var(--m-bg);color:var(--m-cream);
+}
+.theme-madre ::selection{background:var(--m-cream);color:var(--m-bg)}
+
+/* everything sits on the page colour unless a band says otherwise */
+.theme-madre :is(main,section,article,aside,div,figure,form,fieldset,details,summary,table,thead,tbody,tr,td,th,blockquote,li,ul,ol,dl,label,nav,header,footer){background-color:transparent}
+.theme-madre :is(h1,h2,h3,h4,h5,p,li,dt,dd,td,th,label,span,small,strong,b,em,figcaption,summary,legend,blockquote,.display){color:inherit}
+.theme-madre a{color:inherit}
+.theme-madre a:hover{color:#fff}
+.theme-madre :focus-visible{outline-color:var(--m-cream)}
+.theme-madre :is(h1,h2,.display,.giant,.accent,.pink,.mustard){color:var(--m-cream)}
+.theme-madre hr{border-color:var(--m-cream);opacity:.5}
+
+/* rules and boxes: thin cream lines instead of fills */
+.theme-madre [class*="card"],.theme-madre .rev,.theme-madre .panel,.theme-madre .space,.theme-madre .specs,.theme-madre .essentials > *,
+.theme-madre .hours,.theme-madre .hours-box,.theme-madre .fp-feature > *,.theme-madre .occ > *,.theme-madre .faq details,.theme-madre .book-aside,.theme-madre .side > *{border-color:rgba(255,241,228,.55)!important;box-shadow:none!important}
+.theme-madre :is(table,td,th){border-color:rgba(255,241,228,.45)!important}
+
+/* the serif: eyebrows, leads, dish notes, small print */
+.theme-madre .eyebrow{font:400 italic clamp(20px,1.8vw,26px)/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--m-cream-2)}
+.theme-madre :is(.vhero .lead,.hero p.lead,.page-hero p,.page-hero .copy p,.lead,.section-head p){font-family:var(--serif);font-size:clamp(21px,1.9vw,27px);line-height:1.3;letter-spacing:0}
+.theme-madre .item .body > p,.theme-madre .menu-section .note,.theme-madre .rev p,.theme-madre .rev blockquote,.theme-madre figcaption > p,.theme-madre .cap,.theme-madre .fine,.theme-madre .site-footer small,.theme-madre .site-footer .fine *{font-family:var(--serif);font-size:19px;line-height:1.35;letter-spacing:0}
+.theme-madre .item .body > p{font-style:italic;color:var(--m-cream-2)}
+.theme-madre .prose p,.theme-madre .prose li{font-family:var(--serif);font-size:21px;line-height:1.5}
+.theme-madre .prose :is(h2,h3){font-family:var(--display)}
+
+/* buttons: cream on red, dark on hover */
+.theme-madre .btn{border-radius:0}
+.theme-madre :is(.btn-pink,.btn-orange,.btn-navy,.btn-ink){background:var(--m-cream)!important;color:var(--m-bg)!important;border:2px solid var(--m-cream)!important}
+.theme-madre :is(.btn-pink,.btn-orange,.btn-navy,.btn-ink):hover{background:var(--m-dark)!important;color:var(--m-cream)!important;border-color:var(--m-dark)!important}
+.theme-madre .btn-ghost,.theme-madre .btn-outline{background:transparent!important;color:var(--m-cream)!important;border:2px solid var(--m-cream)!important}
+.theme-madre .btn-ghost:hover,.theme-madre .btn-outline:hover{background:var(--m-cream)!important;color:var(--m-bg)!important}
+.theme-madre :is(.chip,.menu-tabs a,.badge){background:transparent!important;color:var(--m-cream)!important;border:1px solid rgba(255,241,228,.6)!important}
+.theme-madre :is(.chip[aria-pressed=true],.menu-tabs a[aria-current=page]){background:var(--m-cream)!important;color:var(--m-bg)!important}
+
+/* form fields */
+.theme-madre :is(input,select,textarea){background:transparent!important;color:var(--m-cream)!important;border:1px solid var(--m-cream)!important;border-radius:0}
+.theme-madre :is(input,textarea)::placeholder{color:rgba(255,241,228,.6)}
+.theme-madre select option{color:#2B2522;background:#fff}
+
+/* header: same colour as the page, hairline under it */
+.theme-madre .site-header{background:var(--m-bg)!important;border-bottom:1px solid rgba(255,241,228,.5)!important}
+.theme-madre .nav a{color:var(--m-cream)!important}
+.theme-madre .nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.theme-madre .logo span.lsmark{color:var(--m-cream)!important}
+.theme-madre .nav-toggle{border-color:var(--m-cream)!important;color:var(--m-cream)!important;background:transparent!important}
+.theme-madre .head-book{background:var(--m-cream)!important;color:var(--m-bg)!important}
+.theme-madre .announce{background:var(--m-dark)!important;color:var(--m-cream)!important}
+@media (max-width:1180px){.theme-madre .nav{background:var(--m-bg)!important}}
+
+/* hero: frame in the page colour */
+.theme-madre .vhero{background:var(--m-bg)!important}
+
+/* bands: a deeper orange, an espresso, and an inverted cream band */
+.theme-madre .section.bg-tint,.theme-madre .bg-tint{background:var(--m-bg-2)!important}
+.theme-madre .section.bg-ink,.theme-madre .panel.bg-ink,.theme-madre .bg-ink{background:var(--m-dark)!important;color:var(--m-cream)!important}
+.theme-madre .section.bg-orange,.theme-madre .panel.bg-orange,.theme-madre .bg-orange{background:var(--m-amber)!important;color:var(--m-navy-2)!important}
+.theme-madre .bg-orange :is(h1,h2,h3,p,a,span,.display,.accent,.eyebrow,li,b,strong){color:var(--m-navy-2)!important}
+.theme-madre .bg-orange .btn{background:var(--m-navy-2)!important;color:#fff!important;border-color:var(--m-navy-2)!important}
+.theme-madre .bg-orange .btn:hover{background:var(--m-bg)!important;border-color:var(--m-bg)!important}
+.theme-madre .marquee{background:var(--m-dark)!important;color:var(--m-cream)!important}
+
+/* menus: Madre-style centred, ruled, boxed */
+.theme-madre .menu-bar{background:var(--m-bg)!important;border-color:rgba(255,241,228,.5)!important}
+.theme-madre .menu-bar a{color:var(--m-cream)!important}
+.theme-madre .menu-section h2{text-align:center;letter-spacing:.06em}
+.theme-madre .menu-section.featured{border:3px double var(--m-cream)!important;outline-color:var(--m-cream)!important}
+.theme-madre .leader{border-color:rgba(255,241,228,.55)!important}
+.theme-madre .item h3{letter-spacing:.03em}
+.theme-madre .price{color:var(--m-cream)!important}
+.theme-madre .cc span{background:transparent!important;border:1px solid rgba(255,241,228,.4)!important;color:var(--m-cream)!important}
+.theme-madre .thumb img,.theme-madre .ph img{filter:saturate(1.05)}
+
+/* photos get a thin cream keyline, like Madre's framed images */
+.theme-madre .ph,.theme-madre .strip figure,.theme-madre .post-card img,.theme-madre .ig a{outline:1px solid rgba(255,241,228,.55);outline-offset:6px}
+
+/* reviews + stars */
+.theme-madre .stars{color:var(--m-cream)!important}
+.theme-madre .rev-score,.theme-madre .rev-score *{color:var(--m-cream)!important}
+
+/* footer: stays on the page colour, cream wordmark */
+.theme-madre .site-footer{background:var(--m-bg)!important;color:var(--m-cream)!important;border-top:1px solid rgba(255,241,228,.5)}
+.theme-madre .site-footer *{color:inherit}
+.theme-madre .foot-word{color:var(--m-cream)!important}
+.theme-madre .foot-book{border-color:rgba(255,241,228,.5)!important}
+
+/* chat + mobile bar + consent */
+.theme-madre :is(.chat-btn,.chat-toggle,#chat-btn){background:var(--m-cream)!important;color:var(--m-bg)!important}
+.theme-madre :is(.chat-panel,#chat-panel,.chat){background:var(--m-bg)!important;color:var(--m-cream)!important;border:1px solid var(--m-cream)!important}
+.theme-madre .mbar{background:var(--m-dark)!important}
+.theme-madre .mbar a{color:var(--m-cream)!important}
+.theme-madre .consent{background:var(--m-dark)!important;color:var(--m-cream)!important}
+
+/* allergen matrix ticks */
+.theme-madre .allergen-table :is(td,th){color:var(--m-cream)!important}
+
+/* nav book button: keep the cream button readable */
+.theme-madre .nav a.btn{background:var(--m-cream)!important;color:var(--m-bg)!important;border-color:var(--m-cream)!important}
+.theme-madre .nav a.btn:hover{background:var(--m-dark)!important;color:var(--m-cream)!important;border-color:var(--m-dark)!important}
+
+.theme-madre .mbar .mbar-book{background:var(--m-cream)!important;color:var(--m-bg)!important}
+.theme-madre .mbar a+a{border-left-color:rgba(255,241,228,.25)!important}
+.theme-madre .site-footer .fine,.theme-madre .site-footer .fine *{text-transform:none!important}
+
+/* ---------- palette accents: navy + cyan ---------- */
+.theme-madre .bg-ink .eyebrow{color:var(--m-cyan)!important}
+.theme-madre .marquee{color:#fff!important}
+.theme-madre .bg-ink :is(.stars,.accent){color:var(--m-cyan)!important}
+.theme-madre .bg-ink .btn:is(.btn-pink,.btn-orange,.btn-navy,.btn-ink):hover{background:var(--m-cyan)!important;color:var(--m-navy-2)!important;border-color:var(--m-cyan)!important}
+.theme-madre .nav a[aria-current=page],.theme-madre .nav a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--m-cyan);text-decoration-thickness:3px;text-underline-offset:8px}
+.theme-madre .menu-tabs a[aria-current=page],.theme-madre .chip[aria-pressed=true]{background:var(--m-dark)!important;color:#fff!important;border-color:var(--m-dark)!important}
+.theme-madre .menu-bar a:hover{color:#fff!important;text-decoration:underline;text-decoration-color:var(--m-cyan);text-decoration-thickness:3px;text-underline-offset:6px}
+.theme-madre .menu-section.featured{background:var(--m-dark)!important;border-color:#fff!important;outline-color:var(--m-cyan)!important}
+.theme-madre .menu-section.featured .item .body > p{color:#DCE8F5}
+.theme-madre .chat-head,.theme-madre :is(.chat-fab,.chat-btn){background:var(--m-dark)!important;color:#fff!important}
+.theme-madre .consent .btn:is(.btn-pink,.btn-orange){background:var(--m-cyan)!important;color:var(--m-navy-2)!important;border-color:var(--m-cyan)!important}
+/* the five-colour stripe from the palette, under the header and above the footer */
+.theme-madre .site-header{border-bottom:0!important}
+.theme-madre .site-header::after,.theme-madre .site-footer::before{content:"";display:block;height:8px;width:100%;background:linear-gradient(90deg,var(--m-red) 0 20%,var(--m-orange) 20% 40%,var(--m-amber) 40% 60%,var(--m-cyan) 60% 80%,var(--m-dark) 80% 100%)}
+.theme-madre .site-header::after{position:absolute;left:0;right:0;bottom:-8px}
+.theme-madre .site-footer{border-top:0!important;position:relative}
+
+/* ---------- minimal homepage (Bresca-style split blocks) ---------- */
+.theme-madre .min-hours{text-align:center;padding:clamp(48px,7vw,96px) 24px;font-size:16px;line-height:1.5}
+.theme-madre .min-hours p{margin:4px 0;letter-spacing:.04em}
+.theme-madre .min-hours a{text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.theme-madre .min-hours a:hover{text-decoration:underline;text-decoration-color:var(--m-cyan);text-decoration-thickness:3px;text-underline-offset:6px}
+.theme-madre .min-hours .eyebrow{margin:0 0 6px}
+.theme-madre .sblock{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(520px,82vh,820px)}
+.theme-madre .sblock.flip .sb-copy{order:2}
+.theme-madre .sb-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(48px,7vw,110px) clamp(24px,6vw,96px)}
+.theme-madre .sb-copy h2{font-size:clamp(44px,5.4vw,84px);letter-spacing:.05em;margin:0 0 22px}
+.theme-madre .sb-copy p{font:400 clamp(20px,1.8vw,25px)/1.35 var(--serif);max-width:30ch;margin:0 0 32px}
+.theme-madre .sb-photo{padding:clamp(20px,3.4vw,48px);display:flex}
+.theme-madre .sb-photo img{width:100%;height:100%;object-fit:cover;min-height:360px}
+/* colourways from the palette */
+.theme-madre .sblock.c1 .sb-copy{background:var(--m-dark);color:#fff}
+.theme-madre .sblock.c1 .sb-photo{background:var(--m-amber)}
+.theme-madre .sblock.c2 .sb-copy{background:var(--m-amber);color:var(--m-navy-2)}
+.theme-madre .sblock.c2 .sb-photo{background:var(--m-bg)}
+.theme-madre .sblock.c3 .sb-copy{background:var(--m-cyan);color:var(--m-navy-2)}
+.theme-madre .sblock.c3 .sb-photo{background:var(--m-dark)}
+.theme-madre .sblock:is(.c2,.c3) .sb-copy h2{color:var(--m-navy-2)}
+.theme-madre .sblock:is(.c2,.c3) .btn{background:var(--m-navy-2)!important;color:#fff!important;border-color:var(--m-navy-2)!important}
+.theme-madre .sblock:is(.c2,.c3) .btn:hover{background:var(--m-bg)!important;border-color:var(--m-bg)!important}
+.theme-madre .sblock.c1 .btn:hover{background:var(--m-cyan)!important;color:var(--m-navy-2)!important;border-color:var(--m-cyan)!important}
+@media (max-width:800px){
+  .theme-madre .sblock{grid-template-columns:1fr;min-height:0}
+  .theme-madre .sblock.flip .sb-copy{order:0}
+  .theme-madre .sb-photo{padding:16px}
+  .theme-madre .sb-photo img{min-height:0;height:auto;aspect-ratio:4/5}
+}
+
+.theme-madre .min-hours .nw{white-space:nowrap}
+.theme-madre .min-hours a{margin-right:8px}
+@media (max-width:600px){.theme-madre .min-hours{font-size:14px}}
+.theme-madre #hours.min-hours{border:0}
+.theme-madre .mission-band{background:var(--m-dark)!important;color:#fff}
+.theme-madre :is(.mission-text,.mission-hero blockquote p){color:#fff}
+.theme-madre .values>div{border-color:var(--m-cyan)}
