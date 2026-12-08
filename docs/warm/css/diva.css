@@ -1,4 +1,4 @@
-/* Bright orange & deep teal (started as Diva Pink / Space Cadet): generated from warm.css, Dec 2026 */
+/* Orange-led with deep teal accents: generated from warm.css, Dec 2026 */
 /* ==========================================================
    WARM THEME: a balance between the white site and the
    colour-block copy. White pages, bold red / orange / yellow
@@ -6,13 +6,13 @@
    Loaded only when built with THEME=warm.
    ========================================================== */
 .theme-diva{
-  --w-red:#0F6E73;      /* white text passes AA */
-  --w-orange:#FF6A13;   /* dark text only */
-  --w-amber:#FF6A13;    /* dark text only */
-  --w-pale:#FFF0E6;     /* soft yellow tint */
-  --w-ink:#0F6E73;      /* near-black text on yellow/orange */
+  --w-red:#FF6A13;      /* white text passes AA */
+  --w-orange:#0F6E73;   /* dark text only */
+  --w-amber:#0F6E73;    /* dark text only */
+  --w-pale:#E6F3F3;     /* soft yellow tint */
+  --w-ink:#FF6A13;      /* near-black text on yellow/orange */
   --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
-  --orange:var(--w-red);--btn:var(--w-red);--orange-deep:#0A5458;--orange-hi:#17898E;--orange-tint:var(--w-pale);--ink:var(--w-red);--ink-2:#17898E;
+  --orange:var(--w-red);--btn:var(--w-red);--orange-deep:#D9530A;--orange-hi:#FF8A3D;--orange-tint:var(--w-pale);--ink:var(--w-red);--ink-2:#FF8A3D;
   --text:var(--w-ink);
 }
 .theme-diva ::selection{background:var(--w-amber);color:var(--w-ink)}
@@ -144,7 +144,7 @@
 }
 .theme-diva .vg-head h2{color:var(--w-red)}
 /* section headings: brighter red, Eat Drink Groove in black */
-.theme-diva{--w-bright:#FF6A13}
+.theme-diva{--w-bright:#0F6E73}
 .theme-diva .section h2,.theme-diva .section-head h2,.theme-diva .vg-head h2,.theme-diva .section h2 :is(.accent,.mustard){color:var(--w-bright)}
 .theme-diva .section h2.h-black,.theme-diva .section h2.h-black *{color:var(--w-ink)!important}
 
@@ -163,7 +163,7 @@
 .theme-diva .mission-text,.theme-diva .mission-hero blockquote p{font-size:clamp(24px,3vw,46px);line-height:1.1}
 .mw-m,.mw-l,.mw-xl{font-size:1em!important;line-height:inherit!important}
 
-.theme-diva .site-footer::before{background:linear-gradient(90deg,#FF6A13 0 50%,#0F6E73 50%)}
-.theme-diva .marquee{background:#FF6A13;color:#fff}.theme-diva .marquee *{color:#fff}
+.theme-diva .site-footer::before{background:linear-gradient(90deg,#0F6E73 0 50%,#FF6A13 50%)}
+.theme-diva .marquee{background:#0F6E73;color:#fff}.theme-diva .marquee *{color:#fff}
 .theme-diva .btn,.theme-diva a.btn{color:#fff!important}
 .theme-diva .announce,.theme-diva .announce a{color:#fff!important}
