@@ -51,8 +51,8 @@ ALIAS = {"wings": "duck", "mushrooms": "ramen", "rum": "bloody-bar", "cocktail":
 # Photos Jamie asked to drop (Dec 2026). Anywhere they were used now shows the stand-in instead.
 DROPPED = {"wonky": "stirred", "noodles": "g-trio", "ramen": "mushtoast", "ramen-side": "mushtoast", "ramen-top": "g-soup",
            "hispi": "cauli", "brulee": "g-toffee", "bloody": "bloody-bar", "smoothie": "g-sentia"}
-ALL_PHOTOS = ["duck", "tickle", "mushtoast", "cauli", "potatoes", "bloody-bar", "frenchtoast", "kimchi", "stirred", "tofuburger",
-              "g-trio", "g-negroni", "bar-room", "sage-negroni", "g-burger", "g-salad", "g-umbrellas", "g-toffee"]
+ALL_PHOTOS = ["tickle", "mushtoast", "cauli", "frenchtoast", "kimchi", "stirred", "tofuburger", "g-trio", "g-negroni",
+              "bar-room", "sage-negroni", "g-burger", "g-salad", "g-umbrellas", "g-toffee", "g-lounge"]
 
 
 def resolve(key):
@@ -276,8 +276,8 @@ def write(path, tpl, **ctx):
 
 
 SECOND = {"wonky": "bloody", "bloody-bar": "tickle", "potatoes": "kimchi", "kimchi": "noodles", "tickle": "wonky", "brulee": "smoothie", "duck": "potatoes", "noodles": "ramen", "ramen": "brulee", "bloody": "potatoes", "smoothie": "duck"}
-PHOTOS_8 = ["g-trio", "potatoes", "bloody-bar", "g-negroni", "g-toffee", "tickle", "mushtoast", "bar-room"]
-PHOTOS_6 = ["duck", "kimchi", "bloody-bar", "g-burger", "tickle", "potatoes"]
+PHOTOS_8 = ["g-trio", "g-salad", "sage-negroni", "g-negroni", "g-toffee", "tickle", "mushtoast", "bar-room"]
+PHOTOS_6 = ["g-lounge", "kimchi", "g-umbrellas", "g-burger", "tickle", "cauli"]
 
 
 def page(path, h1, title, description, body, section=None, lead=None, ctas=None, extra_ld=None, hero_img=None, strip=None, hero_img2=None):
