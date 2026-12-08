@@ -208,7 +208,7 @@ env.globals["chat_data"] = chat_data
 env.globals["ls_config"] = {"ga4": site["analytics"].get("ga4_id", ""), "pixel": site["analytics"].get("meta_pixel_id", "")}
 env.filters["money"] = money
 env.globals["theme"] = os.environ.get("THEME", "")
-MISSION = "We're here to show people that we don't need to abuse animals to make food and drinks that are <span class=\"f-word\">fucking</span> delicious, whilst leaving as light an environmental footprint as possible and fighting social injustices."
+MISSION = "We're here to normalise veganism, showing how it's possible to have a blooming delicious meal or cocktail and a fantastic night out without harming animals or the planet. If something is just <span class=\"f-word\">fucking</span> delicious, then nothing is missed."
 env.globals["MISSION"] = MISSION
 VENUE = ["v-bunker", "v-gig", "v-bar", "v-lounge", "v-backbar", "v-dance", "v-spread"]
 def venue_gallery(keys=VENUE, title="The space", intro="Three exposed-brick Victorian railway arches: a candlelit restaurant, a cocktail bar, a lounge full of plants and old sofas, and The Bunker for gigs, parties and raves."):
@@ -431,7 +431,7 @@ mission_body = f"""<section class="mission-hero"><p class="eyebrow">[ Our missio
 <section id="suppliers" class="sup-head"><h2>Our suppliers</h2></section>
 {suppliers}"""
 page("/mission/", "Mission & Suppliers", "Our Mission & Suppliers | Love Shack, Vegan Restaurant E2",
-     "Love Shack's mission: showing that food and drink can be delicious without harming animals, with as light an environmental footprint as possible, while fighting social injustice. Plus the small, local suppliers we work with.",
+     "Love Shack's mission: normalising veganism with delicious food, cocktails and great nights out that don't harm animals or the planet. Plus the small, local suppliers we work with.",
      mission_body, section="about", lead="Why we do what we do, and who we do it with.")
 # old suppliers address forwards to the shared page
 sup_redirect = '<p>Our suppliers now share a page with our mission. <a href="/mission/#suppliers">Take me there</a>.</p><script>location.replace(document.querySelector(\'a[href$="/mission/#suppliers"]\').href);</script>'
