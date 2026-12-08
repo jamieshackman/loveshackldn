@@ -916,3 +916,8 @@ hr.sec-break{margin:0 auto}
 .ph-video.ph-fill video{object-fit:cover!important;object-position:center 62%}
 .ph-video.ph-fill::before{display:none}
 .vg-video video{width:100%;height:100%;object-fit:cover;display:block}
+/* Mushroom Mondays: two big photos side by side */
+.mm-photos{flex:1 1 560px;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
+.mm-photos .ph{height:clamp(260px,28vw,440px);aspect-ratio:auto}
+.mm-photos .ph img{width:100%;height:100%;object-fit:cover;transform:none!important}
+@media (max-width:700px){.mm-photos{flex-basis:100%}.mm-photos .ph{height:52vw}}
