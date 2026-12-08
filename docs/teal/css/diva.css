@@ -1,0 +1,172 @@
+/* Pink Red #F5054F: generated from warm.css, Dec 2026 */
+/* ==========================================================
+   WARM THEME: a balance between the white site and the
+   colour-block copy. White pages, bold red / orange / yellow
+   blocks, serif accents, minimal homepage. No blue.
+   Loaded only when built with THEME=warm.
+   ========================================================== */
+.theme-diva{
+  --w-red:#F5054F;      /* white text passes AA */
+  --w-orange:#C70040;   /* dark text only */
+  --w-amber:#C70040;    /* dark text only */
+  --w-pale:#FFE8EE;     /* soft yellow tint */
+  --w-ink:#F5054F;      /* near-black text on yellow/orange */
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --orange:var(--w-red);--btn:var(--w-red);--orange-deep:#D60445;--orange-hi:#FF4A7E;--orange-tint:var(--w-pale);--ink:var(--w-red);--ink-2:#FF4A7E;
+  --text:var(--w-ink);
+}
+.theme-diva ::selection{background:var(--w-amber);color:var(--w-ink)}
+
+/* header + hero frame in red, with the warm stripe */
+.theme-diva .site-header{background:var(--w-red)!important;border-bottom:0!important}
+.theme-diva .site-footer::before{content:"";display:block;height:8px;width:100%;background:linear-gradient(90deg,var(--w-red) 0 33.4%,var(--w-orange) 33.4% 66.7%,var(--w-amber) 66.7% 100%)}
+.theme-diva .site-header .nav a.btn{background:var(--w-amber)!important;color:var(--w-ink)!important;border-color:var(--w-amber)!important}
+.theme-diva .site-header .nav a.btn:hover{background:#fff!important;color:var(--w-red)!important;border-color:#fff!important}
+.theme-diva .nav a[aria-current=page],.theme-diva .nav a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--w-amber);text-decoration-thickness:3px;text-underline-offset:8px}
+.theme-diva .vhero{--fr:6px;background:#fff;padding-top:var(--fr)}
+.theme-diva .vhero video,.theme-diva .vhero .poster{top:var(--fr);height:calc(100% - 2*var(--fr))}
+.theme-diva .vhero::after{inset:var(--fr)}
+@media (min-width:701px){.theme-diva .vhero{--fr:8px}}
+.theme-diva .vhero .btn-pink{background:var(--w-amber)!important;color:var(--w-ink)!important;border-color:var(--w-amber)!important}
+.theme-diva .vhero .btn-pink:hover{background:#fff!important;color:var(--w-red)!important}
+.theme-diva .announce{background:var(--w-amber)!important;color:var(--w-ink)!important}
+.theme-diva .announce *{color:var(--w-ink)!important}
+.theme-diva .head-book,.theme-diva .mbar .mbar-book{background:var(--w-amber)!important;color:var(--w-ink)!important}
+
+/* type: Archivo, heavy and wide for headings, plain for text */
+.theme-diva{--display:'Archivo','Arial Black',Impact,sans-serif;--body:'Archivo',system-ui,sans-serif;--serif:var(--body)}
+.theme-diva body,.theme-diva{font-family:var(--body)}
+.theme-diva :is(h1,h2,.display,.giant){font-family:var(--display);font-weight:900;font-stretch:118%;letter-spacing:-.025em;line-height:.92;text-transform:uppercase}
+.theme-diva :is(h3,.groove){font-family:var(--display);font-weight:800;font-stretch:105%;letter-spacing:-.01em}
+.theme-diva h1{font-size:clamp(40px,7.2vw,112px)}
+.theme-diva .section h2,.theme-diva .section-head h2{font-size:clamp(34px,5vw,76px)}
+.theme-diva .eyebrow{font:800 13px/1.3 var(--body);font-stretch:110%;letter-spacing:.16em;text-transform:uppercase}
+.theme-diva :is(.nav a,.btn,.menu-bar a,.chip,.badge,.menu-tabs a){font-family:var(--body);font-weight:800;font-stretch:110%;letter-spacing:.08em}
+.theme-diva :is(.page-hero p,.page-hero .copy p,.vhero .lead,.section-head p){font-size:clamp(18px,1.6vw,22px);line-height:1.4;letter-spacing:0}
+.theme-diva .item h3{font-weight:800;font-stretch:105%;letter-spacing:0;text-transform:uppercase}
+.theme-diva .item .body > p{color:#4A4643}
+.theme-diva .vhero h1{letter-spacing:-.02em}
+.theme-diva .foot-word{font-family:var(--display);font-weight:900;font-stretch:125%;letter-spacing:-.04em}
+
+/* bands */
+.theme-diva .section.bg-ink,.theme-diva .bg-ink{background:var(--w-red)!important;color:#fff!important}
+.theme-diva .bg-ink :is(h1,h2,h3,p,a,span,.display,.accent,.mustard,.eyebrow,li,dd,dt){color:#fff!important}
+.theme-diva .bg-ink .btn{background:var(--w-amber)!important;color:var(--w-ink)!important;border-color:var(--w-amber)!important}
+.theme-diva .section.bg-tint,.theme-diva .bg-tint{background:var(--w-pale)!important;color:var(--w-ink)!important}
+.theme-diva .section.bg-orange,.theme-diva .panel.bg-orange,.theme-diva .bg-orange{background:var(--w-amber)!important;color:var(--w-ink)!important}
+.theme-diva .bg-orange :is(h1,h2,h3,p,a,span,.display,.accent,.eyebrow,li,b,strong){color:var(--w-ink)!important}
+.theme-diva .bg-orange .btn{background:var(--w-red)!important;color:#fff!important;border-color:var(--w-red)!important}
+.theme-diva .marquee{background:var(--w-amber)!important;color:var(--w-ink)!important}
+
+/* menus: signature section boxed on pale yellow */
+.theme-diva .menu-section.featured{background:var(--w-pale);border-color:var(--w-red)!important;outline-color:var(--w-red)!important}
+.theme-diva .menu-tabs a[aria-current=page],.theme-diva .chip[aria-pressed=true]{background:var(--w-red)!important;color:#fff!important;border-color:var(--w-red)!important}
+
+/* footer: red with the stripe on top */
+.theme-diva .site-footer{background:var(--w-red)!important;position:relative}
+.theme-diva .site-footer .btn{background:var(--w-amber)!important;color:var(--w-ink)!important;border-color:var(--w-amber)!important}
+.theme-diva .chat-fab{background:var(--w-red)!important;color:#fff!important}
+
+/* ---------- minimal homepage ---------- */
+.theme-diva .min-hours{text-align:center;padding:clamp(36px,5vw,64px) 24px;font-size:16px;line-height:1.5;border:0!important;background:#fff}
+.theme-diva .min-hours p{margin:4px 0;letter-spacing:.04em}
+.theme-diva .min-hours .eyebrow{color:var(--w-red);margin:0 0 6px}
+.theme-diva .min-hours a{text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-right:8px;color:var(--w-red)}
+.theme-diva .min-hours a:hover{text-decoration:underline;text-decoration-color:var(--w-amber);text-decoration-thickness:3px;text-underline-offset:6px}
+.theme-diva .min-hours .nw{white-space:nowrap}
+.theme-diva .sblock{display:grid;grid-template-columns:1fr 1fr;height:clamp(380px,52vh,520px)}
+.theme-diva .sblock.flip .sb-copy{order:2}
+.theme-diva .sb-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(32px,4vw,64px) clamp(24px,5vw,80px)}
+.theme-diva .sb-copy h2{font-size:clamp(32px,3.8vw,60px);letter-spacing:-.02em;margin:0 0 16px;color:inherit}
+.theme-diva .sb-copy p{font:500 clamp(18px,1.5vw,21px)/1.45 var(--body);max-width:32ch;margin:0 0 24px}
+.theme-diva .sb-photo{padding:clamp(16px,2vw,28px);display:flex;min-height:0}
+.theme-diva .sb-photo img{width:100%;height:100%;object-fit:cover;min-height:0}
+/* colourways: red / yellow / white, photos framed in the next warm colour */
+.theme-diva .sblock.c1 .sb-copy{background:var(--w-red);color:#fff}
+.theme-diva .sblock.c1 .sb-photo{background:var(--w-amber)}
+.theme-diva .sblock.c1 .btn{background:var(--w-amber)!important;color:var(--w-ink)!important;border-color:var(--w-amber)!important}
+.theme-diva .sblock.c2 .sb-copy{background:var(--w-amber);color:var(--w-ink)}
+.theme-diva .sblock.c2 .sb-photo{background:var(--w-orange)}
+.theme-diva .sblock.c3 .sb-copy{background:#fff;color:var(--w-ink)}
+.theme-diva .sblock.c3 .sb-copy h2{color:var(--w-red)}
+.theme-diva .sblock.c3 .sb-photo{background:var(--w-red)}
+.theme-diva .sblock:is(.c2,.c3) .btn{background:var(--w-red)!important;color:#fff!important;border-color:var(--w-red)!important}
+.theme-diva .sblock .btn:hover{background:var(--w-ink)!important;color:#fff!important;border-color:var(--w-ink)!important}
+@media (max-width:800px){
+  .theme-diva .sblock{grid-template-columns:1fr;height:auto}
+  .theme-diva .sblock.flip .sb-copy{order:0}
+  .theme-diva .sb-photo{padding:16px}
+  .theme-diva .sb-photo img{height:auto;aspect-ratio:4/3}
+  .theme-diva .min-hours{font-size:14px}
+}
+.theme-diva .vhero h1{font-size:clamp(34px,5.6vw,88px);max-width:16ch;margin-left:auto;margin-right:auto}
+
+/* hours: a slim, quiet strip */
+.theme-diva .min-hours{padding:18px 24px!important;font-size:13px!important;line-height:1.7;color:#5A5551;background:#fff;border-bottom:1px solid #eee!important}
+.theme-diva .min-hours p{margin:0;letter-spacing:.02em}
+.theme-diva .min-hours b{font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--w-ink);margin-right:6px}
+.theme-diva .min-hours a{font-weight:600;text-transform:none;letter-spacing:0;color:#5A5551;margin-right:2px;text-decoration:underline;text-decoration-color:rgba(0,0,0,.2);text-underline-offset:3px}
+@media (max-width:600px){.theme-diva .min-hours{font-size:12px!important}}
+.theme-diva .getting-here .map{border-color:var(--w-red)}
+
+/* ---------- meet-in-the-middle: mostly white, colour used sparingly ---------- */
+.theme-diva .section.bg-ink,.theme-diva .bg-ink{background:#fff!important;color:var(--w-ink)!important;border-top:1px solid #eee}
+.theme-diva .bg-ink :is(p,li,dd,dt,span,a:not(.btn)){color:var(--w-ink)!important}
+.theme-diva .bg-ink :is(h2,h3,.accent,.mustard,.display){color:var(--w-red)!important}
+.theme-diva .bg-ink .btn{background:var(--w-red)!important;color:#fff!important;border-color:var(--w-red)!important}
+.theme-diva .bg-ink .eyebrow{color:var(--w-red)!important}
+.theme-diva #hours .hours h3{border-color:var(--w-red)}
+.theme-diva .marquee{background:#fff!important;color:var(--w-red)!important;border-top:1px solid #eee;border-bottom:1px solid #eee}
+.theme-diva .section h2 .accent,.theme-diva .section h2 .mustard{color:var(--w-red)}
+.theme-diva .mission-band{border-top:1px solid #eee;border-bottom:1px solid #eee}
+.theme-diva :is(.mission-text,.mission-hero blockquote p){font-family:var(--display);font-weight:900;font-stretch:112%;letter-spacing:-.02em;color:var(--w-red)}
+.theme-diva .mission-band .eyebrow,.theme-diva .mission-hero .eyebrow{color:var(--w-ink)}
+.theme-diva .values>div{border-color:var(--w-amber)}
+/* Fungi & Pickles tiles: wide font needs a smaller size */
+.theme-diva .fp-copy h2{font-size:clamp(44px,6vw,96px);line-height:.9;font-stretch:112%;letter-spacing:-.03em}
+/* mission: wider, fewer lines */
+.theme-diva .mission-band .wrap{max-width:1320px}
+.theme-diva .mission-text{max-width:none;font-size:clamp(20px,2.3vw,34px);line-height:1.15}
+.theme-diva .mission-hero blockquote p{max-width:44ch;font-size:clamp(22px,2.8vw,42px)}
+.theme-diva .mission-text{font-size:clamp(24px,2.8vw,42px)}
+.theme-diva .mission-hero blockquote p{font-size:clamp(26px,3.3vw,50px)}
+.theme-diva .f-word{color:var(--w-ink)}
+@media (min-width:1181px){.theme-diva .nav-l,.theme-diva .nav-r{gap:clamp(14px,1.6vw,28px)}.theme-diva .nav a{font-size:13px;letter-spacing:.08em}}
+/* header nav fit with Climate Count added */
+@media (min-width:1181px){
+  .theme-diva .nav a{font-size:12px;letter-spacing:.07em}
+  .theme-diva .nav-l{padding-right:26px}
+  .theme-diva .nav-r{padding-left:26px}
+  .theme-diva .nav a.btn{padding:12px 18px}
+}
+@media (min-width:1181px) and (max-width:1380px){
+  .theme-diva .nav-r a[href$="/gift-vouchers/"]{display:none}
+}
+.theme-diva .vg-head h2{color:var(--w-red)}
+/* section headings: brighter red, Eat Drink Groove in black */
+.theme-diva{--w-bright:#C70040}
+.theme-diva .section h2,.theme-diva .section-head h2,.theme-diva .vg-head h2,.theme-diva .section h2 :is(.accent,.mustard){color:var(--w-bright)}
+.theme-diva .section h2.h-black,.theme-diva .section h2.h-black *{color:var(--w-ink)!important}
+
+/* menu cards: short names, sized to fit the column */
+.theme-diva .card-link .cap{font-size:clamp(26px,3.2vw,48px);line-height:.95;overflow-wrap:anywhere;margin-top:16px}
+
+/* mission statement: all orange, key phrases bigger (Dec 2026) */
+.theme-diva .mission-text,.theme-diva .mission-hero blockquote p,.theme-diva .mission-text *,.theme-diva .mission-hero blockquote p *,.theme-diva .f-word{color:var(--w-orange)!important}
+.theme-diva .mission-text,.theme-diva .mission-hero blockquote p{font-size:clamp(20px,2vw,30px);line-height:1.15}
+.mw-m{font-size:1.35em}
+.mw-l{font-size:1.7em}
+.mw-xl{font-size:2.3em;line-height:.95}
+@media (max-width:700px){.mw-xl{font-size:1.8em}.mw-l{font-size:1.4em}}
+
+/* mission statement: one size throughout (Dec 2026) */
+.theme-diva .mission-text,.theme-diva .mission-hero blockquote p{font-size:clamp(24px,3vw,46px);line-height:1.1}
+.mw-m,.mw-l,.mw-xl{font-size:1em!important;line-height:inherit!important}
+
+.theme-diva .site-footer::before{background:linear-gradient(90deg,#C70040 0 50%,#F5054F 50%)}
+.theme-diva .marquee{background:#C70040;color:#fff}.theme-diva .marquee *{color:#fff}
+.theme-diva .btn,.theme-diva a.btn{color:#fff!important}
+.theme-diva .announce,.theme-diva .announce a{color:#fff!important}
+.theme-diva .vhero .btn,.theme-diva .vhero a.btn,.theme-diva .btn-ink,.theme-diva .hero-ctas .btn:first-child{color:#fff!important}
+.theme-diva{--w-ink:#2B1B1B}
+.theme-diva h2.h-black,.theme-diva h2.h-black *{color:#2B1B1B!important}
