@@ -1,4 +1,4 @@
-/* Diva Pink (Pantone 16-1650 TN) & Space Cadet: generated from warm.css (Dec 2026). Hex values are screen approximations. */
+/* Hot coral & deep teal (started as Diva Pink / Space Cadet): generated from warm.css, Dec 2026 */
 /* ==========================================================
    WARM THEME: a balance between the white site and the
    colour-block copy. White pages, bold red / orange / yellow
@@ -6,13 +6,13 @@
    Loaded only when built with THEME=warm.
    ========================================================== */
 .theme-diva{
-  --w-red:#1D2951;      /* white text passes AA */
-  --w-orange:#FF4F7B;   /* dark text only */
-  --w-amber:#FF4F7B;    /* dark text only */
-  --w-pale:#FFE9EE;     /* soft yellow tint */
-  --w-ink:#1D2951;      /* near-black text on yellow/orange */
+  --w-red:#0F6E73;      /* white text passes AA */
+  --w-orange:#FF5E5B;   /* dark text only */
+  --w-amber:#FF5E5B;    /* dark text only */
+  --w-pale:#FFECE9;     /* soft yellow tint */
+  --w-ink:#0F6E73;      /* near-black text on yellow/orange */
   --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
-  --orange:var(--w-red);--btn:var(--w-red);--orange-deep:#141D3B;--orange-hi:#2E3E72;--orange-tint:var(--w-pale);--ink:var(--w-red);--ink-2:#2E3E72;
+  --orange:var(--w-red);--btn:var(--w-red);--orange-deep:#0A5458;--orange-hi:#17898E;--orange-tint:var(--w-pale);--ink:var(--w-red);--ink-2:#17898E;
   --text:var(--w-ink);
 }
 .theme-diva ::selection{background:var(--w-amber);color:var(--w-ink)}
@@ -144,7 +144,7 @@
 }
 .theme-diva .vg-head h2{color:var(--w-red)}
 /* section headings: brighter red, Eat Drink Groove in black */
-.theme-diva{--w-bright:#FF4F7B}
+.theme-diva{--w-bright:#FF5E5B}
 .theme-diva .section h2,.theme-diva .section-head h2,.theme-diva .vg-head h2,.theme-diva .section h2 :is(.accent,.mustard){color:var(--w-bright)}
 .theme-diva .section h2.h-black,.theme-diva .section h2.h-black *{color:var(--w-ink)!important}
 
@@ -163,7 +163,7 @@
 .theme-diva .mission-text,.theme-diva .mission-hero blockquote p{font-size:clamp(24px,3vw,46px);line-height:1.1}
 .mw-m,.mw-l,.mw-xl{font-size:1em!important;line-height:inherit!important}
 
-.theme-diva .site-footer::before{background:linear-gradient(90deg,#FF4F7B 0 50%,#1D2951 50%)}
-.theme-diva .marquee{background:#FF4F7B;color:#fff}.theme-diva .marquee *{color:#fff}
+.theme-diva .site-footer::before{background:linear-gradient(90deg,#FF5E5B 0 50%,#0F6E73 50%)}
+.theme-diva .marquee{background:#FF5E5B;color:#fff}.theme-diva .marquee *{color:#fff}
 .theme-diva .btn,.theme-diva a.btn{color:#fff!important}
 .theme-diva .announce,.theme-diva .announce a{color:#fff!important}
