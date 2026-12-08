@@ -182,5 +182,5 @@
 .theme-diva .marquee *{color:#2B1B1B!important}
 .theme-diva .site-footer a:hover{color:var(--diva-blue)!important}
 /* header Book button: white box, pink text */
-.theme-diva .head-book,.theme-diva .nav a.btn.head-book{background:#fff!important;color:#F5054F!important;border-color:#fff!important}
-.theme-diva .head-book:hover{background:#FFE8EE!important;color:#F5054F!important}
+.theme-diva .head-book,.theme-diva a.btn.head-book,.theme-diva .site-header a.btn.head-book{background:#fff!important;color:#F5054F!important;border-color:#fff!important}
+.theme-diva a.btn.head-book:hover{background:#FFE8EE!important;color:#F5054F!important}
