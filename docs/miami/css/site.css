@@ -890,3 +890,4 @@ main{overflow-x:clip}
 
 /* Mushroom Mondays: bigger "OFF" under the 25% (Dec 2026) */
 .sticker small{font-size:clamp(28px,2.8vw,44px)!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.06em!important;line-height:1!important;margin-top:6px;font-family:var(--display),sans-serif!important}
+.fp-band .big + span{display:block;font:900 clamp(32px,3.4vw,56px)/1 var(--display),sans-serif!important;text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
