@@ -208,7 +208,10 @@ env.globals["chat_data"] = chat_data
 env.globals["ls_config"] = {"ga4": site["analytics"].get("ga4_id", ""), "pixel": site["analytics"].get("meta_pixel_id", "")}
 env.filters["money"] = money
 env.globals["theme"] = os.environ.get("THEME", "")
-MISSION = "We're here to normalise veganism, showing how it's possible to have a blooming delicious meal or cocktail and a fantastic night out without harming animals or the planet. If something is just <span class=\"f-word\">fucking</span> delicious, then nothing is missed."
+MISSION = ("We're here to <span class=\"mw-xl\">normalise veganism</span>, showing how it's possible to have a "
+           "<span class=\"mw-l\">blooming delicious</span> meal or cocktail and a <span class=\"mw-l\">fantastic night out</span> "
+           "without harming <span class=\"mw-m\">animals</span> or the <span class=\"mw-m\">planet</span>. If something is just "
+           "<span class=\"mw-xl f-word\">fucking delicious</span>, then <span class=\"mw-l\">nothing is missed</span>.")
 env.globals["MISSION"] = MISSION
 VENUE = ["v-bunker", "v-gig", "v-bar", "v-lounge", "v-backbar", "v-dance", "v-spread"]
 def venue_gallery(keys=VENUE, title="The space", intro="Three exposed-brick Victorian railway arches: a candlelit restaurant, a cocktail bar, a lounge full of plants and old sofas, and The Bunker for gigs, parties and raves."):

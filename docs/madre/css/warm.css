@@ -149,3 +149,11 @@
 
 /* menu cards: short names, sized to fit the column */
 .theme-warm .card-link .cap{font-size:clamp(26px,3.2vw,48px);line-height:.95;overflow-wrap:anywhere;margin-top:16px}
+
+/* mission statement: all orange, key phrases bigger (Dec 2026) */
+.theme-warm .mission-text,.theme-warm .mission-hero blockquote p,.theme-warm .mission-text *,.theme-warm .mission-hero blockquote p *,.theme-warm .f-word{color:var(--w-orange)!important}
+.theme-warm .mission-text,.theme-warm .mission-hero blockquote p{font-size:clamp(20px,2vw,30px);line-height:1.15}
+.mw-m{font-size:1.35em}
+.mw-l{font-size:1.7em}
+.mw-xl{font-size:2.3em;line-height:.95}
+@media (max-width:700px){.mw-xl{font-size:1.8em}.mw-l{font-size:1.4em}}
