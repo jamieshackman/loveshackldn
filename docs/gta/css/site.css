@@ -913,3 +913,5 @@ hr.sec-break{margin:0 auto}
 .ph-video video{position:relative;z-index:1;object-fit:contain!important;height:100%!important}
 .panel .ph.ph-video{height:420px}
 @media (max-width:700px){.panel .ph.ph-video{height:520px}}
+.ph-video.ph-fill video{object-fit:cover!important;object-position:center 62%}
+.ph-video.ph-fill::before{display:none}
