@@ -1,0 +1,60 @@
+# Love Shack
+
+> Love Shack is a 100% vegan restaurant, cocktail bar and events space in three Victorian railway arches in Cambridge Heath, East London, cooking fun stuff with functional mushrooms.
+
+Key facts:
+- Address: Arch 298–299, Cambridge Heath Road, London E2 9HA, UK (Cambridge Heath, between Bethnal Green and Hackney)
+- 100% vegan. Dog friendly. Non-vegan food is not allowed on site.
+- Venue hours: Monday 18:00–22:30; Tuesday 18:00–22:30; Wednesday 12:00–23:00; Thursday 12:00–00:00; Friday 12:00–03:00; Saturday 11:00–02:30; Sunday 11:00–22:00
+- Food service: Weekday lunch Wed–Fri 12:00–15:00; Weekend brunch Sat–Sun 11:00–15:00; Dinner Mon–Fri 18:00–21:00; Dinner Sat–Sun 17:00–21:45
+- Mushroom Mondays: 25% off mushroom dishes on Monday nights, bookings only.
+- Book a table: https://www.opentable.co.uk/booking/restref/availability?rid=249474&restref=249474&lang=en-GB&partysize=2&ot_source=Restaurant%20website
+- Events and tickets: https://events.loveshackldn.com/whats-on · Private hire: https://events.loveshackldn.com
+- Contact: hi@loveshackldn.com, 07717 756709. Events: events@loveshackldn.com
+- Rated 4.7 on Google from 1,391 reviews (as of 2026-12-02).
+- Groups of 15+ need a food pre-order. Cakes brought in must be vegan. No American Express. 12.5% discretionary service charge, 100% to staff.
+
+## Pages
+- [Home](https://www.loveshackldn.com/)
+- [All menus](https://www.loveshackldn.com/menu/)
+- [Evening Menu](https://www.loveshackldn.com/menu/evening/): Our vegan dinner menu: oyster mushroom wings, tofu karaage, Lion's Mane steak, burgers, sharers and desserts. Served every night in Cambridge Heath, E2.
+- [Weekend Brunch Menu](https://www.loveshackldn.com/menu/brunch/): Vegan brunch in East London every Saturday and Sunday, 11:00–15:00: full English, mushrooms on toast, French toast, eggs benedict and a kids' menu.
+- [Weekday Lunch Menu](https://www.loveshackldn.com/menu/lunch/): Vegan weekday lunch in Cambridge Heath: Sri Lankan and South Indian dishes including dhal, weekly curry, chaat and pol roti. Meal deal 9.5.
+- [Drinks Menu](https://www.loveshackldn.com/menu/drinks/): Love Shack's cocktail and drinks menu: signature cocktails, pickle backs, negronis, hot-tails, organic wine, craft beer, mushroom lattes and alcohol-free drinks.
+- [About and mission](https://www.loveshackldn.com/about/)
+- [Climate Count / food impact](https://www.loveshackldn.com/impact/)
+- [Mission & suppliers](https://www.loveshackldn.com/mission/)
+- [Book a table](https://www.loveshackldn.com/book/)
+- [Christmas parties](https://www.loveshackldn.com/christmas/): sharing feasts from £30pp, The Bunker (150) or whole venue (250).
+- [Dogs welcome](https://www.loveshackldn.com/dogs/): 10% off when you bring your dog.
+- [Self Love Shack](https://www.loveshackldn.com/self-love-shack/): treatment room inside Love Shack, run by Scratch Emporium; book online, one guest at a time, by appointment only, over-18s.
+- [Allergen guide & PDF menus](https://www.loveshackldn.com/allergens/)
+- [Jobs](https://www.loveshackldn.com/jobs/)
+- [Fungi & Pickles](https://www.loveshackldn.com/fungi-and-pickles/): every mushroom and pickle dish and drink on the menu, pickle backs (bourbon with a homemade Pickle Juice No.4 chaser), Mushroom Mondays (25% off mushroom dishes).
+- [Venue hire](https://www.loveshackldn.com/venue-hire/): The Bunker (hidden arch behind a bookshelf, own bar and sound system; 150 standing / 80 mixed / 50 theatre / 50 dining) or the whole venue (up to 250, 3 arches, garden, cocktail bar). Evening hire Mon–Thu & Sun £150, Fri–Sat £350; daytime dry hire £50/hr; kids parties £200–£400. Book at https://events.loveshackldn.com
+- [Large group bookings](https://www.loveshackldn.com/groups/)
+- [Gift vouchers](https://www.loveshackldn.com/gift-vouchers/)
+- [Blog](https://www.loveshackldn.com/blog/)
+- [FAQs](https://www.loveshackldn.com/faq/)
+- [Contact, hours and location](https://www.loveshackldn.com/contact/)
+
+## Optional
+- [Full menus as markdown](https://www.loveshackldn.com/llms-full.txt)
+- [Full menus as JSON](https://www.loveshackldn.com/menu.json)
+
+## Blog
+- [Why Non-Vegans Love Love Shack — An Honest Look at What We're Really For](https://www.loveshackldn.com/blog/why-non-vegans-love-love-shack-an-honest-look-at-what-we-re-really-for/): Let's be transparent about something: a significant proportion of Love Shack's regulars are not vegan. Some aren't even vegetarian. They're people who…
+- [The Best Dog-Friendly Restaurants in East London — A Guide for Dog Owners](https://www.loveshackldn.com/blog/the-best-dog-friendly-restaurants-in-east-london-a-guide-for-dog-owners/): Taking a dog to a restaurant in London used to mean sitting outside in the cold. Things have changed. East London — with its outdoor arch spaces,…
+- [Events, Private Hire, and Parties at Love Shack — Everything You Need to Know](https://www.loveshackldn.com/blog/events-private-hire-and-parties-at-love-shack-everything-you-need-to-know/): Love Shack isn't just a restaurant. It's three Victorian railway arches that contain a restaurant, a cocktail bar, a hidden events space behind a…
+- [The Best Vegan Date Night in London — Why Love Shack Is the Answer](https://www.loveshackldn.com/blog/the-best-vegan-date-night-in-london-why-love-shack-is-the-answer/): Finding a restaurant that both people on a date will love is harder than it sounds. Finding one where the atmosphere is genuinely special — warm,…
+- [The Best Things to Do in East London This Weekend](https://www.loveshackldn.com/blog/the-best-things-to-do-in-east-london-this-weekend/): We've been in Cambridge Heath long enough to know every corner of this part of East London. The hidden parks, the Sunday markets, the venues that don't…
+- [The Best Vegan Restaurants in East London — Our Honest Guide](https://www.loveshackldn.com/blog/the-best-vegan-restaurants-in-east-london-our-honest-guide/): We're going to do something slightly unusual for a restaurant blog: recommend other places to eat. Because we genuinely believe that a thriving vegan food…
+- [A Local's Guide to Cambridge Heath: East London's Best-Kept Secret](https://www.loveshackldn.com/blog/a-local-s-guide-to-cambridge-heath-east-london-s-best-kept-secret/): If you know Cambridge Heath, you already know it's special. If you don't — let us introduce you. Tucked between Bethnal Green to the west and Hackney to…
+- [How Many Animals Does One Vegan Meal Save? The Numbers Might Surprise You](https://www.loveshackldn.com/blog/how-many-animals-does-one-vegan-meal-save-the-numbers-might-surprise-you/): We don't think you need to be vegan to eat at Love Shack. In fact, some of our most passionate regulars aren't vegan at all — they just love extraordinary…
+- [What Is Pickling — And Why We Put It in Everything](https://www.loveshackldn.com/blog/what-is-pickling-and-why-we-put-it-in-everything/): Walk into Love Shack and there's a good chance something on your table is pickled. The cocktail menu features our legendary Tickle My Pickle — tequila,…
+- [The Complete Guide to Gourmet Mushrooms — And How to Cook Them](https://www.loveshackldn.com/blog/the-complete-guide-to-gourmet-mushrooms-and-how-to-cook-them/): At Love Shack in Cambridge Heath, we work with over a dozen varieties of mushroom every single week. Some are earthy and meaty. Some are silky and…
+- [The Magic of Functional Mushrooms (And Why We're Obsessed With Them)](https://www.loveshackldn.com/blog/the-magic-of-functional-mushrooms-and-why-we-re-obsessed-with-them/): If you've eaten at Love Shack in Cambridge Heath, you'll already know that mushrooms are at the heart of almost everything we do. From our famous…
+- [Veganuary and Beyond: Why January Is Just the Beginning](https://www.loveshackldn.com/blog/veganuary-and-beyond-why-january-is-just-the-beginning/): Every January, hundreds of thousands of people in the UK sign up for Veganuary — a month of eating entirely plant-based. Many of them walk away surprised…
+- [How can going vegan save the planet?](https://www.loveshackldn.com/blog/how-can-going-vegan-save-the-planet/): In recent years, the global discourse on climate change has intensified, prompting individuals to reevaluate their lifestyle choices in...
+- [Why go Vegan?](https://www.loveshackldn.com/blog/so-why-would-you-want-to-go-vegan/): The decision to adopt a vegan lifestyle transcends regional boundaries, reflecting a conscious choice with profound implications for...
+- [A good Kip Fit](https://www.loveshackldn.com/blog/a-good-kip-fit/): Where can I begin? Context, that’s good. My name is Kip, two years ago I moved out of my parents home to London aged 21. I had lived in...

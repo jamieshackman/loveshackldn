@@ -1,0 +1,1378 @@
+{
+ "restaurant": "Love Shack",
+ "currency": "GBP",
+ "updated": "2026-12-08",
+ "legend": {
+  "allergens": {
+   "N": "Nuts",
+   "G": "Gluten",
+   "Se": "Sesame",
+   "M": "Mustard",
+   "S": "Soy",
+   "C": "Coconut",
+   "Ce": "Celery"
+  },
+  "diet": {
+   "GF": "Gluten-free",
+   "GFO": "Gluten-free option"
+  },
+  "notes": [
+   "Please tell us about any allergies before you order.",
+   "Our cooking oil is rapeseed.",
+   "A 12.5% discretionary service charge is added to your bill. 100% of it goes directly to our team."
+  ],
+  "climate": {
+   "intro": "You've probably seen a calorie count on a menu. This is our version: a Climate Count. Each dish shows its environmental impact compared with the conventional meat version.",
+   "icons": [
+    {
+     "key": "water",
+     "label": "Water saved",
+     "text": "Beef needs around 15,400 litres of water per kg to produce. Our Lion's Mane mushrooms need under 200."
+    },
+    {
+     "key": "emissions",
+     "label": "Emissions reduced",
+     "text": "CO2, methane and nitrous oxide combined, across the whole lifecycle from farm to fork."
+    },
+    {
+     "key": "trees",
+     "label": "Trees cut down",
+     "text": "Always zero. None of our ingredients require deforestation."
+    },
+    {
+     "key": "biodiversity",
+     "label": "Biodiversity harm reduced",
+     "text": "An Oxford University study of 55,504 UK people found vegan diets cause 66% less harm to wildlife and habitats than high-meat diets."
+    },
+    {
+     "key": "animals",
+     "label": "Animals used",
+     "text": "None. Duh!"
+    }
+   ]
+  }
+ },
+ "menus": [
+  {
+   "slug": "evening",
+   "name": "Evening Menu",
+   "short": "Evening",
+   "title": "Vegan Evening Menu",
+   "description": "Our vegan dinner menu: oyster mushroom wings, tofu karaage, Lion's Mane steak, burgers, sharers and desserts. Served every night in Cambridge Heath, E2.",
+   "served": "Mon–Fri 18:00–21:00 · Sat–Sun 17:00–21:45",
+   "intro": "Sharing has always been at the heart of what we do. Our menu is a selection of dishes we've discovered on our adventures, fallen in love with and wanted to share. We recommend 2–3 smaller dishes per person if you're not having a main.",
+   "photo": "f623b9_1856cf01a1a44c5cb8d85dd8cc692e29~mv2.jpg",
+   "photo_alt": "Tofu karaage with smacked cucumber, red chilli and chilli sesame sauce",
+   "sections": [
+    {
+     "name": "Smaller Stuff & Sharers",
+     "items": [
+      {
+       "n": "Bread & Butter",
+       "p": "4.5",
+       "d": "Warm crusty sourdough roll with whipped butter and shiitake-infused extra virgin olive oil."
+      },
+      {
+       "n": "Pan Con Tomate",
+       "p": "7",
+       "a": [
+        "G"
+       ],
+       "d": "A classic Catalan dish we fell in love with. Beautifully ripe tomatoes grated with top-notch olive oil and a splash of sherry vinegar.",
+       "cc": [
+        "-90%",
+        "-92%",
+        "0",
+        "-60%",
+        "None"
+       ]
+      },
+      {
+       "n": "No Sin Duck Pancakes",
+       "p": "13",
+       "diet": [
+        "GFO"
+       ],
+       "a": [
+        "S",
+        "Se"
+       ],
+       "d": "Our take on shredded duck, made with shredded oyster mushrooms instead, coated in a rich hoisin sauce. Served with 6 pancakes, julienned cucumber, spring onions and carrots.",
+       "cc": [
+        "-97%",
+        "-85%",
+        "0",
+        "-65%",
+        "No ducks"
+       ],
+       "img": "duck"
+      },
+      {
+       "n": "Crispy Oyster Mushroom Wings",
+       "p": "13",
+       "diet": [
+        "GF"
+       ],
+       "tag": "Fan fave",
+       "d": "Our legendary oyster mushroom wings in two styles: Honey Mustard with spring onion and pickled red onions (S, M), or Buffalo sauce with Ranch.",
+       "cc": [
+        "-97%",
+        "-85%",
+        "0",
+        "-60%",
+        "No chickens"
+       ]
+      },
+      {
+       "n": "Pani Puri",
+       "p": "7.5",
+       "a": [
+        "G",
+        "S"
+       ],
+       "d": "An Indian street food classic. Three crispy puri shells filled with chaat salad, topped with mango yoghurt, tamarind yoghurt, pani water, pomegranate seeds, coriander and pickled red onion. Add extra for 2.5.",
+       "cc": [
+        "-82%",
+        "-98%",
+        "0",
+        "-65%",
+        "None"
+       ]
+      },
+      {
+       "n": "King Oyster Mushroom & Shiitake Caesar Salad",
+       "p": "11",
+       "pt": "11 / Large 18",
+       "diet": [
+        "GFO"
+       ],
+       "a": [
+        "G",
+        "S",
+        "M"
+       ],
+       "d": "Crispy king oyster mushroom chick'n on romaine with crispy capers and sourdough croutons in a creamy Caesar dressing, with shiitake bacon and parmesan. Add tofu 3.5.",
+       "cc": [
+        "-97%",
+        "-85%",
+        "0",
+        "-60%",
+        "No chickens"
+       ]
+      },
+      {
+       "n": "Papas Arrugadas (Canarian Potatoes)",
+       "p": "7.5",
+       "diet": [
+        "GF"
+       ],
+       "d": "A Canary Island classic we adore. Wrinkled, salt-crusted baby potatoes with two delicious sauces: mojo rojo and mojo verde.",
+       "cc": [
+        "-96%",
+        "-95%",
+        "0",
+        "-65%",
+        "None"
+       ],
+       "img": "potatoes"
+      },
+      {
+       "n": "Tofu Karaage",
+       "p": "13.5",
+       "diet": [
+        "GF"
+       ],
+       "a": [
+        "Se",
+        "S"
+       ],
+       "tag": "Our most favouritest dish",
+       "d": "Crispy ginger and soy marinated organic tofu with a refreshing smacked cucumber salad, served with a rich chilli sesame sauce, pickled red chillies, pickled daikon and lime.",
+       "cc": [
+        "-95%",
+        "-88%",
+        "0",
+        "-60%",
+        "No chickens"
+       ],
+       "img": "karaage"
+      },
+      {
+       "n": "Hispi Cabbage with Whipped Lemon Butter",
+       "p": "6.5",
+       "diet": [
+        "GF"
+       ],
+       "d": "Grilled hispi cabbage cooked in lemon and garlic with whipped lemon butter.",
+       "cc": [
+        "-90%",
+        "-90%",
+        "0",
+        "-48%",
+        "None"
+       ],
+       "img": "g-cabbage"
+      }
+     ],
+     "id": "smaller-stuff-sharers"
+    },
+    {
+     "name": "Big Plates",
+     "items": [
+      {
+       "n": "Hot Honey & Kimchi Chick'n Burger",
+       "p": "20",
+       "diet": [
+        "GFO"
+       ],
+       "a": [
+        "S",
+        "Se"
+       ],
+       "d": "Crispy oyster mushroom chick'n patties in a hot honey dressing (a wee bit spicy), topped with pickled daikon, zesty Asian slaw, kimchi, spring onions, cucumber and gochujang lime mayo, in a brioche bun with a basket of fries.",
+       "cc": [
+        "-97%",
+        "-85%",
+        "0",
+        "-60%",
+        "No chickens"
+       ],
+       "img": "g-burger"
+      },
+      {
+       "n": "Lion's Mane Steak, Roast Vegetables & Chimichurri",
+       "p": "22",
+       "pt": "6oz 22 / 8oz 26 / 12oz 32",
+       "diet": [
+        "GF"
+       ],
+       "tag": "Fan fave",
+       "d": "Fresh Lion's Mane mushroom steaks with sautéed veg, buttered rainbow chard, crispy potatoes, honey-roasted carrots and a vibrant chimichurri.",
+       "cc": [
+        "-99%",
+        "-93%",
+        "0",
+        "-66%",
+        "No cattle"
+       ]
+      },
+      {
+       "n": "Beyond Meat Cheese Burger",
+       "p": "20",
+       "diet": [
+        "GFO"
+       ],
+       "a": [
+        "M"
+       ],
+       "d": "The legendary Beyond Meat patty, Applewood smoked cheese, dill pickles, tomato, red onion, shredded lettuce and burger sauce in a toasted brioche bun with a basket of chips. Add bacon 2 (S), extra patty 4, double cheese 1.",
+       "cc": [
+        "-87%",
+        "-89%",
+        "0",
+        "-66%",
+        "No cattle"
+       ]
+      }
+     ],
+     "id": "big-plates"
+    },
+    {
+     "name": "Sides",
+     "items": [
+      {
+       "n": "Pickle Plate",
+       "p": "6",
+       "a": [
+        "G"
+       ],
+       "tag": "Great to kick things off",
+       "d": "Sourdough roll with whipped butter, sauerkraut and pickles."
+      },
+      {
+       "n": "Kimchi & Pickled Daikon Salad",
+       "p": "6.5",
+       "diet": [
+        "GF"
+       ],
+       "img": "kimchi"
+      },
+      {
+       "n": "Olives",
+       "p": "3.5",
+       "diet": [
+        "GF"
+       ]
+      },
+      {
+       "n": "Smacked Cucumber Salad",
+       "p": "6.5",
+       "diet": [
+        "GF"
+       ],
+       "a": [
+        "S"
+       ],
+       "d": "With Asian slaw and pickled daikon."
+      },
+      {
+       "n": "Chips",
+       "p": "5",
+       "diet": [
+        "GF"
+       ],
+       "d": "Served with chipotle mayo."
+      }
+     ],
+     "id": "sides"
+    },
+    {
+     "name": "Sauces",
+     "items": [
+      {
+       "n": "Chimichurri",
+       "p": "2.5"
+      },
+      {
+       "n": "Ranch",
+       "p": "1.5"
+      },
+      {
+       "n": "Chipotle Mayo",
+       "p": "1.5"
+      },
+      {
+       "n": "Frank's Buffalo Sauce",
+       "p": "1.5"
+      }
+     ],
+     "id": "sauces"
+    },
+    {
+     "name": "Desserts",
+     "note": "Available all day, every day.",
+     "items": [
+      {
+       "n": "Chocolate Mousse with Cherry Crumble & Shiitake Dust",
+       "p": "9",
+       "diet": [
+        "GF"
+       ],
+       "a": [
+        "S"
+       ],
+       "d": "A light, airy and rich chocolate mousse on a sweet and savoury cherry and chaga mushroom crumble, topped with salted shiitake dust and cherry powder.",
+       "cc": [
+        "-80%",
+        "-70%",
+        "0",
+        "-48%",
+        "None"
+       ]
+      },
+      {
+       "n": "Coconut & Kithul Treacle Panna Cotta",
+       "p": "8",
+       "diet": [
+        "GF"
+       ],
+       "a": [
+        "S",
+        "N"
+       ],
+       "d": "Coconut and kithul panna cotta with candied cashews and a woodapple and kithul treacle sauce.",
+       "cc": [
+        "-80%",
+        "-65%",
+        "0",
+        "-46%",
+        "None"
+       ]
+      },
+      {
+       "n": "Sticky Toffee Pudding",
+       "p": "9",
+       "diet": [
+        "GF"
+       ],
+       "d": "A classic, indulgent sticky toffee pudding doused in thick, gooey, very toffee-ey sauce, served with vanilla ice cream. Add Scotch whisky toffee sauce 2.5.",
+       "cc": [
+        "-75%",
+        "-60%",
+        "0",
+        "-44%",
+        "None"
+       ]
+      }
+     ],
+     "id": "desserts"
+    }
+   ],
+   "hero": "g-burger",
+   "breaks": [
+    "cauli",
+    "potatoes",
+    "g-trio",
+    "g-plate"
+   ],
+   "hero2": "g-cauli"
+  },
+  {
+   "slug": "brunch",
+   "name": "Weekend Brunch Menu",
+   "short": "Brunch",
+   "title": "Vegan Weekend Brunch Menu",
+   "description": "Vegan brunch in East London every Saturday and Sunday, 11:00–15:00: full English, mushrooms on toast, French toast, eggs benedict and a kids' menu.",
+   "served": "Sat–Sun 11:00–15:00",
+   "intro": "Served 11am–3pm, Saturday and Sunday only.",
+   "photo": "f623b9_2798cf363b704a5eb33709afc0c29de9~mv2.jpg",
+   "photo_alt": "Mixed wild mushrooms with pea shoots and herb oil",
+   "sections": [
+    {
+     "name": "Brunch",
+     "items": [
+      {
+       "n": "Whole Lotta Love",
+       "p": "18",
+       "diet": [
+        "GFO"
+       ],
+       "a": [
+        "G",
+        "S",
+        "M"
+       ],
+       "d": "A big ol' English breakfast: Lincolnshire sausages, baked beans, garlic portobello mushrooms, slow-cooked tomatoes, sautéed spinach, scrambled tofu and buttered sourdough toast. Extra sausage 2, extra bacun 2 (S), extra mushroom 1.5.",
+       "cc": [
+        "-90%",
+        "-85%",
+        "0",
+        "-62%",
+        "No pigs"
+       ]
+      },
+      {
+       "n": "Mushrooms on Toast",
+       "p": "15.5",
+       "diet": [
+        "GFO"
+       ],
+       "tag": "A mush-loved favourite",
+       "d": "Chestnut, oyster and wild mushrooms seared in a creamy garlic butter sauce, stacked high on buttered sourdough toast with parsley and chervil oil, pea tendrils and chives. Extra sausage 2, extra bacun 2.",
+       "cc": [
+        "-97%",
+        "-92%",
+        "0",
+        "-64%",
+        "None"
+       ],
+       "img": "mushtoast"
+      },
+      {
+       "n": "French Toast",
+       "p": "13.5",
+       "a": [
+        "G",
+        "N"
+       ],
+       "d": "A thick slice of crispy brioche coated in cinnamon, with apple honey, fruit coulis, fresh fruit, flaked almonds and vegan cream. Can easily be made without nuts.",
+       "cc": [
+        "-85%",
+        "-75%",
+        "0",
+        "-50%",
+        "None"
+       ],
+       "img": "frenchtoast"
+      },
+      {
+       "n": "Eggs Benedict",
+       "p": "15.5",
+       "a": [
+        "M",
+        "G",
+        "S"
+       ],
+       "d": "Two marinated tofu egg patties on sautéed spinach and English muffins with creamy hollandaise, shiitake bacon and chives.",
+       "cc": [
+        "-88%",
+        "-70%",
+        "0",
+        "-52%",
+        "None"
+       ]
+      }
+     ],
+     "id": "brunch"
+    },
+    {
+     "name": "Smaller Folk",
+     "note": "For under 14s only.",
+     "items": [
+      {
+       "n": "Cheesy Broccoli Pasta",
+       "p": "7.5",
+       "a": [
+        "G",
+        "S"
+       ],
+       "d": "Mini macaroni, carrots, peas and broccoli in a creamy, cheesy béchamel with nutritional yeast. Full of goodness, but they'll never tell!",
+       "cc": [
+        "-85%",
+        "-80%",
+        "0",
+        "-55%",
+        "None"
+       ]
+      },
+      {
+       "n": "Groovy Smoothie",
+       "p": "4.5",
+       "diet": [
+        "GF"
+       ],
+       "d": "Coconut or oat milk, banana and strawberry."
+      },
+      {
+       "n": "Jude's Vanilla Ice Cream Tub",
+       "p": "3.5"
+      },
+      {
+       "n": "Pip Organic Juice",
+       "p": "3",
+       "diet": [
+        "GF"
+       ],
+       "d": "Cloudy apple, or pineapple and mango."
+      }
+     ],
+     "id": "smaller-folk"
+    }
+   ],
+   "hero": "g-mushtoast",
+   "breaks": [
+    "mushtoast",
+    "bloody-bar",
+    "frenchtoast"
+   ],
+   "hero2": "g-sentia"
+  },
+  {
+   "slug": "lunch",
+   "name": "Weekday Lunch Menu",
+   "short": "Lunch",
+   "title": "Sri Lankan & South Indian Vegan Lunch",
+   "description": "Vegan weekday lunch in Cambridge Heath: Sri Lankan and South Indian dishes including dhal, weekly curry, chaat and pol roti. Meal deal 9.5.",
+   "served": "Wed–Fri 12:00–15:00",
+   "intro": "Sri Lankan and South Indian dishes showcasing fresh, bold and exciting flavours.",
+   "photo": "f623b9_cb9e94dfe6e34594b2103466cff240d6~mv2.jpg",
+   "photo_alt": "Colourful salad in a blue bowl on patterned tiles",
+   "sections": [
+    {
+     "name": "Meal Deal: everything below for 9.5",
+     "items": [
+      {
+       "n": "Dhal",
+       "diet": [
+        "GF"
+       ],
+       "a": [
+        "C"
+       ],
+       "d": "A rich, creamy and mild red lentil, spinach and coconut dhal."
+      },
+      {
+       "n": "Weekly Curry Special",
+       "diet": [
+        "GF"
+       ],
+       "a": [
+        "M"
+       ],
+       "d": "All we can guarantee is that it'll be something fresh, bold, seasonal and of course delicious. Ask us about other allergens."
+      },
+      {
+       "n": "Chickpea Chaat Salad",
+       "diet": [
+        "GF"
+       ],
+       "d": "A street food classic full of big, bold flavours. Tamarind, lime, mint and coriander make a sweet, sour and tangy salad, topped with crispy sev and pomegranate seeds."
+      },
+      {
+       "n": "Coconut Rice",
+       "diet": [
+        "GF"
+       ],
+       "a": [
+        "C"
+       ],
+       "d": "Coconut and pandan rice."
+      },
+      {
+       "n": "Pol Roti",
+       "diet": [
+        "GF"
+       ],
+       "a": [
+        "C"
+       ],
+       "d": "Toasted coconut flatbread with red onion and chilli, served with kaffir lime leaf and tamarind butter."
+      }
+     ],
+     "id": "meal-deal-everything-below-for-9-5"
+    },
+    {
+     "name": "Coconut Rice, Curry & Dhal",
+     "items": [
+      {
+       "n": "Coconut Rice, Curry & Dhal",
+       "p": "6.5",
+       "a": [
+        "M"
+       ],
+       "d": "A weekly changing, light and summery curry with coconut rice and rich, creamy red lentil, coconut and spinach dhal. Ask your server for curry and allergen details."
+      }
+     ],
+     "id": "coconut-rice-curry-dhal"
+    },
+    {
+     "name": "Tasty Extras",
+     "items": [
+      {
+       "n": "Pani Puri (3)",
+       "p": "7.5",
+       "a": [
+        "G"
+       ],
+       "d": "An Indian street food favourite. Three puffed crispy balls stuffed with chaat salad, tamarind yoghurt, mint and coriander pani water, chaat masala dressing, pickled red onion, pomegranate seeds and sev."
+      },
+      {
+       "n": "Chickpea Chaat Salad with Mini Poppadoms",
+       "p": "5",
+       "diet": [
+        "GF"
+       ],
+       "d": "Zesty chickpea chaat salad on mini poppadoms with coriander chutney and mango dressing, topped with crispy sev and pomegranate seeds."
+      },
+      {
+       "n": "Pol Roti",
+       "p": "2",
+       "diet": [
+        "GF"
+       ],
+       "a": [
+        "C"
+       ],
+       "d": "Toasted coconut flatbread with red onion and chilli, served with lime tamarind butter."
+      },
+      {
+       "n": "Mango Lassi",
+       "p": "4.5",
+       "diet": [
+        "GF"
+       ],
+       "a": [
+        "S",
+        "C"
+       ],
+       "d": "Mango pulp, yoghurt, coconut milk and cardamom."
+      },
+      {
+       "n": "Matcha & Pandan Affogato",
+       "p": "5.5",
+       "diet": [
+        "GF"
+       ],
+       "a": [
+        "S"
+       ],
+       "d": "Jude's vanilla ice cream, Blendsmiths matcha, pandan syrup and a coconut and lime biscuit."
+      }
+     ],
+     "id": "tasty-extras"
+    }
+   ],
+   "hero": "lunch-spread",
+   "breaks": [
+    "g-salad",
+    "g-cabbage"
+   ],
+   "hero2": "g-soup"
+  },
+  {
+   "slug": "drinks",
+   "name": "Drinks Menu",
+   "short": "Drinks",
+   "title": "Cocktails, Wine & Drinks",
+   "description": "Love Shack's cocktail and drinks menu: signature cocktails, pickle backs, negronis, hot-tails, organic wine, craft beer, mushroom lattes and alcohol-free drinks.",
+   "served": "Whenever we're open",
+   "intro": "Concocted, crafted and created in-house. Drinks marked Happy Hour are on our happy hour list. If there's a classic you'd like, we can most likely make it.",
+   "photo": "f623b9_5634c25152b449ecab380b1fdb5c34b1~mv2.jpg",
+   "photo_alt": "A raspberry cocktail held up at the bar under the brick arches",
+   "sections": [
+    {
+     "name": "Love Shack Signatures",
+     "items": [
+      {
+       "n": "Lion's Mane-Hattan",
+       "p": "13",
+       "tag": "Happy Hour",
+       "d": "East London Rye, Antica Formula vermouth, Italo Disco vermouth, plum bitters, Lion's Mane extract."
+      },
+      {
+       "n": "Pineapple & Jalapeño Margarita",
+       "p": "13",
+       "d": "Reposado tequila, fresh lime, pineapple juice, jalapeño and coriander syrup, habanero bitters, Tajín and lime salted rim."
+      },
+      {
+       "n": "For Fuck Sake",
+       "p": "13",
+       "d": "Sake, yuzu liqueur, fresh lemon, lemongrass and ginger syrup, kaffir lime leaf, aquafaba, yuzu bitters."
+      },
+      {
+       "n": "Wonky Pirate",
+       "p": "13",
+       "tag": "Helps save sea turtles",
+       "d": "Hawksbill pineapple and spiced rum, apple juice, ginger syrup, fresh lime, orange bitters."
+      },
+      {
+       "n": "Mick Chaga",
+       "p": "14",
+       "tag": "Happy Hour · Hidden gem",
+       "d": "Wild Scottish chaga mushroom infused Buffalo Trace bourbon, tobacco liqueur, cinnamon syrup. A brave choice, but one you'll be glad of!"
+      }
+     ],
+     "id": "love-shack-signatures"
+    },
+    {
+     "name": "Classics",
+     "note": "If there's a classic you'd like, we can most likely make it for you.",
+     "items": [
+      {
+       "n": "Tommy's Margarita",
+       "p": "12",
+       "d": "Blanco tequila, fresh lime, lime bitters, agave, salt rim."
+      },
+      {
+       "n": "Negroni",
+       "p": "10",
+       "tag": "Happy Hour",
+       "d": "East London gin, Italo Disco vermouth, Contratto aperitif."
+      },
+      {
+       "n": "Espresso Martini",
+       "p": "13",
+       "d": "Burnt Faith coffee liqueur, vodka, espresso, sugar."
+      },
+      {
+       "n": "Old Fashioned",
+       "p": "13",
+       "tag": "Happy Hour",
+       "d": "Rye, bourbon, sugar, Angostura bitters."
+      },
+      {
+       "n": "Gin Martini",
+       "p": "12",
+       "tag": "Happy Hour",
+       "d": "London dry gin, Dolin Dry or Regal Rogue dry vermouth, orange bitters, lemon peel."
+      },
+      {
+       "n": "Whisky Sour",
+       "p": "13",
+       "d": "East London Rye, Buffalo Trace, lemon, sugar, aquafaba, orange bitters."
+      },
+      {
+       "n": "Amaretto Sour",
+       "p": "12",
+       "d": "Disaronno, lemon, sugar, aquafaba, Angostura."
+      },
+      {
+       "n": "Pisco Sour",
+       "p": "12",
+       "d": "Pisco, lime, sugar and aquafaba."
+      }
+     ],
+     "id": "classics"
+    },
+    {
+     "name": "Pickled Concoctions",
+     "note": "We adore pickles, so we make our own pickle juices and shrubs (fruit macerated in sugar and turned into a delicious drinking vinegar) and put them in as many things as possible. Please get pickled responsibly!",
+     "items": [
+      {
+       "n": "Tickle My Pickle",
+       "p": "12",
+       "d": "Reposado tequila, lemon, Pickle Juice No.4, agave.",
+       "img": "tickle"
+      },
+      {
+       "n": "Smoke My Pickle",
+       "p": "13",
+       "d": "Mezcal, lemon, Pickle Juice No.4, agave."
+      },
+      {
+       "n": "An Itsy Bitsy, Teeny Weeny, Pickle Laced Vodka Martini",
+       "p": "13",
+       "tag": "Happy Hour",
+       "d": "Cucumber-infused East London vodka, Dolin Dry or Regal Rogue vermouth, cucumber shrub, pickle juice, celery shrub bitters."
+      },
+      {
+       "n": "Pickled Kimchi Bloody Mary",
+       "p": "12",
+       "pt": "12 / Michelada 10",
+       "tag": "Happy Hour",
+       "d": "East London vodka, tomato and cucumber shrub, kimchi ferment, Pickle Juice No.4, Worcestershire, hot sauce, horseradish, lemon, tomato juice."
+      },
+      {
+       "n": "Pickled Rhubarb Cooler",
+       "p": "11",
+       "tag": "Happy Hour",
+       "d": "Rhubarb shrub, Ginger Kaveri exotic ginger aperitif, ginger wine, soda water."
+      },
+      {
+       "n": "Watermelon Daiquiri",
+       "p": "13",
+       "d": "East London white rum, watermelon shrub, lime, sugar."
+      }
+     ],
+     "id": "pickled-concoctions"
+    },
+    {
+     "name": "Pickle Backs",
+     "note": "Who knows where they came from? Some deranged genius, clearly. We discovered them in a roasting hot Nevada desert, and whilst sceptical at first, we were soon hooked on these beautiful little double acts.",
+     "items": [
+      {
+       "n": "Face It, Yo Basic",
+       "p": "6.5",
+       "d": "The OG, and where our love affair began. Buffalo Trace bourbon with our homemade, extensively iterated Pickle Juice No.4 chaser. Simple, elegant, delicious."
+      },
+      {
+       "n": "Spice Up Ya Life",
+       "p": "7",
+       "d": "Buffalo Trace bourbon with a jalapeño-infused pickle juice chaser."
+      },
+      {
+       "n": "Ahoy Hanoi",
+       "p": "7",
+       "d": "Whisky with a sweet Vietnamese vinegar."
+      },
+      {
+       "n": "Craig David",
+       "p": "7.5",
+       "d": "Reposado tequila with a pineapple and cinnamon shrub."
+      },
+      {
+       "n": "Tokyo Disco",
+       "p": "8",
+       "d": "Suntory Toki Japanese whisky with a yuzu shrub."
+      },
+      {
+       "n": "Twisting My Melon Man",
+       "p": "8",
+       "d": "Mezcal with a refreshing watermelon and jalapeño shrub chaser."
+      }
+     ],
+     "id": "pickle-backs"
+    },
+    {
+     "name": "Negronis",
+     "note": "A classic formula that's ripe for experimentation: base spirit, vermouth, bitter aperitif. Here are some certified bangers we've tweaked and some we've come up with ourselves. All on Happy Hour.",
+     "items": [
+      {
+       "n": "Classic Gin Negroni",
+       "p": "10",
+       "d": "East London dry gin, Italo Disco vermouth, Contratto bitter."
+      },
+      {
+       "n": "Dazed & Confused",
+       "p": "14",
+       "d": "Coffee oil washed mezcal, Cocchi Barolo Chinato, Contratto aperitif, Pedro Ximénez, aged balsamic, coffee bitters."
+      },
+      {
+       "n": "Umami Boulevardier",
+       "p": "13",
+       "d": "Shiitake mushroom infused Buffalo Trace bourbon and Rittenhouse rye, Antica Formula vermouth, Khoosh orange aperitif."
+      },
+      {
+       "n": "Pear & Burnt Sage Mezcal Negroni",
+       "p": "12",
+       "d": "Mezcal, pear eau de vie, Antica Formula vermouth, Contratto aperitif, burnt sage tincture."
+      }
+     ],
+     "id": "negronis"
+    },
+    {
+     "name": "Hot-Tails",
+     "note": "Hot-Tails came about on a freezing cold night in our first year at the Shack. We wanted a drink, but nothing with ice, so we made something to warm us up. Add whipped cream to any Hot-Tail for 1.",
+     "items": [
+      {
+       "n": "Hot Terry",
+       "p": "11",
+       "d": "Burnt Faith triple sec, Hawksbill spiced rum, cacao, sugar, GF oat milk."
+      },
+      {
+       "n": "Met Your Matcha",
+       "p": "10",
+       "d": "Amaretto, organic matcha, GF oat milk."
+      },
+      {
+       "n": "Buy My Chai",
+       "p": "11",
+       "d": "Hawksbill spiced rum, Blendsmiths chai, GF oat milk."
+      },
+      {
+       "n": "Hot Russian",
+       "p": "12",
+       "d": "East London Liquor Co. vodka, Conker coffee liqueur, cardamom bitters, tonka bean syrup and GF oat milk."
+      },
+      {
+       "n": "Craic Cacao",
+       "p": "11",
+       "d": "Amaretto, organic cacao, GF oat milk."
+      },
+      {
+       "n": "Scotch Hot Toddy",
+       "p": "13",
+       "d": "Laphroaig 10yr, Aberfeldy 10yr, vegan honey, lemon, ginger."
+      },
+      {
+       "n": "Espresso Hotini",
+       "p": "12",
+       "d": "East London Liquor Co. vodka, Burnt Faith coffee liqueur, espresso, GF oat milk."
+      },
+      {
+       "n": "El Chihuahua Cacao",
+       "p": "13",
+       "d": "San Baltazar mezcal, crème de cacao blanc, maraschino cherry, jalapeño chilli syrup, salt, cacao, GF oat milk."
+      }
+     ],
+     "id": "hot-tails"
+    },
+    {
+     "name": "Vermouth",
+     "note": "Vermouth starts life as a wine, has some distilled spirit added, then is infused with herbs, spices and aromatics. If you like a complex wine, you'll bloody love these. 50ml, served straight up, iced, or as an Americano highball with Contratto aperitif and soda.",
+     "items": [
+      {
+       "n": "Italo Disco Sweet Vermouth",
+       "p": "6",
+       "pt": "Straight up 6 / Iced 6 / Americano 9",
+       "d": "Fully loaded with the highest quality botanical extracts, triple citrus and pure joy."
+      },
+      {
+       "n": "Cocchi Vermouth di Torino",
+       "p": "7",
+       "pt": "Straight up 7 / Iced 7 / Americano 10",
+       "d": "Cherries, stewed raspberries and orange peel. Pitch-perfect balance between bitterness and sweetness."
+      },
+      {
+       "n": "Carpano Antica Formula",
+       "p": "8",
+       "pt": "Straight up 8 / Iced 8 / Americano 11",
+       "d": "Big, rich and concentrated. Raisins, fruit crumble, bitter chocolate and coffee with candied orange peel and spicy oak."
+      },
+      {
+       "n": "Cocchi Barolo Chinato",
+       "p": "8",
+       "pt": "Straight up 8 / Iced 8 / Americano 11",
+       "d": "Barolo wine infused with herbs and spices including quinine bark, rhubarb and cardamom."
+      }
+     ],
+     "id": "vermouth"
+    },
+    {
+     "name": "Wine",
+     "note": "175ml / 250ml / bottle.",
+     "items": [
+      {
+       "n": "Garnacha Blanca, Tierra Viva (organic)",
+       "p": "9",
+       "pt": "9 / 11 / 29",
+       "tag": "White",
+       "d": "Intensely aromatic, with hints of white flowers, citrus and herbs. Balanced, exotic and elegant."
+      },
+      {
+       "n": "Picpoul de Pinet, Morin Langaran, France (organic)",
+       "p": "10",
+       "pt": "10 / 13 / 34",
+       "tag": "White · Crisp & refreshing",
+       "d": "Juicy lemon fruit and mineral freshness alongside delicate acacia and hawthorn blossom. Elegant and fresh."
+      },
+      {
+       "n": "Sauvignon Blanc, Swift Sure, Marlborough NZ",
+       "p": "11",
+       "pt": "11 / 14 / 36",
+       "tag": "White",
+       "d": "Citrus, green apple and tropical notes of passion fruit and guava. Crisp, zesty and clean with a mineral finish."
+      },
+      {
+       "n": "Flor de Kotui Orange (organic, natural)",
+       "p": "10",
+       "pt": "10 / 13 / 34",
+       "tag": "Orange",
+       "d": "Natural skin-contact white. Stone fruit and citrus peel, gently grippy and savoury, unfined and unfiltered. Absolutely blooming lovely!"
+      },
+      {
+       "n": "Garnacha, Tierra Viva (organic)",
+       "p": "9",
+       "pt": "9 / 11 / 29",
+       "tag": "Red",
+       "d": "Bright, juicy Grenache. Red cherry and wild berries with a floral lift, soft tannins and a savoury, fresh finish."
+      },
+      {
+       "n": "Malbec 'Casa', Finca Ambrosia (organic)",
+       "p": "11",
+       "pt": "11 / 14 / 38",
+       "tag": "Red",
+       "d": "High-altitude, unoaked Malbec. Raspberry, ripe cherry and blueberry; fresh and fruit-forward with silky tannins."
+      },
+      {
+       "n": "Prosecco, Sig. Tom Bre, Extra Dry (organic)",
+       "p": "8",
+       "pt": "Glass 8 / Bottle 35",
+       "tag": "Sparkling",
+       "d": "Fine bubbles, crisp citrus notes and delicate floral aromas."
+      }
+     ],
+     "id": "wine"
+    },
+    {
+     "name": "Beer & Cider",
+     "note": "Jiddler's Tipple: award-winning, gluten-free, carbon-negative craft beer made in North London.",
+     "items": [
+      {
+       "n": "Jiddler's Tipple Bog Standard Lager",
+       "p": "6",
+       "pt": "330ml, 3.8% · 6",
+       "d": "Vienna-style lager. Smooth, toasty and slightly sweet, with a clean, crisp finish."
+      },
+      {
+       "n": "Jiddler's Tipple Everyday Pale Ale",
+       "p": "6",
+       "pt": "330ml, 3.8% · 6",
+       "d": "Tropical and citrus aromas, a velvety mouthfeel and restrained bitterness. Truly sessionable."
+      },
+      {
+       "n": "Jiddler's Tipple Swifty Session IPA",
+       "p": "6",
+       "pt": "330ml, 3.8% · 6",
+       "d": "World's Best Session IPA at the World Beer Awards 2025. Lemon, lime, grape, gooseberry and tropical fruit."
+      },
+      {
+       "n": "Jiddler's Tipple All Day Pale Ale (alcohol-free)",
+       "p": "5.5",
+       "pt": "330ml, 0.5% · 5.5",
+       "d": "Bursting with vibrant tropical and citrus fruits."
+      },
+      {
+       "n": "Brooklyn Pilsner (draught)",
+       "p": "7.5",
+       "pt": "4.6% · 7.5",
+       "d": "Clean, crisp and refreshing."
+      },
+      {
+       "n": "Brooklyn Stonewall IPA (draught pint)",
+       "p": "7.5",
+       "pt": "4.3% · 7.5",
+       "d": "Brooklyn Brewery is committed to creating space for grassroots activism, inspired by the Stonewall Inn and the global LGBTQ+ Pride movement."
+      },
+      {
+       "n": "Thistle Cross Traditional Scottish Cider",
+       "p": "5.5",
+       "pt": "330ml, 4.4% · 5.5",
+       "d": "A bloody delicious medium-dry, smooth, balanced and lightly sparkling apple cider."
+      }
+     ],
+     "id": "beer-cider"
+    },
+    {
+     "name": "Mushroomy Drinks",
+     "note": "All made with Moma gluten-free British oat milk (others on request). Add another mushroom for 2.5, or a super scoop of all our mushrooms for 5.",
+     "items": [
+      {
+       "n": "Roar Cacao",
+       "p": "6.5",
+       "pt": "6.5 / Iced 6.5",
+       "d": "Lion's Mane mushroom in a cacao latte with GF oat milk."
+      },
+      {
+       "n": "Lion-el Reishi",
+       "p": "7",
+       "pt": "7 / Iced 7.5",
+       "d": "Lion's Mane and reishi mushroom in a chai and matcha latte. Caffeinated."
+      },
+      {
+       "n": "Chaga Cacao",
+       "p": "7",
+       "pt": "7 / Iced 6.5",
+       "d": "Chaga in a cacao latte."
+      },
+      {
+       "n": "Mushyaito",
+       "p": "4.5",
+       "d": "A regular macchiato with a dose of chaga chucked in. Caffeinated."
+      },
+      {
+       "n": "Chaga Turmeric Latte",
+       "p": "6.5",
+       "pt": "6.5 / Iced 7",
+       "d": "Blendsmiths turmeric latte with added chaga."
+      },
+      {
+       "n": "Cordyceps Coffee",
+       "p": "5.5",
+       "d": "A flat white with a good dose of cordyceps. Caffeinated."
+      },
+      {
+       "n": "Sweet Chai Chaga",
+       "p": "6.5",
+       "pt": "6.5 / Iced 7",
+       "d": "Blendsmiths chai latte with added chaga."
+      },
+      {
+       "n": "Lion's Mane Matcha",
+       "p": "6.5",
+       "pt": "6.5 / Iced 7",
+       "d": "Blendsmiths Japanese matcha with Lion's Mane. Caffeinated."
+      }
+     ],
+     "id": "mushroomy-drinks"
+    },
+    {
+     "name": "Coffee, Tea & Lattes",
+     "note": "Our coffee is from Sanctuary Coffee, who donate £1 from every kilo sold to animal sanctuaries.",
+     "items": [
+      {
+       "n": "Americano (black or white)",
+       "p": "3.5"
+      },
+      {
+       "n": "Macchiato",
+       "p": "3"
+      },
+      {
+       "n": "Flat White",
+       "p": "4",
+       "pt": "4 / Iced 4.5"
+      },
+      {
+       "n": "Latte",
+       "p": "4.5",
+       "pt": "4.5 / Iced 4.5"
+      },
+      {
+       "n": "Cappuccino",
+       "p": "4.5"
+      },
+      {
+       "n": "Dirty Chai",
+       "p": "6",
+       "pt": "6 / Iced 6.5"
+      },
+      {
+       "n": "Mocha",
+       "p": "6",
+       "pt": "6 / Iced 5.5"
+      },
+      {
+       "n": "White Chocolate Latte",
+       "p": "5",
+       "pt": "5 / Iced 5.5"
+      },
+      {
+       "n": "Cacao",
+       "p": "5",
+       "pt": "5 / Iced 5"
+      },
+      {
+       "n": "Ceremonial Cacao",
+       "p": "7",
+       "pt": "7 / Iced 7.5"
+      },
+      {
+       "n": "Organic Matcha Latte",
+       "p": "5",
+       "pt": "5 / Iced 5.5"
+      },
+      {
+       "n": "White Chocolate Matcha Latte",
+       "p": "6",
+       "pt": "6 / Iced 6.5"
+      },
+      {
+       "n": "Masala Chai Latte",
+       "p": "5",
+       "pt": "5 / Iced 5.5"
+      },
+      {
+       "n": "Turmeric & Cinnamon Latte",
+       "p": "5",
+       "pt": "5 / Iced 5.5"
+      },
+      {
+       "n": "Builders Tea",
+       "p": "3"
+      },
+      {
+       "n": "Herbal Tea",
+       "p": "4",
+       "d": "Hibiscus, peppermint, camomile, or ginger, ginseng and lime."
+      },
+      {
+       "n": "Whipped cream (add-on)",
+       "p": "1"
+      }
+     ],
+     "id": "coffee-tea-lattes"
+    },
+    {
+     "name": "Homemade Lemonades & Shrubs",
+     "note": "A shrub is a drinking vinegar that lets us preserve seasonal fruit and intensifies its flavour. Why not add some rum or gin? Go on, fill ya boots.",
+     "items": [
+      {
+       "n": "Pandan & Pineapple Matcha Cooler",
+       "p": "6.5",
+       "d": "Organic matcha, pineapple juice, pandan, fresh lime and soda over ice."
+      },
+      {
+       "n": "Tamarind & Lime Lemonade",
+       "p": "6",
+       "d": "Tamarind, ginger, fresh lime and soda over ice."
+      },
+      {
+       "n": "Raspberry & Hibiscus Lemonade",
+       "p": "5.5",
+       "d": "Raspberry, hibiscus, lemon juice and soda over ice."
+      },
+      {
+       "n": "Lemongrass & Ginger Lemonade",
+       "p": "5.5",
+       "d": "Lemongrass and ginger syrup, lemon juice and soda over ice."
+      }
+     ],
+     "id": "homemade-lemonades-shrubs"
+    },
+    {
+     "name": "Smoothies & Juices",
+     "note": "Add 20g vanilla protein powder or any functional mushroom to any smoothie for 2.5.",
+     "items": [
+      {
+       "n": "Elvis (The King)",
+       "p": "8.5",
+       "a": [
+        "N"
+       ],
+       "d": "Oat milk, frozen banana, organic matcha, maca, moringa, camu-camu, chaga mushroom, spirulina, activated charcoal, peanut butter, sugar syrup."
+      },
+      {
+       "n": "Top Banana",
+       "p": "7.5",
+       "a": [
+        "N"
+       ],
+       "d": "Oat milk, frozen banana, peanut butter, cacao, coconut sugar."
+      },
+      {
+       "n": "Mush Love",
+       "p": "8.5",
+       "a": [
+        "N"
+       ],
+       "tag": "A fungtional fun-guy",
+       "d": "Oat milk, frozen banana, Lion's Mane, chaga, cordyceps and reishi mushroom, peanut butter, sugar syrup."
+      },
+      {
+       "n": "Coconuttalina",
+       "p": "7",
+       "a": [
+        "N"
+       ],
+       "d": "Coconut milk, frozen banana, peanut butter, spirulina, sugar syrup."
+      },
+      {
+       "n": "Chuck Berry",
+       "p": "7.5",
+       "d": "Apple juice, raspberry, strawberry, fresh ginger, fresh mint."
+      },
+      {
+       "n": "Field of Dreams (cold press)",
+       "p": "6.5",
+       "d": "Seasonal apple, cucumber, pear, avocado, rocket, spinach, mint, lime."
+      },
+      {
+       "n": "Forest Berries (cold press)",
+       "p": "6.5",
+       "d": "Seasonal apple, pomegranate, grape, blueberry, strawberry, raspberry."
+      },
+      {
+       "n": "Fresh Orange Juice",
+       "p": "4.5"
+      }
+     ],
+     "id": "smoothies-juices"
+    },
+    {
+     "name": "Soft Drinks",
+     "items": [
+      {
+       "n": "Karma Organic Cola / Diet Cola",
+       "p": "4"
+      },
+      {
+       "n": "Momo Organic Kombucha",
+       "p": "5",
+       "d": "Elderflower, or ginger and lemon."
+      },
+      {
+       "n": "Thirsty Planet Still or Sparkling Water",
+       "p": "3"
+      }
+     ],
+     "id": "soft-drinks"
+    },
+    {
+     "name": "Bar Snacks",
+     "note": "4 each, or 3 for 10.",
+     "items": [
+      {
+       "n": "Chilli Rice Crackers",
+       "p": "4",
+       "a": [
+        "S",
+        "G"
+       ]
+      },
+      {
+       "n": "Salt & Pepper Roasted Cashews",
+       "p": "4",
+       "a": [
+        "S",
+        "N"
+       ]
+      },
+      {
+       "n": "Bombay Mix",
+       "p": "4",
+       "a": [
+        "M",
+        "N"
+       ]
+      },
+      {
+       "n": "Woodland Mushroom & Wild Garlic Crisps",
+       "p": "4"
+      }
+     ],
+     "id": "bar-snacks"
+    }
+   ],
+   "hero": "g-negroni",
+   "breaks": [
+    "stirred",
+    "g-negroni",
+    "bloody-bar",
+    "bar-room",
+    "tickle"
+   ],
+   "hero2": "sage-negroni"
+  }
+ ]
+}
