@@ -172,12 +172,12 @@
 .theme-diva h2.h-black,.theme-diva h2.h-black *{color:#2B1B1B!important}
 
 /* tiny light-blue accents (Dec 2026) */
-.theme-diva{--diva-blue:#8FD3F4}
-.theme-diva .eyebrow{color:#3AA6D8!important}
+.theme-diva{--diva-blue:#1FA3B8}
+.theme-diva .eyebrow{color:#1FA3B8!important}
 .theme-diva .site-footer::before{background:linear-gradient(90deg,#F5054F 0 80%,var(--diva-blue) 80%)!important}
 .theme-diva .values > *{border-top-color:var(--diva-blue)!important}
-.theme-diva .arrow span,.theme-diva a .arrow,.theme-diva .arrow [aria-hidden]{color:#3AA6D8!important}
+.theme-diva .arrow span,.theme-diva a .arrow,.theme-diva .arrow [aria-hidden]{color:#1FA3B8!important}
 .theme-diva .nav a:hover,.theme-diva .nav a[aria-current]{text-decoration-color:var(--diva-blue)!important;border-color:var(--diva-blue)!important}
-.theme-diva .marquee{background:var(--diva-blue)!important;color:#2B1B1B!important}
+.theme-diva .marquee{background:var(--diva-blue)!important;color:#fff!important}.theme-diva .marquee *{color:#fff!important}
 .theme-diva .marquee *{color:#2B1B1B!important}
 .theme-diva .site-footer a:hover{color:var(--diva-blue)!important}
