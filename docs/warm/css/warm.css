@@ -157,3 +157,7 @@
 .mw-l{font-size:1.7em}
 .mw-xl{font-size:2.3em;line-height:.95}
 @media (max-width:700px){.mw-xl{font-size:1.8em}.mw-l{font-size:1.4em}}
+
+/* mission statement: one size throughout (Dec 2026) */
+.theme-warm .mission-text,.theme-warm .mission-hero blockquote p{font-size:clamp(24px,3vw,46px);line-height:1.1}
+.mw-m,.mw-l,.mw-xl{font-size:1em!important;line-height:inherit!important}
