@@ -210,7 +210,7 @@ env.filters["money"] = money
 env.globals["theme"] = os.environ.get("THEME", "")
 MISSION = "Gently trying to normalise veganism by making delicious things without hurting animals or the planet."
 env.globals["MISSION"] = MISSION
-VENUE = ["video:dj-night", "v-gig", "v-bar", "v-lounge", "v-backbar", "v-bunker", "video:whats-on"]
+VENUE = ["video:dj-night", "v-gig", "v-bar", "v-lounge", "v-backbar", "v-bunker", "v-spread"]
 def venue_gallery(keys=VENUE, title="The space", intro="Three exposed-brick Victorian railway arches: a candlelit restaurant, a cocktail bar, a lounge full of plants and old sofas, and The Bunker for gigs, parties and raves."):
     VLAB = {"dj-night": "Video: a DJ night in The Bunker with lights and a dancefloor", "whats-on": "Video: cocktails, natural wine and a night out at Love Shack"}
     def fig(i, k):
