@@ -15,7 +15,7 @@
 <meta property="og:image" content="{% if og_image_url %}{{ og_image_url }}{% else %}{% set ogi = ph(og_image or 'duck', 1600, 900) %}{{ ogi if ogi.startswith('http') else site.url ~ ogi }}{% endif %}">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="{% if theme == 'miami' %}#0B8E99{% elif theme == 'gta' %}#3C096C{% elif theme == 'teal' %}#0E7C86{% elif theme == 'diva' %}#FF5E5B{% elif theme %}#CF4510{% else %}#F05A1E{% endif %}">
+<meta name="theme-color" content="{% if theme == 'miami' %}#0B8E99{% elif theme == 'gta' %}#3C096C{% elif theme == 'teal' %}#0E7C86{% elif theme == 'diva' %}#F5054F{% elif theme %}#CF4510{% else %}#F05A1E{% endif %}">
 <link rel="icon" href="{{ img_raw(site.logo) }}">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
