@@ -902,3 +902,5 @@ main{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.sec-break span{animation:none}}
 /* divider: simple teal-blue line */
 hr.sec-break{border:0;height:4px;background:#1FA3B8;max-width:min(1200px,calc(100% - 48px));margin:8px auto;padding:0}
+hr.sec-break{margin:0 auto}
+.venue-gal,.fp-feature,.praise,.ig,.mission-band{margin-top:0}

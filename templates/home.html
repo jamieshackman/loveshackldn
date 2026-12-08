@@ -27,6 +27,7 @@
   {% endfor %}
 </div>
 
+<hr class="sec-break" aria-hidden="true">
 <section class="mission-band" aria-label="Our mission">
   <div class="wrap">
     <p class="eyebrow">[ Our mission ]</p>
@@ -35,6 +36,7 @@
   </div>
 </section>
 
+<hr class="sec-break" aria-hidden="true">
 <section class="section">
   <div class="wrap">
     <div class="section-head">
@@ -53,6 +55,7 @@
   </div>
 </section>
 
+<hr class="sec-break" aria-hidden="true">
 <section class="section bg-ink">
   <div class="wrap">
     <div class="section-head"><h2>Fan <span class="mustard">faves</span></h2><a class="btn btn-pink" href="/menu/evening/">Full evening menu</a></div>
@@ -71,6 +74,7 @@
 <hr class="sec-break" aria-hidden="true">
 {{ venue_gallery()|safe }}
 
+<hr class="sec-break" aria-hidden="true">
 <section class="fp-feature" id="fungi-pickles">
   <a class="fp-tile fungi" href="/fungi-and-pickles/#fungi" data-rv>
     <div class="ph"><img src="{{ ph('duck', 900, 1100) }}" alt="{{ alt('duck') }}" loading="lazy"></div>
@@ -82,6 +86,7 @@
   </a>
 </section>
 
+<hr class="sec-break" aria-hidden="true">
 <section class="section reviews" id="reviews">
   <div class="wrap">
     <div class="rev-head" data-rv>
@@ -101,12 +106,14 @@
   </div>
 </section>
 
+<hr class="sec-break" aria-hidden="true">
 <section class="praise" aria-label="What others say about us">
   <div class="wrap praise-row">
     {% for p in site.praise %}<a class="praise-item" href="{{ p.url }}"><span class="src">{{ p.source }}</span><span class="line">{{ p.line }}</span></a>{% endfor %}
   </div>
 </section>
 
+<hr class="sec-break" aria-hidden="true">
 {% if upcoming %}
 <section class="section whatson-live" id="whats-on">
   <div class="wrap">
@@ -118,6 +125,7 @@
 </section>
 {% endif %}
 
+<hr class="sec-break" aria-hidden="true">
 <section class="section bg-orange">
   <div class="wrap feature">
     <div class="sticker" aria-hidden="true">25%<small>OFF</small></div>
@@ -130,6 +138,7 @@
   </div>
 </section>
 
+<hr class="sec-break" aria-hidden="true">
 <section class="section">
   <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px">
     <a class="panel bg-ink" href="{{ site.events_url }}">
@@ -143,6 +152,7 @@
   </div>
 </section>
 
+<hr class="sec-break" aria-hidden="true">
 <section class="section bg-tint">
   <div class="wrap feature">
     <div class="ph" style="flex:0 1 420px;height:460px"><img src="{{ ph('cabbage', 840, 920) }}" alt="{{ alt('cabbage') }}" loading="lazy"></div>
@@ -163,6 +173,7 @@
 
 
 
+<hr class="sec-break" aria-hidden="true">
 <section class="section bg-ink" id="hours">
   <div class="wrap">
     <h2 style="margin-bottom:36px">Opening <span class="mustard">hours</span></h2>
@@ -171,11 +182,13 @@
   </div>
 </section>
 
+<hr class="sec-break" aria-hidden="true">
 <section class="ig" aria-label="Instagram">
   <a class="ig-head wrap" href="{{ site.instagram }}"><span>Follow the groove</span><b>@loveshack_ldn</b><span class="go">On Instagram →</span></a>
   <div class="ig-row">{% for k in ['bloody-bar','duck','wonky','kimchi','brulee','tickle'] %}<a href="{{ site.instagram }}" tabindex="-1" aria-hidden="true"><img src="{{ ph(k, 600, 600) }}" alt="" loading="lazy"></a>{% endfor %}</div>
 </section>
 
+<hr class="sec-break" aria-hidden="true">
 <section class="section">
   <div class="wrap split">
     <div>
