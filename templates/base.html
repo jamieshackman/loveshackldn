@@ -15,13 +15,13 @@
 <meta property="og:image" content="{% if og_image_url %}{{ og_image_url }}{% else %}{% set ogi = ph(og_image or 'duck', 1600, 900) %}{{ ogi if ogi.startswith('http') else site.url ~ ogi }}{% endif %}">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="{% if theme %}#CF4510{% else %}#F05A1E{% endif %}">
+<meta name="theme-color" content="{% if theme == 'miami' %}#0B8E99{% elif theme %}#CF4510{% else %}#F05A1E{% endif %}">
 <link rel="icon" href="{{ img_raw(site.logo) }}">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://static.wixstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Roboto+Mono:wght@400;500;700{% if theme == 'warm' %}&family=Archivo:wdth,wght@62..125,400..900{% elif theme %}&family=Instrument+Serif:ital@0;1{% endif %}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Roboto+Mono:wght@400;500;700{% if theme in ('warm', 'miami') %}&family=Archivo:wdth,wght@62..125,400..900{% elif theme %}&family=Instrument+Serif:ital@0;1{% endif %}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v={{ build_id }}">
 {% if theme %}<link rel="stylesheet" href="/css/{{ theme }}.css?v={{ build_id }}">{% endif %}
 {% for block in jsonld %}<script type="application/ld+json">{{ block|tojson }}</script>
