@@ -419,12 +419,11 @@ page("/impact/", "Our Food Impact", "The Climate Count: Our Vegan Food's Environ
 
 suppliers = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">We\'d always rather work with suppliers who are smaller, artisanal and as local as possible.</p>'
              '<p>When we choose who to work with we look beyond the product. Is the business vegan? Where do the ingredients come from and how transparent is the supply chain? How is it packaged, delivered and produced? And does it fit who we are?</p></div>'
-             + ed("duck", "Club Cultured tempeh", "<p>We were the first restaurant to cook with Club Cultured\'s tempeh. It\'s now stocked far and wide, including at Wagamama.</p>", ("clubcultured.com", "https://clubcultured.com/"))
-             + ed("noodles", "Tofu from round the corner", "<p>Our tofu is made with European soya beans by a producer about a mile away on Brick Lane.</p>", flip=True)
-             + ed("smoothie", "Sanctuary Coffee", "<p>Sanctuary Coffee donates £1 from every kilo sold to animal sanctuaries. We serve it with UK-made Moma oat milk.</p>")
-             + ed("bloody-bar", "Jiddler\'s Tipple", "<p>Award-winning, gluten-free, carbon-negative craft beer brewed in North London.</p>", flip=True)
-             + ed("ramen", "The Fungi Folk", "<p>Our cordyceps come from The Fungi Folk in Wales, the backbone of our mushroomy drinks.</p>")
-             + ed("potatoes", "Friends &amp; neighbours", "<p>Some of the first products we ever stocked came from friends\' small businesses, and we still love championing them.</p>", flip=True))
+             + ed("noodles", "Tofu from round the corner", "<p>Our tofu is made with European soya beans by a producer about a mile away on Brick Lane.</p>")
+             + ed("smoothie", "Sanctuary Coffee", "<p>Sanctuary Coffee donates £1 from every kilo sold to animal sanctuaries. We serve it with UK-made Moma oat milk.</p>", flip=True)
+             + ed("bloody-bar", "Jiddler\'s Tipple", "<p>Award-winning, gluten-free, carbon-negative craft beer brewed in North London.</p>")
+             + ed("ramen", "The Fungi Folk", "<p>Our cordyceps come from The Fungi Folk in Wales, the backbone of our mushroomy drinks.</p>", flip=True)
+             + ed("potatoes", "Friends &amp; neighbours", "<p>Some of the first products we ever stocked came from friends\' small businesses, and we still love championing them.</p>"))
 mission_body = f"""<section class="mission-hero"><p class="eyebrow">[ Our mission ]</p><blockquote><p>{MISSION}</p></blockquote></section>
 <div class="values">
   <div><h3>Hospitality first</h3><p>The very best hospitality we can give, from a team that goes above and beyond so every guest feels comfortable enough to have an incredible time. As familiar on your 1st visit as on your 100th.</p></div>
