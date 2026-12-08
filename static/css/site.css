@@ -891,3 +891,12 @@ main{overflow-x:clip}
 /* Mushroom Mondays: bigger "OFF" under the 25% (Dec 2026) */
 .sticker small{font-size:clamp(28px,2.8vw,44px)!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.06em!important;line-height:1!important;margin-top:6px;font-family:var(--display),sans-serif!important}
 .fp-band .big + span{display:block;font:900 clamp(32px,3.4vw,56px)/1 var(--display),sans-serif!important;text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+
+/* tighter gaps between homepage sections, with a slim scrolling divider (Dec 2026) */
+.section{padding:56px 0}
+@media (max-width:700px){.section{padding:40px 0}}
+.venue-gal{padding-top:32px!important}
+.sec-break{overflow:hidden;white-space:nowrap;border-block:2px solid var(--btn,#E03200);padding:10px 0;margin:0}
+.sec-break span{display:inline-block;font:900 18px/1 var(--display),sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--btn,#E03200);animation:secbreak 40s linear infinite}
+@keyframes secbreak{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.sec-break span{animation:none}}
