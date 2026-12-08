@@ -51,8 +51,8 @@ ALIAS = {"wings": "duck", "mushrooms": "ramen", "rum": "bloody-bar", "cocktail":
 # Photos Jamie asked to drop (Dec 2026). Anywhere they were used now shows the stand-in instead.
 DROPPED = {"wonky": "stirred", "noodles": "g-trio", "ramen": "mushtoast", "ramen-side": "mushtoast", "ramen-top": "g-soup",
            "hispi": "cauli", "brulee": "g-toffee", "bloody": "bloody-bar", "smoothie": "g-sentia"}
-ALL_PHOTOS = ["tickle", "mushtoast", "cauli", "frenchtoast", "kimchi", "stirred", "tofuburger", "g-trio", "g-negroni",
-              "bar-room", "sage-negroni", "g-burger", "g-salad", "g-umbrellas", "g-toffee", "g-lounge"]
+ALL_PHOTOS = ["tickle", "mushtoast", "cauli", "frenchtoast", "karaage", "stirred", "skewers", "g-trio", "g-negroni",
+              "bar-room", "sage-negroni", "g-burger", "lunch-spread", "g-umbrellas", "g-toffee", "g-lounge"]
 
 
 def resolve(key):
