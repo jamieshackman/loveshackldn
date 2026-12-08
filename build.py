@@ -210,9 +210,15 @@ env.filters["money"] = money
 env.globals["theme"] = os.environ.get("THEME", "")
 MISSION = "Gently trying to normalise veganism by making delicious things without hurting animals or the planet."
 env.globals["MISSION"] = MISSION
-VENUE = ["v-bunker", "v-gig", "v-bar", "v-lounge", "v-backbar", "v-dance", "v-spread"]
+VENUE = ["video:dj-night", "v-gig", "v-bar", "v-lounge", "v-backbar", "v-bunker", "video:whats-on"]
 def venue_gallery(keys=VENUE, title="The space", intro="Three exposed-brick Victorian railway arches: a candlelit restaurant, a cocktail bar, a lounge full of plants and old sofas, and The Bunker for gigs, parties and raves."):
-    figs = "".join(f'<figure class="vg-{i}"><img src="{ph(k, 1200, 1200) if i == 0 else ph(k, 900, 900)}" alt="{html.escape(alt(k))}" loading="lazy"></figure>' for i, k in enumerate(keys))
+    VLAB = {"dj-night": "Video: a DJ night in The Bunker with lights and a dancefloor", "whats-on": "Video: cocktails, natural wine and a night out at Love Shack"}
+    def fig(i, k):
+        if k.startswith("video:"):
+            v = k[6:]
+            return f'<figure class="vg-{i} vg-video"><video autoplay muted loop playsinline preload="metadata" poster="/video/{v}.jpg" aria-label="{VLAB.get(v, "Video at Love Shack")}"><source src="/video/{v}.mp4" type="video/mp4"></video></figure>'
+        return f'<figure class="vg-{i}"><img src="{ph(k, 1200, 1200) if i == 0 else ph(k, 900, 900)}" alt="{html.escape(alt(k))}" loading="lazy"></figure>'
+    figs = "".join(fig(i, k) for i, k in enumerate(keys))
     return f'<section class="venue-gal" aria-label="{html.escape(title)}"><div class="vg-head"><h2>{title}</h2><p>{intro}</p></div><div class="vg-grid">{figs}</div></section>'
 env.globals["venue_gallery"] = venue_gallery
 
