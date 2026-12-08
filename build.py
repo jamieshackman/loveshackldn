@@ -208,7 +208,7 @@ env.globals["chat_data"] = chat_data
 env.globals["ls_config"] = {"ga4": site["analytics"].get("ga4_id", ""), "pixel": site["analytics"].get("meta_pixel_id", "")}
 env.filters["money"] = money
 env.globals["theme"] = os.environ.get("THEME", "")
-MISSION = ("We're here to <span class=\"mw-xl\">normalise veganism</span>, showing how it's possible to have a "
+MISSION = "Gently trying to normalise veganism by making delicious things without hurting animals or the planet."
            "<span class=\"mw-l\">blooming delicious</span> meal or cocktail and a <span class=\"mw-l\">fantastic night out</span> "
            "without harming <span class=\"mw-m\">animals</span> or the <span class=\"mw-m\">planet</span>. If something is just "
            "<span class=\"mw-xl f-word\">fucking delicious</span>, then <span class=\"mw-l\">nothing is missed</span>.")
@@ -433,7 +433,7 @@ mission_body = f"""<section class="mission-hero"><p class="eyebrow">[ Our missio
 <section id="suppliers" class="sup-head"><h2>Our suppliers</h2></section>
 {suppliers}"""
 page("/mission/", "Mission & Suppliers", "Our Mission & Suppliers | Love Shack, Vegan Restaurant E2",
-     "Love Shack's mission: normalising veganism with delicious food, cocktails and great nights out that don't harm animals or the planet. Plus the small, local suppliers we work with.",
+     "Love Shack's mission: gently trying to normalise veganism by making delicious things without hurting animals or the planet. Plus the small, local suppliers we work with.",
      mission_body, section="about", lead="Why we do what we do, and who we do it with.")
 # old suppliers address forwards to the shared page
 sup_redirect = '<p>Our suppliers now share a page with our mission. <a href="/mission/#suppliers">Take me there</a>.</p><script>location.replace(document.querySelector(\'a[href$="/mission/#suppliers"]\').href);</script>'
