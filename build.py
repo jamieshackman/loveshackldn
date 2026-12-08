@@ -264,7 +264,7 @@ def write(path, tpl, **ctx):
     ctx.setdefault("jsonld", [])
     text = env.get_template(tpl).render(path=path, **ctx)
     if BASE:
-        text = re.sub(r'(href|src|action)="/(?!/)', lambda m: f'{m.group(1)}="{BASE}/', text)
+        text = re.sub(r'(href|src|action|poster)="/(?!/)', lambda m: f'{m.group(1)}="{BASE}/', text)
     if PREVIEW:
         text = text.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, nofollow">')
     out.write_text(text)
