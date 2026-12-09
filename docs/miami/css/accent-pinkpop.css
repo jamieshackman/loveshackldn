@@ -1,5 +1,7 @@
-/* Orange-led version: pink used as the pop colour */
-.accent-pinkpop .eyebrow.eyebrow-box{background:#F5054F!important;color:#fff!important}
-.accent-pinkpop .marquee{background:#F5054F!important}.accent-pinkpop .marquee *{color:#fff!important}
-.accent-pinkpop .sticker{background:#F5054F!important;color:#fff!important}.accent-pinkpop .sticker *{color:#fff!important}
-.accent-pinkpop .boogie-sub a{text-decoration-color:#F5054F}
+/* Orange-led version: teal used as the accent colour */
+.accent-pinkpop .eyebrow.eyebrow-box{background:#1FA3B8!important;color:#fff!important}
+.accent-pinkpop .marquee{background:#1FA3B8!important}.accent-pinkpop .marquee *{color:#fff!important}
+.accent-pinkpop .sticker{background:#1FA3B8!important;color:#fff!important}.accent-pinkpop .sticker *{color:#fff!important}
+.accent-pinkpop .boogie-sub,.accent-pinkpop .boogie-sub a{color:#1FA3B8!important}
+.accent-pinkpop .groups-band a.btn.btn-ghost{color:#1FA3B8!important;border-color:#1FA3B8!important}
+.accent-pinkpop .arrow span,.accent-pinkpop a .arrow,.accent-pinkpop .arrow [aria-hidden]{color:#1FA3B8!important}
