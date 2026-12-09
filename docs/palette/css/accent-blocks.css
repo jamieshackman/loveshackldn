@@ -85,4 +85,4 @@
 @media (max-width:900px){.accent-blocks .stk{width:72px!important}}
 @media (max-width:600px){.accent-blocks .stk{display:none}}
 .accent-blocks .groups-band::after{display:none!important}
-.accent-blocks .mission-band p:nth-of-type(2){color:#fff!important}
+.accent-blocks .mission-band p:nth-of-type(2){color:#fff!important}.accent-blocks .marquee{background:#4E9DB8!important}.accent-blocks .marquee *{color:#fff!important}
