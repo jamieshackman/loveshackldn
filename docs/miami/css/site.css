@@ -954,3 +954,6 @@ hr.sec-break{margin:0 auto}
 @media (max-width:520px){.open-badge{display:none}.site-header .logo{margin-right:auto}.head-gift{padding:8px 10px;font-size:12px}}
 .site-header .nav a.nav-gift{border:2px solid currentColor;padding:8px 12px;text-decoration:none}
 .site-header .nav a.nav-gift:hover{background:#fff;color:var(--btn)}
+/* The space: deeper bottom row */
+@media (min-width:801px){.vg-4,.vg-5,.vg-6{grid-row:span 2}}
+@media (max-width:800px){.vg-5{grid-row:span 2}.vg-6{grid-column:span 2;grid-row:span 2}}
