@@ -53,7 +53,6 @@ DROPPED = {"wonky": "stirred", "noodles": "g-trio", "ramen": "mushtoast", "ramen
            "hispi": "cauli", "brulee": "g-toffee", "bloody": "bloody-bar", "smoothie": "g-sentia"}
 ALL_PHOTOS = ["tickle", "mushtoast", "cauli", "frenchtoast", "karaage", "stirred", "skewers", "g-trio", "g-negroni",
               "bar-room", "sage-negroni", "g-burger", "lunch-spread", "g-umbrellas", "g-toffee", "g-lounge", "chicas"]
-VENUE_SHOTS = {"bar-room", "g-umbrellas", "g-lounge", "chicas"}
 
 
 def resolve(key):
@@ -104,13 +103,6 @@ def collage(keys, cols=4):
     keys = list(keys)
     rng = random.Random("|".join(keys))
     rng.shuffle(keys)
-    # keep venue/people shots apart: spread them evenly between the food and drink shots
-    ven = [k for k in keys if k in VENUE_SHOTS]; food = [k for k in keys if k not in VENUE_SHOTS]
-    if ven and food:
-        step = len(keys) / len(ven); slots = {int(step * i + step / 2) for i in range(len(ven))}
-        vi, fi, keys = iter(ven), iter(food), []
-        for i in range(len(ven) + len(food)):
-            keys.append(next(vi) if i in slots else next(fi))
     big = [(1, 1)] * 7 + [(2, 1)] * 2 + [(1, 2)] * 2 + [(2, 2)]
     small = [(1, 1)] * 3 + [(2, 1), (1, 2)]
     desk = mob = None
@@ -119,25 +111,6 @@ def collage(keys, cols=4):
         desk = _pack(len(keys), 4, rng, big)
     while not mob:
         mob = _pack(len(keys), 2, rng, small)
-    def touching(lay):
-        R = [lay[i] for i, k in enumerate(keys) if k in VENUE_SHOTS]
-        for a in range(len(R)):
-            for b2 in range(a + 1, len(R)):
-                c1, r1, w1, h1 = R[a]; c2, r2, w2, h2 = R[b2]
-                if c1 <= c2 + w2 and c2 <= c1 + w1 and r1 <= r2 + h2 and r2 <= r1 + h1:
-                    return True
-        return False
-    tries = 0
-    while touching(desk) and tries < 2000:
-        tries += 1
-        cand = _pack(len(keys), 4, rng, big)
-        if cand and max(r + h for c, r, w, h in cand) <= limit:
-            desk = cand
-    tries = 0
-    while touching(mob) and tries < 2000:
-        tries += 1
-        cand = _pack(len(keys), 2, rng, small)
-        if cand: mob = cand
     attrs = []
     for (c, r, w, h), (mc, mr, mw, mh) in zip(desk, mob):
         attrs.append(f'class="tile" style="--c:{c+1};--r:{r+1};--w:{w};--h:{h};--mc:{mc+1};--mr:{mr+1};--mw:{mw};--mh:{mh}"')
