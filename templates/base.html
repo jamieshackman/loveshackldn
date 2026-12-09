@@ -65,7 +65,7 @@
   <a href="tel:{{ site.phone_intl }}">Call</a>
 </nav>
 <footer class="site-footer">
-  <div class="foot-book">
+  <div class="foot-book">{% if accent in ("palette","blocks") %}<img class="stk" src="/img/stk-butterfly.png" alt="" aria-hidden="true" loading="lazy" style="width:110px;right:16%;bottom:14px;--r:-14deg"><img class="stk" src="/img/stk-starguy.png" alt="" aria-hidden="true" loading="lazy" style="width:100px;left:12%;top:18px;--r:6deg">{% endif %}
     <h2 class="foot-book-h">Book a table</h2>
     <p>The arches fill up fast, especially Fridays and Saturdays. Save yourself the heartbreak and book ahead.</p>
     <p class="foot-book-addr">{{ site.address.street }}, {{ site.address.locality }} {{ site.address.postcode }}<br><a href="tel:{{ site.phone_intl }}">{{ site.phone }}</a> · <a href="mailto:{{ site.emails.hello }}">{{ site.emails.hello }}</a></p>

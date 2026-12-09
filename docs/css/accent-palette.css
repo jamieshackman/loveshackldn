@@ -78,3 +78,9 @@
 .accent-palette .foot-book::after{content:"";position:absolute;z-index:0;right:3%;top:16px;width:min(8vw,96px);aspect-ratio:450/660;background:url(../img/squiggle-wiggle-accent-palette.svg) no-repeat center/contain;filter:brightness(0) invert(1);opacity:.55;transform:rotate(18deg);pointer-events:none}
 @media (max-width:800px){.accent-palette .page-hero::after,.accent-palette .foot-book::before{display:none}}
 .accent-palette .page-hero::after{bottom:auto;top:40px;right:2%;width:min(7vw,90px)}
+/* ===== Retro stickers ===== */
+.accent-palette main > section,.accent-palette .foot-book{position:relative}
+.accent-palette .stk{position:absolute;z-index:3;height:auto;transform:rotate(var(--r,0deg));pointer-events:none;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.18));transition:transform .4s}
+.accent-palette .fp-feature,.accent-palette .groups-band,.accent-palette .bg-tint,.accent-palette .reviews,.accent-palette .mission-band{overflow:visible}
+@media (max-width:900px){.accent-palette .stk{width:72px!important}}
+@media (max-width:600px){.accent-palette .stk{display:none}}

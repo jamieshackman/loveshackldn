@@ -77,4 +77,5 @@
 .accent-blocks .foot-book::before{content:"";position:absolute;z-index:0;left:2%;bottom:12px;width:min(14vw,170px);aspect-ratio:560/390;background:url(../img/squiggle-loop-accent-blocks.svg) no-repeat center/contain;filter:brightness(0) invert(1);opacity:.55;transform:rotate(6deg);pointer-events:none}
 .accent-blocks .foot-book::after{content:"";position:absolute;z-index:0;right:3%;top:16px;width:min(8vw,96px);aspect-ratio:450/660;background:url(../img/squiggle-wiggle-accent-blocks.svg) no-repeat center/contain;filter:brightness(0) invert(1);opacity:.55;transform:rotate(18deg);pointer-events:none}
 @media (max-width:800px){.accent-blocks .page-hero::after,.accent-blocks .foot-book::before{display:none}}
+.accent-blocks .page-hero::after{bottom:auto;top:40px;right:2%;width:min(7vw,90px)}
 .accent-blocks .mission-band p:nth-of-type(2){color:#fff!important}
