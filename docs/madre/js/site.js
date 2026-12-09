@@ -328,3 +328,41 @@
     lsTrack(n);
   });
 })();
+
+// Gift voucher pop-up: once every 14 days, after 15s or half a page of scrolling, never over the cookie banner
+(function () {
+  var box = document.getElementById('vpop');
+  if (!box) return;
+  if (/gift-vouchers|\/book\/|\/privacy\//.test(location.pathname)) return;
+  var KEY = 'ls_vpop', DAYS = 14;
+  try { var last = +localStorage.getItem(KEY); if (last && Date.now() - last < DAYS * 864e5) return; } catch (e) {}
+  var shown = false, lastFocus;
+  function show() {
+    if (shown) return;
+    var c = document.getElementById('consent');
+    if (c && !c.hidden) { setTimeout(show, 4000); return; }
+    shown = true; lastFocus = document.activeElement;
+    box.hidden = false; requestAnimationFrame(function () { box.classList.add('on'); });
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    var x = box.querySelector('.vpop-x'); if (x) x.focus();
+    window.removeEventListener('scroll', onScroll);
+  }
+  function hide() {
+    box.classList.remove('on');
+    setTimeout(function () { box.hidden = true; }, 250);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function onScroll() {
+    var h = document.documentElement;
+    if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.5) show();
+  }
+  setTimeout(show, 15000);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  box.addEventListener('click', function (e) {
+    if (e.target === box || e.target.closest('[data-vpop-close]')) {
+      if (e.target.closest('a')) { box.hidden = true; return; }
+      hide();
+    }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) hide(); });
+})();

@@ -144,6 +144,19 @@
   </div>
   <form class="chat-form"><label class="vh" for="chat-q">Your question</label><input id="chat-q" autocomplete="off" placeholder="Ask anything…"><button type="submit">Send</button></form>
 </section>
+<div class="vpop" id="vpop" role="dialog" aria-modal="true" aria-labelledby="vpop-h" hidden>
+  <div class="vpop-card">
+    <button class="vpop-x" type="button" aria-label="Close" data-vpop-close>&times;</button>
+    <div class="vpop-img"><img src="{{ ph('sage-negroni', 700, 700) }}" alt="" loading="lazy"></div>
+    <div class="vpop-body">
+      <p class="vpop-eye">[ Gift vouchers ]</p>
+      <h2 id="vpop-h">Give a night under the arches</h2>
+      <p>Food, cocktails and a good night out. Any amount, emailed instantly with a QR code.</p>
+      <a class="btn btn-pink" href="{{ site.gift_url }}" data-vpop-close>Buy a gift voucher</a>
+      <a class="vpop-more" href="/gift-vouchers/" data-vpop-close>How it works &rarr;</a>
+    </div>
+  </div>
+</div>
 <div class="consent" id="consent" role="dialog" aria-label="Cookie choices" hidden>
   <p><strong>Cookies?</strong> We'd like to use analytics and advertising cookies to see what's working and which ads bring people in. Nothing loads unless you say yes. <a href="/privacy/#cookies">More info</a></p>
   <div class="consent-btns"><button class="btn btn-ghost btn-sm" type="button" data-consent="no">Essential only</button><button class="btn btn-pink btn-sm" type="button" data-consent="yes">Accept</button></div>
