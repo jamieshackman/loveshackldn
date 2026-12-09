@@ -23,11 +23,11 @@
 <link rel="preconnect" href="https://static.wixstatic.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Roboto+Mono:wght@400;500;700{% if theme in ('warm', 'miami', 'gta', 'teal', 'diva') %}&family=Archivo:wdth,wght@62..125,400..900{% elif theme %}&family=Instrument+Serif:ital@0;1{% endif %}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v={{ build_id }}">
-{% if theme %}<link rel="stylesheet" href="/css/{{ theme }}.css?v={{ build_id }}">{% endif %}
+{% if theme %}<link rel="stylesheet" href="/css/{{ theme }}.css?v={{ build_id }}">{% endif %}{% if accent %}<link rel="stylesheet" href="/css/accent-{{ accent }}.css?v={{ build_id }}">{% endif %}
 {% for block in jsonld %}<script type="application/ld+json">{{ block|tojson }}</script>
 {% endfor %}
 </head>
-<body{% if theme %} class="theme-{{ theme }}"{% endif %}>
+<body{% if theme %} class="theme-{{ theme }}{% if accent %} accent-{{ accent }}{% endif %}"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
 <div class="announce" id="announce"><a href="/christmas/">🎄 Christmas parties at the Shack: now booking →</a><button type="button" aria-label="Hide announcement" data-close-announce>×</button></div>
 <header class="site-header">

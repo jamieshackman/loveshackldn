@@ -213,6 +213,7 @@ env.globals["chat_data"] = chat_data
 env.globals["ls_config"] = {"ga4": site["analytics"].get("ga4_id", ""), "pixel": site["analytics"].get("meta_pixel_id", "")}
 env.filters["money"] = money
 env.globals["theme"] = os.environ.get("THEME", "")
+env.globals["accent"] = os.environ.get("ACCENT", "")
 MISSION = "Gently trying to normalise veganism by making delicious things without hurting animals or the planet."
 env.globals["MISSION"] = MISSION
 VENUE = ["video:dj-night", "v-gig", "v-bar", "tarot", "v-backbar", "bunker-crowd", "bunker-dance"]

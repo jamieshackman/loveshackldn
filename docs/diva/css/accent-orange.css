@@ -1,0 +1,13 @@
+/* Diva + orange: original Love Shack orange (#F05A1E) mixed in with the pink and teal */
+.accent-orange{--ls-orange:#F05A1E}
+.accent-orange hr.sec-break{background:#F05A1E}
+.accent-orange .eyebrow{color:#F05A1E!important}
+.accent-orange .eyebrow.eyebrow-box{background:#F05A1E;color:#fff!important}
+.accent-orange .arrow span,.accent-orange a .arrow,.accent-orange .arrow [aria-hidden]{color:#F05A1E!important}
+.accent-orange .marquee{background:#F05A1E!important}.accent-orange .marquee *{color:#fff!important}
+.accent-orange .sticker{background:#F05A1E!important;color:#fff!important}
+.accent-orange .sticker *{color:#fff!important}
+.accent-orange .boogie-sub a{text-decoration-color:#F05A1E}
+.accent-orange .groups-band a.btn.btn-ghost{color:#F05A1E!important;border-color:#F05A1E!important}
+.accent-orange .vpop-eye{color:#F05A1E}
+.accent-orange .site-header .nav a:hover{color:#FFD3BD}
