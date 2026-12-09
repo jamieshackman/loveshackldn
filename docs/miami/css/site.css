@@ -957,3 +957,7 @@ hr.sec-break{margin:0 auto}
 /* The space: deeper bottom row */
 @media (min-width:801px){.vg-4,.vg-5,.vg-6{grid-row:span 2}}
 @media (max-width:800px){.vg-5{grid-row:span 2}.vg-6{grid-column:span 2;grid-row:span 2}}
+.space-tag{margin:28px auto 8px;text-align:center;font:900 clamp(22px,2.6vw,36px)/1.15 var(--display),sans-serif;text-transform:uppercase;color:var(--btn)}
+.space-tag a{color:inherit;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.theme-diva .space-tag{color:#F5054F}
+.theme-diva .space-tag a{text-decoration-color:#1FA3B8}
