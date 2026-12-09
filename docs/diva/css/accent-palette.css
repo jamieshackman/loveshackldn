@@ -17,12 +17,33 @@
 .accent-palette section.bg-ink:has(.fan-h) h3{color:#F4680A!important}
 /* Offset colour blocks behind photos */
 .accent-palette .card-link .ph,.accent-palette .groups-row .ph{box-shadow:12px 12px 0 #F99D45}
-.accent-palette section.bg-ink:has(.fan-h) .ph{box-shadow:12px 12px 0 #4E9DB8}
+.accent-palette section.bg-ink:has(.fan-h) .arch{box-shadow:12px 12px 0 #F4680A}
 .accent-palette .cc-pair .cc-cow{box-shadow:-14px 14px 0 #F99D45}
 .accent-palette .mm-photos .ph{box-shadow:10px 10px 0 #F99D45}
 /* Mushroom Mondays sticker: tilted, with a shadow block */
-.accent-palette .sticker{transform:rotate(-6deg);box-shadow:8px 8px 0 #F99D45}
+.accent-palette .sticker{transform:rotate(-6deg)!important;box-shadow:10px 10px 0 #1E2A30!important}
 /* Reviews: cards on Alabaster with a Pacific Blue edge */
 .accent-palette .reviews figure{background:#F0EBE5;border-left:8px solid #4E9DB8;padding:22px 24px}
 /* Group section on Alabaster */
 .accent-palette .groups-band{background:#F0EBE5}
+
+/* ===== Round 2: contrasting design features ===== */
+/* "100% VEGAN" rubber-stamp badge on the photo mosaic */
+.accent-palette .strip{position:relative}
+.accent-palette .strip::after{content:"100% VEGAN";position:absolute;z-index:3;right:4%;top:26px;width:150px;height:150px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-align:center;background:#4E9DB8;color:#fff;border:5px dashed #F99D45;
+  font:900 26px/1 var(--display),sans-serif;letter-spacing:.02em;transform:rotate(12deg);box-shadow:8px 8px 0 #F4680A;pointer-events:none;padding:10px}
+@media (max-width:700px){.accent-palette .strip::after{width:104px;height:104px;font-size:18px;top:12px}}
+/* Arch shape (like the railway arches) behind the "Eat. Drink. Boogie." heading */
+.accent-palette .h-black{position:relative;z-index:0;display:inline-block}
+.accent-palette .h-black::before{content:"";position:absolute;z-index:-1;left:-28px;top:-34px;width:220px;height:200px;border-radius:110px 110px 0 0;background:#B4D5DD}
+/* Mission band: Pacific Blue with an angled top and bottom edge, Royal Orange text */
+.accent-palette .mission-band{background:#4E9DB8!important;clip-path:polygon(0 6%,100% 0,100% 94%,0 100%);padding:clamp(80px,10vw,140px) 0}
+.accent-palette .mission-band *{color:#fff!important}
+.accent-palette .mission-band p:nth-of-type(2){color:#F99D45!important}
+/* Chunky striped dividers between sections */
+.accent-palette hr.sec-break{height:14px;max-width:none;margin:0;background:repeating-linear-gradient(-45deg,#F4680A 0 14px,#F99D45 14px 28px,#4E9DB8 28px 42px,#B4D5DD 42px 56px)}
+/* Big Royal Orange circle behind the Climate Count heading */
+.accent-palette .bg-tint .wrap{position:relative}
+.accent-palette .bg-tint h2{position:relative;z-index:0}
+.accent-palette .bg-tint h2::before{content:"";position:absolute;z-index:-1;right:-40px;top:-60px;width:260px;height:260px;border-radius:50%;background:#F99D45;opacity:.55}
