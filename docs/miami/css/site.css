@@ -976,3 +976,6 @@ hr.sec-break{margin:0 auto}
 .prose .sunny-band.has-img{grid-template-columns:1fr}
 .prose .sunny-band.has-img .sunny-img{grid-row:auto;height:240px;min-height:0}
 .prose .sunny-band.has-img>span{grid-column:1}
+.boogie-sub{margin:10px 0 0;font-size:17px;max-width:620px}
+.boogie-sub a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.theme-diva .boogie-sub,.theme-diva .boogie-sub a{color:#F5054F!important}
