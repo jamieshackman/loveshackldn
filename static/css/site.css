@@ -990,3 +990,4 @@ hr.sec-break{margin:0 auto}
 @media (max-width:800px){.groups-row{grid-template-columns:1fr;gap:20px}.groups-row .ph{height:240px}}
 .theme-diva .groups-band a.btn.btn-ghost{color:#F5054F!important;border-color:#F5054F!important;background:transparent!important}
 @media (min-width:900px){.sunny-band.has-img .sunny-img{max-height:none;height:100%;align-self:stretch;grid-row:1/-1}}
+@media (min-width:900px){.sunny-band.has-img .sunny-img{height:auto;min-height:240px;contain:size;align-self:stretch;object-fit:cover;object-position:center 55%}}
