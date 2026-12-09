@@ -96,7 +96,7 @@ def _pack(n, cols, rng, sizes):
     return out
 
 
-TALL = {"chicas"}
+TALL = {"chicas", "g-burger"}
 
 
 def collage(keys, cols=4):
