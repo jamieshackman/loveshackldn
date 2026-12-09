@@ -991,3 +991,5 @@ hr.sec-break{margin:0 auto}
 .theme-diva .groups-band a.btn.btn-ghost{color:#F5054F!important;border-color:#F5054F!important;background:transparent!important}
 @media (min-width:900px){.sunny-band.has-img .sunny-img{max-height:none;height:100%;align-self:stretch;grid-row:1/-1}}
 @media (min-width:900px){.sunny-band.has-img .sunny-img{height:auto;min-height:240px;contain:size;align-self:stretch;object-fit:cover;object-position:center 55%}}
+.eyebrow.eyebrow-box{display:inline-block;padding:8px 14px;font-weight:900;font-size:15px;background:#1FA3B8;color:#fff!important;letter-spacing:.14em}
+.theme-diva .eyebrow.eyebrow-box{color:#fff!important}
