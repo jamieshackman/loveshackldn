@@ -708,7 +708,12 @@ fp_body = f'''<nav class="fp-jump" aria-label="On this page"><a href="#fungi">Fu
 <div class="space-body"><div class="prose">
 <p style="font-size:19px">Mushrooms are the backbone of our kitchen. Oyster mushrooms get shredded into duck and fried into wings, king oysters become chick'n, Lion's Mane is seared like a steak, and shiitake turns up in the butter, the bacon and even the pudding.</p>
 <p>They're also one of the lowest-impact proteins going: grown indoors on things like straw and sawdust, with little water and no sunlight. That's why our Lion's Mane steak uses 99% less water than the beef version.</p>
-<p><a class="arrow" href="/impact/">How we count it <span aria-hidden="true">→</span></a></p></div>
+<p><a class="arrow" href="/impact/">How we count it <span aria-hidden="true">→</span></a></p><a class="sunny-band" href="{site["sunny_url"]}" target="_blank" rel="noopener" data-rv>
+  <span class="sunny-eye">[ Made by us ]</span>
+  <span class="sunny-h">Take the Lion's Mane home</span>
+  <span class="sunny-p">Sunny Farm Shrooms is our own Lion's Mane tincture, made from the same mushroom we sear into steaks. Super strength, in a 50ml dropper bottle.</span>
+  <span class="btn sunny-btn">Shop Sunny Farm Shrooms &rarr;</span>
+</a></div>
 <div class="pair"><div class="ph p1" data-par="0.05"><img src="{ph('duck', 900, 1100)}" alt="{alt('duck')}" loading="lazy"></div><div class="ph p2"><img src="{ph('ramen', 600, 600)}" alt="{alt('ramen')}" loading="lazy"></div></div></div>
 
 <div class="fp-cols">

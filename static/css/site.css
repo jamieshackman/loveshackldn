@@ -938,3 +938,13 @@ hr.sec-break{margin:0 auto}
 @media (max-width:640px){.vpop-card{grid-template-columns:1fr}.vpop-img img{min-height:0;height:180px}.vpop-body{padding:24px 22px}.vpop-x{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}}
 @media (prefers-reduced-motion:reduce){.vpop,.vpop-card{transition:none}}
 .theme-diva .vpop-body .btn{background:#F5054F!important;border-color:#F5054F!important;color:#fff!important}
+/* Sunny Farm Shrooms promo */
+.sunny-band{display:grid;gap:10px;margin:32px 0 0;padding:28px 32px;background:#1FA3B8;color:#fff;text-decoration:none;border:0}
+.sunny-band:hover{filter:brightness(1.05)}
+.sunny-eye{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.sunny-h{font:900 clamp(30px,4vw,52px)/.95 var(--display),sans-serif;text-transform:uppercase}
+.sunny-p{max-width:640px;font-size:18px}
+.sunny-btn{justify-self:start;background:#fff!important;color:#0E7C86!important;border-color:#fff!important;margin-top:6px}
+.prose .sunny-band{margin-top:28px}
+@media (min-width:900px){.wrap>.sunny-band{grid-template-columns:1fr auto;align-items:end}.wrap>.sunny-band .sunny-eye,.wrap>.sunny-band .sunny-h,.wrap>.sunny-band .sunny-p{grid-column:1}.wrap>.sunny-band .sunny-btn{grid-column:2;grid-row:2/span 2}}
+.theme-diva .sunny-btn{color:#0E7C86!important}
