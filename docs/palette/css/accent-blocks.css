@@ -1,0 +1,43 @@
+/* New palette: Spanish Orange F4680A (main), Royal Orange F99D45, Alabaster F0EBE5, Light Blue B4D5DD, Pacific Blue 4E9DB8 */
+.accent-blocks .eyebrow.eyebrow-box{background:#4E9DB8!important;color:#fff!important}
+.accent-blocks .marquee{background:#FF7AA2!important}.accent-blocks .marquee *{color:#2B1B1B!important}
+.accent-blocks .sticker{background:#4E9DB8!important;color:#fff!important}.accent-blocks .sticker *{color:#fff!important}
+.accent-blocks .boogie-sub,.accent-blocks .boogie-sub a{color:#4E9DB8!important}
+.accent-blocks .groups-band a.btn.btn-ghost{color:#4E9DB8!important;border-color:#4E9DB8!important}
+.accent-blocks .arrow span,.accent-blocks a .arrow,.accent-blocks .arrow [aria-hidden]{color:#4E9DB8!important}
+.accent-blocks .bg-tint{background:#CDEDF2!important}
+.accent-blocks .sunny-band{background:#4E9DB8}
+.accent-blocks .btn:hover,.accent-blocks a.btn:hover{filter:none}
+
+/* ===== Colour blocks & design features (palette copy only) ===== */
+/* Fan faves: full-width Light Blue block with a scalloped top edge */
+.accent-blocks section.bg-ink:has(.fan-h){background:#CDEDF2!important;position:relative}
+.accent-blocks section.bg-ink:has(.fan-h) :is(h3,p){color:#1E2A30!important}
+.accent-blocks section.bg-ink:has(.fan-h) h3{color:#F4680A!important}
+/* Offset colour blocks behind photos */
+.accent-blocks .card-link .ph,.accent-blocks .groups-row .ph{box-shadow:12px 12px 0 #FF7AA2}
+.accent-blocks section.bg-ink:has(.fan-h) .arch{box-shadow:12px 12px 0 #F4680A}
+.accent-blocks .cc-pair .cc-cow{box-shadow:-14px 14px 0 #FF7AA2}
+.accent-blocks .mm-photos .ph{box-shadow:10px 10px 0 #FF7AA2}
+/* Mushroom Mondays sticker: tilted, with a shadow block */
+.accent-blocks .sticker{transform:rotate(-6deg)!important;box-shadow:10px 10px 0 #1E2A30!important}
+/* Reviews: cards on Alabaster with a Pacific Blue edge */
+.accent-blocks .reviews figure{background:#F0EBE5;border-left:8px solid #4E9DB8;padding:22px 24px}
+/* Group section on Alabaster */
+.accent-blocks .groups-band{background:#F0EBE5}
+
+/* ===== Round 2: contrasting design features ===== */
+/* Arch shape (like the railway arches) behind the "Eat. Drink. Boogie." heading */
+.accent-blocks .h-black{position:relative;z-index:0;display:inline-block}
+.accent-blocks .h-black::before{content:"";position:absolute;z-index:-1;left:-22px;top:-46px;width:150px;height:120px;border-radius:75px 75px 0 0;background:#CDEDF2}
+/* Mission band: Pacific Blue with an angled top and bottom edge, Royal Orange text */
+.accent-blocks .mission-band{background:#4E9DB8!important;clip-path:polygon(0 6%,100% 0,100% 94%,0 100%);padding:clamp(80px,10vw,140px) 0}
+.accent-blocks .mission-band *{color:#fff!important}
+.accent-blocks .mission-band p:nth-of-type(2){color:#FF7AA2!important}
+/* Big Royal Orange circle behind the Climate Count heading */
+.accent-blocks .bg-tint .wrap{position:relative}
+.accent-blocks .bg-tint h2{position:relative;z-index:0}
+.accent-blocks .bg-tint h2::before{content:"";position:absolute;z-index:-1;right:-40px;top:-60px;width:260px;height:260px;border-radius:50%;background:#FF7AA2;opacity:.55}
+
+.accent-blocks .boogie-sub{position:relative;z-index:1}
+.accent-blocks .mission-band p:nth-of-type(2){color:#fff!important}
