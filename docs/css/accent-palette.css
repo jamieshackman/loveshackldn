@@ -40,3 +40,13 @@
 .accent-palette .bg-tint h2::before{content:"";position:absolute;z-index:-1;right:-40px;top:-60px;width:260px;height:260px;border-radius:50%;background:#F99D45;opacity:.55}
 
 .accent-palette .boogie-sub{position:relative;z-index:1}
+
+/* ===== Retro flourishes (SVGs in /img, colours per copy) ===== */
+.accent-palette .mission-band{position:relative;overflow:hidden}
+.accent-palette .mission-band::after{content:"";position:absolute;right:-40px;bottom:6%;width:min(34vw,420px);aspect-ratio:950/690;background:url(../img/flourish-ribbon-accent-palette.svg) no-repeat center/contain;pointer-events:none}
+.accent-palette .mission-band::before{content:"";position:absolute;left:-60px;top:8%;width:min(22vw,260px);aspect-ratio:950/690;background:url(../img/flourish-ribbon-accent-palette.svg) no-repeat center/contain;transform:scaleX(-1) rotate(8deg);opacity:.9;pointer-events:none}
+.accent-palette .mission-band .wrap{position:relative;z-index:1}
+.accent-palette .groups-band{position:relative;overflow:hidden}
+.accent-palette .groups-band::after{content:"";position:absolute;right:0;top:0;width:min(30vw,360px);height:100%;background:url(../img/flourish-waves-accent-palette.svg) no-repeat right top/contain;pointer-events:none;opacity:.95}
+.accent-palette .groups-band .wrap{position:relative;z-index:1}
+@media (max-width:800px){.accent-palette .mission-band::before{display:none}.accent-palette .mission-band::after{width:46vw;opacity:.5}.accent-palette .groups-band::after{width:40vw;opacity:.35}}
