@@ -196,3 +196,5 @@
 .theme-diva .site-header .nav a.nav-gift:hover{background:#fff;color:#F5054F;text-decoration:none}
 .theme-diva .site-header .nav a.btn:not(.nav-gift){background:#fff!important;color:#F5054F!important;border-color:#fff!important}
 .theme-diva .site-header .nav a.btn:not(.nav-gift):hover{background:#FFE8EE!important;color:#F5054F!important}
+/* Eat. Drink. Boogie. in pink */
+.theme-diva .section h2.h-black,.theme-diva .section h2.h-black *{color:#F5054F!important}
