@@ -52,7 +52,7 @@ ALIAS = {"wings": "duck", "mushrooms": "ramen", "rum": "bloody-bar", "cocktail":
 DROPPED = {"wonky": "stirred", "noodles": "g-trio", "ramen": "mushtoast", "ramen-side": "mushtoast", "ramen-top": "g-soup",
            "hispi": "cauli", "brulee": "g-toffee", "bloody": "bloody-bar", "smoothie": "g-sentia"}
 ALL_PHOTOS = ["tickle", "mushtoast", "cauli", "frenchtoast", "karaage", "stirred", "skewers", "g-trio", "g-negroni",
-              "bar-room", "sage-negroni", "g-burger", "lunch-spread", "g-umbrellas", "g-toffee", "g-lounge", "chicas"]
+              "bar-room", "sage-negroni", "g-burger", "lunch-spread", "g-umbrellas", "g-toffee", "g-lounge", "chicas", "savoy"]
 
 
 def resolve(key):
@@ -96,6 +96,9 @@ def _pack(n, cols, rng, sizes):
     return out
 
 
+TALL = {"chicas"}
+
+
 def collage(keys, cols=4):
     """Random mosaic: mixed big, wide, tall and small tiles that always fill the grid exactly.
     Desktop and mobile get separate layouts. Seeded by the photo list so a page is stable between builds."""
@@ -107,9 +110,11 @@ def collage(keys, cols=4):
     small = [(1, 1)] * 3 + [(2, 1), (1, 2)]
     desk = mob = None
     limit = -(-len(keys) * 3 // 8)  # keep the mosaic about as compact as a plain grid plus a few feature tiles
-    while not desk or max(r + h for c, r, w, h in desk) > limit:
+    tall = [i for i, k in enumerate(keys) if k in TALL]  # photos that must sit in a full-height portrait tile
+    ok = lambda lay: lay and all(lay[i][2] == 1 and lay[i][3] == 2 for i in tall)
+    while not ok(desk) or max(r + h for c, r, w, h in desk) > limit:
         desk = _pack(len(keys), 4, rng, big)
-    while not mob:
+    while not ok(mob):
         mob = _pack(len(keys), 2, rng, small)
     attrs = []
     for (c, r, w, h), (mc, mr, mw, mh) in zip(desk, mob):
