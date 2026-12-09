@@ -55,3 +55,14 @@
 .accent-palette .mission-band::after{z-index:0;width:min(24vw,300px);right:-30px;bottom:-10px}
 .accent-palette .mission-band::before{z-index:0;width:min(16vw,200px);left:-50px;top:4%}
 .accent-palette .groups-band::after{z-index:0;top:auto;bottom:0;height:60%;width:min(20vw,240px);background-position:right bottom}
+
+/* ===== Hand-drawn squiggles ===== */
+.accent-palette .fan-h::after{content:"";display:inline-block;width:1.6em;height:1.1em;margin-left:.25em;vertical-align:-.05em;background:url(../img/squiggle-loop-accent-palette.svg) no-repeat center/contain}
+.accent-palette .reviews{position:relative;overflow:hidden}
+.accent-palette .reviews > *{position:relative;z-index:1}
+.accent-palette .reviews::after{content:"";position:absolute;z-index:0;right:3%;top:14px;width:min(10vw,120px);aspect-ratio:450/660;background:url(../img/squiggle-wiggle-accent-palette.svg) no-repeat center/contain;transform:rotate(12deg);pointer-events:none}
+.accent-palette .bg-tint{position:relative;overflow:hidden}
+.accent-palette .bg-tint > *{position:relative;z-index:1}
+.accent-palette .bg-tint::after{content:"";position:absolute;z-index:0;right:2%;bottom:18px;width:min(16vw,200px);aspect-ratio:560/390;background:url(../img/squiggle-loop-accent-palette.svg) no-repeat center/contain;transform:rotate(-8deg);pointer-events:none}
+.accent-palette .site-footer,.accent-palette footer.site-footer{position:relative}
+@media (max-width:800px){.accent-palette .reviews::after{width:70px;opacity:.6}.accent-palette .bg-tint::after{width:110px;opacity:.6}}
