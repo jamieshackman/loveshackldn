@@ -8,3 +8,21 @@
 .accent-palette .bg-tint{background:#B4D5DD!important}
 .accent-palette .sunny-band{background:#4E9DB8}
 .accent-palette .btn:hover,.accent-palette a.btn:hover{filter:none}
+
+/* ===== Colour blocks & design features (palette copy only) ===== */
+/* Fan faves: full-width Light Blue block with a scalloped top edge */
+.accent-palette section.bg-ink:has(.fan-h){background:#B4D5DD!important;position:relative;margin-top:28px}
+.accent-palette section.bg-ink:has(.fan-h)::before{content:"";position:absolute;left:0;right:0;top:-27px;height:28px;background:radial-gradient(circle at 20px 28px,#B4D5DD 20px,transparent 21px) 0 0/40px 28px repeat-x}
+.accent-palette section.bg-ink:has(.fan-h) :is(h3,p){color:#1E2A30!important}
+.accent-palette section.bg-ink:has(.fan-h) h3{color:#F4680A!important}
+/* Offset colour blocks behind photos */
+.accent-palette .card-link .ph,.accent-palette .groups-row .ph{box-shadow:12px 12px 0 #F99D45}
+.accent-palette section.bg-ink:has(.fan-h) .ph{box-shadow:12px 12px 0 #4E9DB8}
+.accent-palette .cc-pair .cc-cow{box-shadow:-14px 14px 0 #F99D45}
+.accent-palette .mm-photos .ph{box-shadow:10px 10px 0 #F99D45}
+/* Mushroom Mondays sticker: tilted, with a shadow block */
+.accent-palette .sticker{transform:rotate(-6deg);box-shadow:8px 8px 0 #F99D45}
+/* Reviews: cards on Alabaster with a Pacific Blue edge */
+.accent-palette .reviews figure{background:#F0EBE5;border-left:8px solid #4E9DB8;padding:22px 24px}
+/* Group section on Alabaster */
+.accent-palette .groups-band{background:#F0EBE5}
