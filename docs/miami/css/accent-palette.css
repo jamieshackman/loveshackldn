@@ -11,8 +11,7 @@
 
 /* ===== Colour blocks & design features (palette copy only) ===== */
 /* Fan faves: full-width Light Blue block with a scalloped top edge */
-.accent-palette section.bg-ink:has(.fan-h){background:#B4D5DD!important;position:relative;margin-top:28px}
-.accent-palette section.bg-ink:has(.fan-h)::before{content:"";position:absolute;left:0;right:0;top:-27px;height:28px;background:radial-gradient(circle at 20px 28px,#B4D5DD 20px,transparent 21px) 0 0/40px 28px repeat-x}
+.accent-palette section.bg-ink:has(.fan-h){background:#B4D5DD!important;position:relative}
 .accent-palette section.bg-ink:has(.fan-h) :is(h3,p){color:#1E2A30!important}
 .accent-palette section.bg-ink:has(.fan-h) h3{color:#F4680A!important}
 /* Offset colour blocks behind photos */
