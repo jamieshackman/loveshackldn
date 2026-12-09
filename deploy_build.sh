@@ -1,0 +1,10 @@
+#!/bin/sh
+# Builds every preview copy into docs/ (root, themes, diva-orange, orange).
+set -e
+rm -rf docs && BASE=/loveshackldn OUT=docs python3 build.py >/dev/null
+for t in madre warm miami gta teal diva; do BASE=/loveshackldn/$t THEME=$t OUT=docs/$t python3 build.py >/dev/null; done
+BASE=/loveshackldn/diva-orange THEME=diva ACCENT=orange OUT=docs/diva-orange python3 build.py >/dev/null
+BASE=/loveshackldn/orange THEME=diva ACCENT=pinkpop OUT=docs/orange python3 build.py >/dev/null && ./recolor_orange.sh docs/orange
+for d in docs docs/*/; do rm -f $d/_redirects $d/sitemap.xml; done
+for t in madre warm miami gta teal diva diva-orange orange; do rm -f docs/$t/robots.txt; done
+printf 'User-agent: *\nDisallow: /\n' > docs/robots.txt; touch docs/.nojekyll
