@@ -1,0 +1,10 @@
+/* New palette: Spanish Orange F4680A (main), Royal Orange F99D45, Alabaster F0EBE5, Light Blue B4D5DD, Pacific Blue 4E9DB8 */
+.accent-palette .eyebrow.eyebrow-box{background:#4E9DB8!important;color:#fff!important}
+.accent-palette .marquee{background:#F99D45!important}.accent-palette .marquee *{color:#2B1B1B!important}
+.accent-palette .sticker{background:#4E9DB8!important;color:#fff!important}.accent-palette .sticker *{color:#fff!important}
+.accent-palette .boogie-sub,.accent-palette .boogie-sub a{color:#4E9DB8!important}
+.accent-palette .groups-band a.btn.btn-ghost{color:#4E9DB8!important;border-color:#4E9DB8!important}
+.accent-palette .arrow span,.accent-palette a .arrow,.accent-palette .arrow [aria-hidden]{color:#4E9DB8!important}
+.accent-palette .bg-tint{background:#B4D5DD!important}
+.accent-palette .sunny-band{background:#4E9DB8}
+.accent-palette .btn:hover,.accent-palette a.btn:hover{filter:none}
