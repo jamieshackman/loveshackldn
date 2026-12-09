@@ -187,3 +187,7 @@
 /* Mushroom Mondays "Book Monday": white box, pink text */
 .theme-diva .bg-orange a.btn.btn-ink{background:#fff!important;color:#F5054F!important;border-color:#fff!important}
 .theme-diva .bg-orange a.btn.btn-ink:hover{background:#FFE8EE!important;color:#F5054F!important}
+/* readable text on white / outline buttons */
+.theme-diva a.btn.sunny-btn,.theme-diva .sunny-band .btn{background:#fff!important;color:#0E7C86!important;border-color:#fff!important}
+.theme-diva main:not(.bg-ink) .page-hero a.btn.btn-ghost,.theme-diva .page-hero a.btn.btn-ghost{color:#F5054F!important;border-color:#F5054F!important;background:transparent!important}
+.theme-diva .page-hero a.btn.btn-ghost:hover{background:#F5054F!important;color:#fff!important}
