@@ -50,3 +50,8 @@
 .accent-palette .groups-band::after{content:"";position:absolute;right:0;top:0;width:min(30vw,360px);height:100%;background:url(../img/flourish-waves-accent-palette.svg) no-repeat right top/contain;pointer-events:none;opacity:.95}
 .accent-palette .groups-band .wrap{position:relative;z-index:1}
 @media (max-width:800px){.accent-palette .mission-band::before{display:none}.accent-palette .mission-band::after{width:46vw;opacity:.5}.accent-palette .groups-band::after{width:40vw;opacity:.35}}
+/* flourishes sit behind text, tucked into corners */
+.accent-palette .mission-band > *,.accent-palette .groups-band > *{position:relative;z-index:1}
+.accent-palette .mission-band::after{z-index:0;width:min(24vw,300px);right:-30px;bottom:-10px}
+.accent-palette .mission-band::before{z-index:0;width:min(16vw,200px);left:-50px;top:4%}
+.accent-palette .groups-band::after{z-index:0;top:auto;bottom:0;height:60%;width:min(20vw,240px);background-position:right bottom}
