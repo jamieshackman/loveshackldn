@@ -191,3 +191,6 @@
 .theme-diva a.btn.sunny-btn,.theme-diva .sunny-band .btn{background:#fff!important;color:#0E7C86!important;border-color:#fff!important}
 .theme-diva main:not(.bg-ink) .page-hero a.btn.btn-ghost,.theme-diva .page-hero a.btn.btn-ghost{color:#F5054F!important;border-color:#F5054F!important;background:transparent!important}
 .theme-diva .page-hero a.btn.btn-ghost:hover{background:#F5054F!important;color:#fff!important}
+.theme-diva a.btn.head-gift{background:transparent!important;color:#fff!important;border:2px solid #fff!important}
+.theme-diva a.btn.head-gift:hover{background:#fff!important;color:#F5054F!important}
+.theme-diva .site-header .nav a.nav-gift:hover{background:#fff;color:#F5054F;text-decoration:none}

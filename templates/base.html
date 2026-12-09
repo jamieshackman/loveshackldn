@@ -34,6 +34,7 @@
   <div class="wrap">
     <a class="logo" href="/" aria-label="Love Shack home"><span class="lsmark" role="img" aria-label="Love Shack logo"></span></a>
     <span class="open-badge" id="open-badge" hidden></span>
+    <a class="btn btn-sm head-gift" href="/gift-vouchers/">Vouchers</a>
     <a class="btn btn-pink btn-sm head-book" href="{{ site.book_url }}">Book</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav" aria-label="Main">
@@ -45,7 +46,7 @@
       </div>
       <div class="nav-r">
       <a href="/venue-hire/"{% if section == 'hire' %} aria-current="page"{% endif %}>Venue Hire</a>
-      <a href="/gift-vouchers/"{% if section == 'gifts' %} aria-current="page"{% endif %}>Vouchers</a>
+      <a class="nav-gift" href="/gift-vouchers/"{% if section == 'gifts' %} aria-current="page"{% endif %}>Vouchers</a>
       <a href="/about/"{% if section == 'about' %} aria-current="page"{% endif %}>About</a>
       <a href="/contact/"{% if section == 'contact' %} aria-current="page"{% endif %}>Find Us</a>
       <a class="btn btn-pink btn-sm" href="{{ site.book_url }}">Book a table</a>

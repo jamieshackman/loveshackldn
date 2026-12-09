@@ -948,3 +948,9 @@ hr.sec-break{margin:0 auto}
 .prose .sunny-band{margin-top:28px}
 @media (min-width:900px){.wrap>.sunny-band{grid-template-columns:1fr auto;align-items:end}.wrap>.sunny-band .sunny-eye,.wrap>.sunny-band .sunny-h,.wrap>.sunny-band .sunny-p{grid-column:1}.wrap>.sunny-band .sunny-btn{grid-column:2;grid-row:2/span 2}}
 .theme-diva .sunny-btn{color:#0E7C86!important}
+/* Vouchers in the header: outlined box beside Book (tablet/mobile) and in the desktop nav */
+.head-gift{display:none}
+@media (max-width:1180px){.head-gift{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;font-size:13px;background:transparent!important;color:#fff!important;border:2px solid #fff!important}}
+@media (max-width:520px){.open-badge{display:none}.site-header .logo{margin-right:auto}.head-gift{padding:8px 10px;font-size:12px}}
+.site-header .nav a.nav-gift{border:2px solid currentColor;padding:8px 12px;text-decoration:none}
+.site-header .nav a.nav-gift:hover{background:#fff;color:var(--btn)}
