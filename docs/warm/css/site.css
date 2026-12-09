@@ -979,3 +979,13 @@ hr.sec-break{margin:0 auto}
 .boogie-sub{margin:10px 0 0;font-size:17px;max-width:620px}
 .boogie-sub a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .theme-diva .boogie-sub,.theme-diva .boogie-sub a{color:#F5054F!important}
+/* Lion's Mane band: shallower */
+.sunny-band.has-img .sunny-img{height:200px}
+@media (min-width:900px){.sunny-band.has-img .sunny-img{min-height:0;max-height:260px}.sunny-band.has-img .sunny-eye{margin-top:22px}.sunny-band.has-img .sunny-btn{margin-bottom:22px}.sunny-band.has-img{grid-template-columns:minmax(220px,30%) 1fr}}
+.sunny-band .sunny-h{font-size:clamp(26px,3vw,40px)}
+/* Large groups */
+.groups-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.groups-row .ph{height:360px}
+.groups-row h2{margin:6px 0 12px}
+@media (max-width:800px){.groups-row{grid-template-columns:1fr;gap:20px}.groups-row .ph{height:240px}}
+.theme-diva .groups-band a.btn.btn-ghost{color:#F5054F!important;border-color:#F5054F!important;background:transparent!important}
