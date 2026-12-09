@@ -84,3 +84,4 @@
 .accent-palette .fp-feature,.accent-palette .groups-band,.accent-palette .bg-tint,.accent-palette .reviews,.accent-palette .mission-band{overflow:visible}
 @media (max-width:900px){.accent-palette .stk{width:72px!important}}
 @media (max-width:600px){.accent-palette .stk{display:none}}
+.accent-palette .groups-band::after{display:none!important}
