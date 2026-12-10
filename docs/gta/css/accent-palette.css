@@ -85,3 +85,10 @@
 @media (max-width:900px){.accent-palette .stk{width:72px!important}}
 @media (max-width:600px){.accent-palette .stk{display:none}}
 .accent-palette .groups-band::after{display:none!important}
+/* Hard drop shadows on buttons and boxes */
+.accent-palette .btn,.accent-palette .chat-fab{box-shadow:5px 5px 0 #1E2A30;transition:transform .12s,box-shadow .12s}
+.accent-palette .btn:hover,.accent-palette .chat-fab:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #1E2A30}
+.accent-palette .btn:active{transform:translate(5px,5px);box-shadow:0 0 0 #1E2A30}
+.accent-palette .site-header .btn{box-shadow:4px 4px 0 #1E2A30}
+.accent-palette .reviews figure,.accent-palette .post-card,.accent-palette .vpop-card{box-shadow:8px 8px 0 #1E2A30}
+.accent-palette .eyebrow-box{box-shadow:4px 4px 0 #1E2A30}
