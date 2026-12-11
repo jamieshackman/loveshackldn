@@ -93,6 +93,6 @@
 .accent-blocks .reviews figure,.accent-blocks .post-card,.accent-blocks .vpop-card{box-shadow:8px 8px 0 #1E2A30}
 .accent-blocks .eyebrow-box{box-shadow:4px 4px 0 #1E2A30}
 /* Outlined (hollow) headings: Mushroom Mondays, Large groups, Climate Count */
-.accent-blocks .bg-orange .feature h2,.accent-blocks .groups-band h2,.accent-blocks .bg-tint .feature h2{-webkit-text-fill-color:transparent;-webkit-text-stroke:2px currentColor;paint-order:stroke fill}
-@media (max-width:600px){.accent-blocks .bg-orange .feature h2,.accent-blocks .groups-band h2,.accent-blocks .bg-tint .feature h2{-webkit-text-stroke-width:1.5px}}
+.accent-blocks .bg-orange .feature h2,.accent-blocks .groups-band h2,.accent-blocks .bg-tint .feature h2{-webkit-text-fill-color:#fff;color:#fff;-webkit-text-stroke:4px #111;paint-order:stroke fill}
+@media (max-width:600px){.accent-blocks .bg-orange .feature h2,.accent-blocks .groups-band h2,.accent-blocks .bg-tint .feature h2{-webkit-text-stroke-width:3px}}
 .accent-blocks .mission-band p:nth-of-type(2){color:#fff!important}.accent-blocks .marquee{background:#4E9DB8!important}.accent-blocks .marquee *{color:#fff!important}
