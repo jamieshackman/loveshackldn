@@ -92,6 +92,8 @@
 .accent-palette .site-header .btn,.accent-palette .nav-gift{box-shadow:4px 4px 0 #1E2A30}
 .accent-palette .reviews figure,.accent-palette .post-card,.accent-palette .vpop-card{box-shadow:8px 8px 0 #1E2A30}
 .accent-palette .eyebrow-box{box-shadow:4px 4px 0 #1E2A30}
-/* Outlined (hollow) headings: Mushroom Mondays, Large groups, Climate Count */
-.accent-palette .bg-orange .feature h2,.accent-palette .groups-band h2,.accent-palette .bg-tint .feature h2{-webkit-text-fill-color:#fff;color:#fff;-webkit-text-stroke:4px #111;paint-order:stroke fill}
-@media (max-width:600px){.accent-palette .bg-orange .feature h2,.accent-palette .groups-band h2,.accent-palette .bg-tint .feature h2{-webkit-text-stroke-width:3px}}
+/* Drop shadows on titles */
+.accent-palette :is(h1,h2){text-shadow:4px 4px 0 #1E2A30}
+.accent-palette .bg-orange .feature h2,.accent-palette .groups-band h2,.accent-palette .bg-tint .feature h2{color:#fff!important;-webkit-text-fill-color:#fff}
+.accent-palette .site-footer h2:not(.foot-book-h){text-shadow:none}
+@media (max-width:600px){.accent-palette :is(h1,h2){text-shadow:3px 3px 0 #1E2A30}}
