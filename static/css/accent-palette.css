@@ -94,6 +94,6 @@
 .accent-palette .eyebrow-box{box-shadow:4px 4px 0 #1E2A30}
 /* Drop shadows on titles */
 .accent-palette :is(h1,h2){text-shadow:4px 4px 0 #1E2A30}
-.accent-palette .bg-orange .feature h2,.accent-palette .groups-band h2,.accent-palette .bg-tint .feature h2{color:#fff!important;-webkit-text-fill-color:#fff}
+.accent-palette .bg-orange .feature h2{color:#fff!important;-webkit-text-fill-color:#fff}
 .accent-palette .site-footer h2:not(.foot-book-h){text-shadow:none}
 @media (max-width:600px){.accent-palette :is(h1,h2){text-shadow:3px 3px 0 #1E2A30}}
