@@ -166,6 +166,7 @@
 .theme-diva .site-footer::before{background:linear-gradient(90deg,#F05A1E 0 50%,#F05A1E 50%)}
 .theme-diva .marquee{background:#F05A1E;color:#fff}.theme-diva .marquee *{color:#fff}
 .theme-diva .btn,.theme-diva a.btn{color:#fff!important}
+.theme-diva main .section:not(.bg-orange):not(.bg-ink):not(.groups-band) a.btn.btn-ghost{color:var(--btn)!important}
 .theme-diva .announce,.theme-diva .announce a{color:#fff!important}
 .theme-diva .vhero .btn,.theme-diva .vhero a.btn,.theme-diva .btn-ink,.theme-diva .hero-ctas .btn:first-child{color:#fff!important}
 .theme-diva{--w-ink:#2B1B1B}

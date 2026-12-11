@@ -94,7 +94,7 @@
 .accent-blocks .eyebrow-box{box-shadow:4px 4px 0 #1E2A30}
 /* Drop shadows on titles */
 .accent-blocks :is(h1,h2){text-shadow:4px 4px 0 #1E2A30}
-.accent-blocks .bg-orange .feature h2,.accent-blocks .groups-band h2,.accent-blocks .bg-tint .feature h2{color:#fff!important;-webkit-text-fill-color:#fff}
+.accent-blocks .bg-orange .feature h2{color:#fff!important;-webkit-text-fill-color:#fff}
 .accent-blocks .site-footer h2:not(.foot-book-h){text-shadow:none}
 @media (max-width:600px){.accent-blocks :is(h1,h2){text-shadow:3px 3px 0 #1E2A30}}
 .accent-blocks .mission-band p:nth-of-type(2){color:#fff!important}.accent-blocks .marquee{background:#1FA3B8!important}.accent-blocks .marquee *{color:#fff!important}
