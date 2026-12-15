@@ -1,7 +1,7 @@
 {
  "restaurant": "Love Shack",
  "currency": "GBP",
- "updated": "2026-12-11",
+ "updated": "2026-12-15",
  "legend": {
   "allergens": {
    "N": "Nuts",
@@ -562,14 +562,14 @@
    "name": "Weekday Lunch Menu",
    "short": "Lunch",
    "title": "Sri Lankan & South Indian Vegan Lunch",
-   "description": "Vegan weekday lunch in Cambridge Heath: Sri Lankan and South Indian dishes including dhal, weekly curry, chaat and pol roti. Meal deal 9.5.",
+   "description": "Vegan weekday lunch in Cambridge Heath: Sri Lankan and South Indian dishes including dhal, weekly curry, chaat and pol roti. Lunch meal deal £9.50.",
    "served": "Wed–Fri 12:00–15:00",
    "intro": "Sri Lankan and South Indian dishes showcasing fresh, bold and exciting flavours.",
    "photo": "f623b9_cb9e94dfe6e34594b2103466cff240d6~mv2.jpg",
    "photo_alt": "Colourful salad in a blue bowl on patterned tiles",
    "sections": [
     {
-     "name": "Meal Deal: everything below for 9.5",
+     "name": "£9.50 lunch meal deal: everything below",
      "items": [
       {
        "n": "Dhal",
@@ -619,7 +619,7 @@
        "d": "Toasted coconut flatbread with red onion and chilli, served with kaffir lime leaf and tamarind butter."
       }
      ],
-     "id": "meal-deal-everything-below-for-9-5"
+     "id": "9-50-lunch-meal-deal-everything-below"
     },
     {
      "name": "Coconut Rice, Curry & Dhal",

@@ -269,6 +269,7 @@
 // Announcement bar
 (function () {
   var a = document.getElementById('announce'); if (!a) return;
+  try { var sw = a.getAttribute('data-swap-after'); if (sw && new Date() >= new Date(sw + 'T00:00:00')) { var l = a.querySelector('a'); l.textContent = a.getAttribute('data-swap-text'); l.href = a.getAttribute('data-swap-href'); } } catch (e) {}
   try { if (localStorage.getItem('ls_announce_x') === a.textContent.trim().slice(0, 40)) a.hidden = true; } catch (e) {}
   var b = a.querySelector('[data-close-announce]');
   if (b) b.addEventListener('click', function () { a.hidden = true; try { localStorage.setItem('ls_announce_x', a.textContent.trim().slice(0, 40)); } catch (e) {} });

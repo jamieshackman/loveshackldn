@@ -254,7 +254,7 @@ def fp_rows(items):
     for i in items:
         price = money(i["pt"]) if i.get("pt") else money(i["p"])
         rows.append(f'<li><a href="/menu/{i["menu"]["slug"]}/#{i["sec"]["id"]}"><span class="fp-n">{html.escape(i["n"])}</span>'
-                    f'<span class="fp-p">{price}</span><span class="fp-d">{html.escape(i.get("d", ""))}</span>'
+                    f'<span class="fp-p">{price}</span><span class="fp-d">{html.escape(re.sub(r"\s*\((?:[A-Z][a-z]?(?:,\s*)?)+\)", "", i.get("d", "")))}</span>'
                     f'<span class="fp-m">{i["menu"]["short"]} · {html.escape(i["sec"]["name"])}</span></a></li>')
     return '<ul class="fp-list">' + "".join(rows) + "</ul>"
 
@@ -303,18 +303,19 @@ shutil.copytree(ROOT / "static", DIST)
 by_name = {i["n"]: i for m in menus for s in m["sections"] for i in s["items"]}
 faves = [by_name[n] for n in ["No Sin Duck Pancakes", "Tofu Karaage", "Tickle My Pickle", "Hot Honey & Kimchi Chick'n Burger"]]
 website_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Love Shack", "url": site["url"] + "/", "publisher": {"@id": ORG_ID}}
-write("/", "home_min.html" if os.environ.get("THEME") == "madre" else "home.html", title="Love Shack | Vegan Restaurant & Cocktail Bar, Cambridge Heath, East London",
+write("/", "home_min.html" if os.environ.get("THEME") == "madre" else "home.html", title="Love Shack London | Vegan Restaurant, Mushroom & Pickle Cocktail Bar & Event Space E2",
       description="100% vegan restaurant, cocktail bar and events space in railway arches at Cambridge Heath, E2. Mushroom wings, weekend brunch, pickle backs and Mushroom Mondays. Book a table.",
       faves=faves, faqs=faqs, reviews=reviews, upcoming=upcoming, jsonld=[restaurant, website_ld])
 
 # ---------- menus ----------
+HUB_IMG = {"drinks": "tickle"}  # the page hero already shows the Negroni
 hub = "".join(
-    f'<a class="card-link" href="/menu/{m["slug"]}/"><div class="ph" style="height:380px"><img src="{ph(m["hero"], 600, 760)}" alt="{html.escape(alt(m["hero"]))}" loading="lazy"></div>'
+    f'<a class="card-link" href="/menu/{m["slug"]}/"><div class="ph" style="height:380px"><img src="{ph(HUB_IMG.get(m["slug"], m["hero"]), 600, 760)}" alt="{html.escape(alt(HUB_IMG.get(m["slug"], m["hero"])))}" loading="lazy"></div>'
     f'<h2 class="cap">{m["name"]}</h2><p class="sub" style="margin:4px 0 0">{m["served"]}</p><p style="margin:8px 0 0">{html.escape(m["description"])}</p></a>'
     for m in menus)
 page("/menu/", "Food & Drink", "Vegan Menus: Dinner, Brunch, Lunch & Cocktails | Love Shack",
      "All Love Shack menus in one place: vegan evening menu, weekend brunch, Sri Lankan weekday lunch, cocktails and drinks. Cambridge Heath, East London.",
-     f'<div class="grid">{hub}</div><a class="fp-strip" href="/fungi-and-pickles/"><span>Fungi &amp; Pickles</span><span>Every mushroom and pickle dish, drink and pickle back in one place →</span></a><p style="margin-top:48px;max-width:720px">Everything we serve is 100% vegan. Dishes are labelled for gluten, nuts, soy, sesame, mustard and coconut, and you can filter each menu. Please tell us about any allergies before you order.</p>',
+     f'<div class="grid">{hub}</div><a class="fp-strip" href="/fungi-and-pickles/"><span>Fungi &amp; Pickles</span><span>Every mushroom and pickle dish, drink and pickle back in one place →</span></a><p style="margin-top:48px;max-width:720px">Everything we serve is 100% vegan. Dishes are labelled for gluten, nuts, soy, sesame, mustard and coconut, and you can filter each menu. Please tell us about any allergies before you order. Full details are in our <a href="/allergens/">allergen guide &amp; PDF menus</a>.</p>',
      section="menu", lead="Fungi-fanatical food, pickled concoctions and cocktails, all 100% vegan.", ctas=[("Book a table", site["book_url"], "btn-ink")], hero_img="g-trio", hero_img2="g-negroni", strip=PHOTOS_8)
 for m in menus:
     write(f"/menu/{m['slug']}/", "menu.html", m=m, section="menu", og_image=m["hero"],
@@ -371,7 +372,7 @@ about = f"""<div class="ab">
 <section class="ab-row flip">
   <div class="ab-copy">{stk('shrooms','stk-tr')}
     <h2>The pop-up that stayed up</h2>
-    <p>We'd fallen in love with the place way before we got close to figuring out how the fuck we could afford it. We sold pretty much everything we had, battened down the hatches and hit the streets looking for abandoned treasure so any customers we did get could at least sit down.</p>
+    <p>We'd fallen in love with the place way before we got close to figuring out how on earth we could afford it. We sold pretty much everything we had, battened down the hatches and hit the streets looking for abandoned treasure so any customers we did get could at least sit down.</p>
     <p>'Build it and they will come' was a phrase bandied around any time the magnitude of the project hit and humbled us.</p>
     <p>Following this dream with absolutely nothing but passion in our corner, the potential pushed us in and our naivety held our head under. "We're the pop-up that stayed up," we would tell all new customers.</p>
   </div>
@@ -407,8 +408,13 @@ page("/about/", "About Love Shack", "About Love Shack | Vegan Restaurant in Rail
      about, section="about", lead="A former car garage turned fungi-fanatical vegan restaurant, cocktail bar and events space. The pop-up that stayed up.")
 
 cc_rows = "".join(f'<div style="background:#fff;padding:24px;border:2px solid var(--ink)"><h3 style="font-size:22px;margin:0 0 6px">{c["label"]}</h3><p style="margin:0">{c["text"]}</p></div>' for c in legend["climate"]["icons"])
-impact = f"""<div class="prose"><p style="font-size:20px">{legend['climate']['intro']}</p>
-<p>We're here to show you how good vegan food can be. We also want to be transparent about how small changes in what we eat can make a big difference to the planet, so every dish on our food menus carries five numbers.</p></div>
+CC_COMPARE = [("Lion's Mane Steak, Roast Vegetables & Chimichurri", "Lion's Mane steak", "beef steak"),
+              ("No Sin Duck Pancakes", "No Sin Duck Pancakes", "crispy duck pancakes"),
+              ("Tofu Karaage", "Tofu Karaage", "chicken karaage")]
+cc_table = '<div class="cc-table-wrap"><table class="cc-table"><caption>Three of our dishes against the meat versions</caption><thead><tr><th scope="col">Dish</th>' + "".join(f'<th scope="col">{html.escape(c["label"])}</th>' for c in legend["climate"]["icons"]) + '</tr></thead><tbody>' \
+    + "".join(f'<tr><th scope="row">{html.escape(short)} <span>vs {html.escape(vs)}</span></th>' + "".join(f"<td>{html.escape(v)}</td>" for v in by_name[n]["cc"]) + "</tr>" for n, short, vs in CC_COMPARE) + "</tbody></table></div>"
+impact = f"""<div class="prose">
+<p style="font-size:20px">We're here to show you how good vegan food can be. We also want to be transparent about how small changes in what we eat can make a big difference to the planet, so every dish on our food menus carries five numbers.</p></div>
 <div class="grid" style="margin:40px 0">{cc_rows}</div>
 <div class="prose">
 <h2>Why it matters</h2>
@@ -419,11 +425,11 @@ impact = f"""<div class="prose"><p style="font-size:20px">{legend['climate']['in
 <li><strong>55,504 UK people tracked</strong>: Oxford University (2023), <em>Nature Food</em>, comparing the environmental impact of vegan, vegetarian, fish-eating and meat-eating diets.</li>
 <li><strong>8 peer-reviewed studies</strong> in total underpin our numbers, including work published in <em>Science</em> and <em>The Lancet</em>.</li>
 </ul>
-<h2>Example: Lion's Mane steak vs beef steak</h2>
-<p>Water used: 99% less. Emissions: 93% less. Trees cut down: zero. Harm to biodiversity: 66% less. Cattle involved: none.</p>
-<p style="margin-top:32px"><a class="btn btn-pink" href="/menu/evening/">See every dish's Climate Count</a></p>
-</div>"""
-page("/impact/", "Our Food Impact", "The Climate Count: Our Vegan Food's Environmental Impact | Love Shack",
+<h2>How three of our dishes compare</h2>
+</div>
+{cc_table}
+<p style="margin-top:32px"><a class="btn btn-pink" href="/menu/evening/">See every dish's Climate Count on the evening menu</a></p>"""
+page("/impact/", "The Climate Count", "The Climate Count: Our Vegan Food's Environmental Impact | Love Shack",
      "Love Shack's Climate Count shows the water, emissions, deforestation and biodiversity saving of every vegan dish compared with its meat equivalent, backed by peer-reviewed research.",
      impact, lead="You've seen a calorie count on a menu. This is a Climate Count.", hero_img="g-salad", hero_img2="g-cabbage", strip=PHOTOS_6)
 
@@ -521,8 +527,8 @@ contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,min
 <div><h2 style="font-size:40px;margin-bottom:16px">Say <span class="accent">ahoy</span></h2>
 <dl style="margin:0;display:grid;gap:12px">
 <div><dt class="groove">General</dt><dd style="margin:0"><a href="mailto:{E['hello']}">{E['hello']}</a> · <a href="tel:{site['phone_intl']}">{site['phone']}</a></dd></div>
-<div><dt class="groove">Events &amp; big groups</dt><dd style="margin:0"><a href="mailto:{E['events']}">{E['events']}</a></dd></div>
-<div><dt class="groove">Space hire</dt><dd style="margin:0"><a href="mailto:{E['hire']}">{E['hire']}</a></dd></div>
+<div><dt class="groove">Large group dining (15+)</dt><dd style="margin:0"><a href="mailto:{E['events']}">{E['events']}</a></dd></div>
+<div><dt class="groove">Venue hire, promoters &amp; gigs</dt><dd style="margin:0"><a href="mailto:{E['hire']}">{E['hire']}</a></dd></div>
 <div><dt class="groove">Jobs</dt><dd style="margin:0"><a href="mailto:{E['jobs']}">{E['jobs']}</a></dd></div>
 <div><dt class="groove">Operations &amp; suppliers</dt><dd style="margin:0"><a href="mailto:{E['operations']}">{E['operations']}</a></dd></div>
 </dl></div>
@@ -544,6 +550,7 @@ contact = f"""<div class="grid" style="grid-template-columns:repeat(auto-fit,min
 <ul>
 <li><strong>Overground:</strong> Cambridge Heath station is right next to us, about 5 minutes from Liverpool Street.</li>
 <li><strong>Tube:</strong> Bethnal Green (Central line) is a 5-minute walk.</li>
+<li><strong>Bus:</strong> the 106, 254, 388 and D6 stop at Cambridge Heath Station, right outside. The 26 and 55 stop round the corner on Hackney Road. Night buses: N253, N26 and N55.</li>
 <li><strong>Bike:</strong> flat and quick from Shoreditch, Dalston and Mile End.</li>
 <li><strong>Step-free access:</strong> there's a small step at the entrance and we have a ramp for wheelchairs and mobility scooters. Just ask, or call ahead on <a href="tel:{site['phone_intl']}">{site['phone']}</a>.</li>
 <li><strong>Dogs:</strong> very welcome.</li>
@@ -563,8 +570,8 @@ page("/faq/", "FAQs", "FAQs: Bookings, Dogs, Allergies, Groups & More | Love Sha
 gift_url = site.get("gift_url") or f"mailto:{E['hello']}?subject=Gift%20voucher"
 groups = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20px">Birthdays, leaving dos, team nights and long-table feasts. Smaller groups can <a href="' + site["book_url"] + '">book online</a>. For 15 or more, tell us what you\'re planning below and the events team will set it up.</p></div>'
           + ed("duck", "Long-table feasts", "<p>Tables of 15 or more pre-order from the food menu, so every plate lands together and nobody waits. Sharing plates, mushroom wings, duck pancakes, the lot.</p>", ("Send an enquiry", "#enquire"))
-          + ed("wonky", "Drinks &amp; dancing", "<p>Drinks-only groups over 15 need a heads-up so we can save you space. For something more private, The Bunker hides behind a bookcase with its own bar.</p>", ("Send an enquiry", "#enquire"), flip=True)
-          + ed("potatoes", "Take over the whole place", "<p>Three arches, a cocktail bar, a garden and a vegan kitchen for up to 250 guests, with nobody else on site.</p>", ("Venue hire", "/venue-hire/"))
+          + ed("bunker-dance", "Drinks &amp; dancing", "<p>Drinks-only groups over 15 need a heads-up so we can save you space. For something more private, The Bunker hides behind a bookcase with its own bar.</p>", ("Send an enquiry", "#enquire"), flip=True)
+          + ed("bar-room", "Take over the whole place", "<p>Three arches, a cocktail bar, a garden and a vegan kitchen for up to 250 guests, with nobody else on site.</p>", ("Venue hire", "/venue-hire/"))
           + f"""<div id="enquire" class="enquire" data-rv>
 <div><h2 class="cap">Group enquiry</h2><p>Fill this in and the events team will email you back with availability and next steps. Prefer email? <a href="mailto:{E['events']}">{E['events']}</a></p>
 <ul class="ticks"><li>15+ guests: food pre-order</li><li>Drinks-only 15+: let us know first</li><li>Everything's vegan, including any cake you bring</li><li>Dogs welcome</li></ul></div>
@@ -581,7 +588,7 @@ groups = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20p
 <div class="field full"><label for="g-msg">Anything else?</label><textarea id="g-msg" name="message" rows="4" placeholder="Allergies, budget, timings, cake…"></textarea></div>
 <button class="btn btn-pink full" type="submit">Send group enquiry</button>
 </form></div>""")
-page("/groups/", "Large Groups", "Large Group Bookings in East London | Vegan Group Dining | Love Shack",
+page("/groups/", "Large Group Dining & Party Bookings in East London", "Large Group Bookings in East London | Vegan Group Dining | Love Shack",
      "Book a large group at Love Shack, Cambridge Heath: long-table vegan feasts, birthdays, team dinners and drinks for 15+. Send a group enquiry to our events team.",
      groups, section="groups", lead="Long tables, big plates, bigger cocktails. Bring everyone.",
      ctas=[("Send a group enquiry", "#enquire", "btn-ink"), ("Book under 15 online", site["book_url"], "btn-ghost")], hero_img="g-friends", hero_img2="g-wings")
@@ -1031,6 +1038,7 @@ llms = f"""# Love Shack
 Key facts:
 - Address: {site['address']['street']}, {site['address']['locality']} {site['address']['postcode']}, UK ({site['address']['area']})
 - 100% vegan. Dog friendly. Non-vegan food is not allowed on site.
+- Getting here: Cambridge Heath Overground station is next door; Bethnal Green (Central line) is a 5-minute walk; buses 106, 254, 388 and D6 stop outside (night buses N253, N26, N55).
 - Venue hours: {venue_hours}
 - Food service: {food_hours}
 - Mushroom Mondays: 25% off mushroom dishes on Monday nights, bookings only.

@@ -552,14 +552,14 @@
       "name": "Weekday Lunch Menu",
       "short": "Lunch",
       "title": "Sri Lankan & South Indian Vegan Lunch",
-      "description": "Vegan weekday lunch in Cambridge Heath: Sri Lankan and South Indian dishes including dhal, weekly curry, chaat and pol roti. Meal deal 9.5.",
+      "description": "Vegan weekday lunch in Cambridge Heath: Sri Lankan and South Indian dishes including dhal, weekly curry, chaat and pol roti. Lunch meal deal £9.50.",
       "served": "Wed–Fri 12:00–15:00",
       "intro": "Sri Lankan and South Indian dishes showcasing fresh, bold and exciting flavours.",
       "photo": "f623b9_cb9e94dfe6e34594b2103466cff240d6~mv2.jpg",
       "photo_alt": "Colourful salad in a blue bowl on patterned tiles",
       "sections": [
         {
-          "name": "Meal Deal: everything below for 9.5",
+          "name": "£9.50 lunch meal deal: everything below",
           "items": [
             {
               "n": "Dhal",
