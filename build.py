@@ -588,7 +588,7 @@ groups = ('<div class="prose" style="margin-bottom:72px"><p style="font-size:20p
 <div class="field full"><label for="g-msg">Anything else?</label><textarea id="g-msg" name="message" rows="4" placeholder="Allergies, budget, timings, cake…"></textarea></div>
 <button class="btn btn-pink full" type="submit">Send group enquiry</button>
 </form></div>""")
-page("/groups/", "Large Group Dining & Party Bookings in East London", "Large Group Bookings in East London | Vegan Group Dining | Love Shack",
+page("/groups/", "Large Groups", "Large Group Dining & Party Bookings in East London | Love Shack",
      "Book a large group at Love Shack, Cambridge Heath: long-table vegan feasts, birthdays, team dinners and drinks for 15+. Send a group enquiry to our events team.",
      groups, section="groups", lead="Long tables, big plates, bigger cocktails. Bring everyone.",
      ctas=[("Send a group enquiry", "#enquire", "btn-ink"), ("Book under 15 online", site["book_url"], "btn-ghost")], hero_img="g-friends", hero_img2="g-wings")

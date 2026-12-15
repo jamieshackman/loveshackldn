@@ -1008,3 +1008,4 @@ hr.sec-break{margin:0 auto}
 .cc-table thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .cc-table tbody th span{display:block;font-weight:400;font-size:14px;opacity:.75}
 .cc-table td{font-weight:800;font-size:18px}
+@media (min-width:801px){.page-hero .copy{width:min(100%,520px,40vw)}}
