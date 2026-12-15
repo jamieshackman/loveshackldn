@@ -98,4 +98,6 @@
 .accent-blocks .site-footer h2:not(.foot-book-h){text-shadow:none}
 @media (max-width:600px){.accent-blocks :is(h1,h2){text-shadow:3px 3px 0 #1E2A30}}
 .accent-blocks .fave-price{color:#1E2A30}
+/* Footer buttons in white boxes */
+.accent-blocks .site-footer .foot-book-btn,.accent-blocks .site-footer button.btn[type=submit]{background:#fff!important;color:#F5054F!important;border-color:#fff!important}
 .accent-blocks .mission-band p:nth-of-type(2){color:#fff!important}.accent-blocks .marquee{background:#1FA3B8!important}.accent-blocks .marquee *{color:#fff!important}
