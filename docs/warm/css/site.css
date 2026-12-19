@@ -1010,4 +1010,4 @@ hr.sec-break{margin:0 auto}
 .cc-table td{font-weight:800;font-size:18px}
 @media (min-width:801px){.page-hero .copy{width:min(100%,520px,40vw)}}
 /* venue gallery: deeper bottom row so the photos aren't cut off (Dec 2026) */
-@media (min-width:801px){.vg-grid{grid-template-rows:repeat(2,clamp(160px,17vw,280px)) clamp(260px,28vw,460px)}}
+@media (min-width:801px){.vg-grid{grid-template-rows:repeat(2,clamp(160px,17vw,280px)) clamp(220px,22vw,360px)}}
