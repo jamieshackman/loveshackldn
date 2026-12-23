@@ -1,0 +1,102 @@
+/* New palette: Spanish Orange F4680A (main), Royal Orange F99D45, Alabaster F0EBE5, Light Blue B4D5DD, Pacific Blue 4E9DB8 */
+.accent-palette .eyebrow.eyebrow-box{background:#4E9DB8!important;color:#fff!important}
+.accent-palette .marquee{background:#F99D45!important}.accent-palette .marquee *{color:#2B1B1B!important}
+.accent-palette .sticker{background:#4E9DB8!important;color:#fff!important}.accent-palette .sticker *{color:#fff!important}
+.accent-palette .boogie-sub,.accent-palette .boogie-sub a{color:#4E9DB8!important}
+.accent-palette .groups-band a.btn.btn-ghost{color:#4E9DB8!important;border-color:#4E9DB8!important}
+.accent-palette .arrow span,.accent-palette a .arrow,.accent-palette .arrow [aria-hidden]{color:#4E9DB8!important}
+.accent-palette .bg-tint{background:#B4D5DD!important}
+.accent-palette .sunny-band{background:#4E9DB8}
+.accent-palette .btn:hover,.accent-palette a.btn:hover{filter:none}
+
+/* ===== Colour blocks & design features (palette copy only) ===== */
+/* Fan faves: full-width Light Blue block with a scalloped top edge */
+.accent-palette section.bg-ink:has(.fan-h){background:#B4D5DD!important;position:relative}
+.accent-palette section.bg-ink:has(.fan-h) :is(h3,p){color:#1E2A30!important}
+.accent-palette section.bg-ink:has(.fan-h) h3{color:#F4680A!important}
+/* Offset colour blocks behind photos */
+.accent-palette .card-link .ph,.accent-palette .groups-row .ph{box-shadow:12px 12px 0 #F99D45}
+.accent-palette section.bg-ink:has(.fan-h) .arch{box-shadow:12px 12px 0 #F4680A}
+.accent-palette .cc-pair .cc-cow{box-shadow:-14px 14px 0 #F99D45}
+.accent-palette .mm-photos .ph{box-shadow:10px 10px 0 #F99D45}
+/* Mushroom Mondays sticker: tilted, with a shadow block */
+.accent-palette .sticker{transform:rotate(-6deg)!important;box-shadow:10px 10px 0 #1E2A30!important}
+/* Reviews: cards on Alabaster with a Pacific Blue edge */
+.accent-palette .reviews figure{background:#F0EBE5;border-left:8px solid #4E9DB8;padding:22px 24px}
+/* Group section on Alabaster */
+.accent-palette .groups-band{background:#F0EBE5}
+
+/* ===== Round 2: contrasting design features ===== */
+/* Arch shape (like the railway arches) behind the "Eat. Drink. Boogie." heading */
+.accent-palette .h-black{position:relative;z-index:0;display:inline-block}
+.accent-palette .h-black::before{content:"";position:absolute;z-index:-1;left:-22px;top:-46px;width:150px;height:120px;border-radius:75px 75px 0 0;background:#B4D5DD}
+/* Mission band: Pacific Blue with an angled top and bottom edge, Royal Orange text */
+.accent-palette .mission-band{background:#4E9DB8!important;clip-path:polygon(0 6%,100% 0,100% 94%,0 100%);padding:clamp(80px,10vw,140px) 0}
+.accent-palette .mission-band *{color:#fff!important}
+.accent-palette .mission-band p:nth-of-type(2){color:#F99D45!important}
+/* Big Royal Orange circle behind the Climate Count heading */
+.accent-palette .bg-tint .wrap{position:relative}
+.accent-palette .bg-tint h2{position:relative;z-index:0}
+.accent-palette .bg-tint h2::before{content:"";position:absolute;z-index:-1;right:-40px;top:-60px;width:260px;height:260px;border-radius:50%;background:#F99D45;opacity:.55}
+
+.accent-palette .boogie-sub{position:relative;z-index:1}
+
+/* ===== Retro flourishes (SVGs in /img, colours per copy) ===== */
+.accent-palette .mission-band{position:relative;overflow:hidden}
+.accent-palette .mission-band::after{content:"";position:absolute;right:-40px;bottom:6%;width:min(34vw,420px);aspect-ratio:950/690;background:url(../img/flourish-ribbon-accent-palette.svg) no-repeat center/contain;pointer-events:none}
+.accent-palette .mission-band::before{content:"";position:absolute;left:-60px;top:8%;width:min(22vw,260px);aspect-ratio:950/690;background:url(../img/flourish-ribbon-accent-palette.svg) no-repeat center/contain;transform:scaleX(-1) rotate(8deg);opacity:.9;pointer-events:none}
+.accent-palette .mission-band .wrap{position:relative;z-index:1}
+.accent-palette .groups-band{position:relative;overflow:hidden}
+.accent-palette .groups-band::after{content:"";position:absolute;right:0;top:0;width:min(30vw,360px);height:100%;background:url(../img/flourish-waves-accent-palette.svg) no-repeat right top/contain;pointer-events:none;opacity:.95}
+.accent-palette .groups-band .wrap{position:relative;z-index:1}
+@media (max-width:800px){.accent-palette .mission-band::before{display:none}.accent-palette .mission-band::after{width:46vw;opacity:.5}.accent-palette .groups-band::after{width:40vw;opacity:.35}}
+/* flourishes sit behind text, tucked into corners */
+.accent-palette .mission-band > *,.accent-palette .groups-band > *{position:relative;z-index:1}
+.accent-palette .mission-band::after{z-index:0;width:min(24vw,300px);right:-30px;bottom:-10px}
+.accent-palette .mission-band::before{z-index:0;width:min(16vw,200px);left:-50px;top:4%}
+.accent-palette .groups-band::after{z-index:0;top:auto;bottom:0;height:60%;width:min(20vw,240px);background-position:right bottom}
+
+/* ===== Hand-drawn squiggles ===== */
+.accent-palette .fan-h::after{content:"";display:inline-block;width:1.6em;height:1.1em;margin-left:.25em;vertical-align:-.05em;background:url(../img/squiggle-loop-accent-palette.svg) no-repeat center/contain}
+.accent-palette .reviews{position:relative;overflow:hidden}
+.accent-palette .reviews > *{position:relative;z-index:1}
+.accent-palette .reviews::after{content:"";position:absolute;z-index:0;right:3%;top:14px;width:min(10vw,120px);aspect-ratio:450/660;background:url(../img/squiggle-wiggle-accent-palette.svg) no-repeat center/contain;transform:rotate(12deg);pointer-events:none}
+.accent-palette .bg-tint{position:relative;overflow:hidden}
+.accent-palette .bg-tint > *{position:relative;z-index:1}
+.accent-palette .bg-tint::after{content:"";position:absolute;z-index:0;right:2%;bottom:18px;width:min(16vw,200px);aspect-ratio:560/390;background:url(../img/squiggle-loop-accent-palette.svg) no-repeat center/contain;transform:rotate(-8deg);pointer-events:none}
+.accent-palette .site-footer,.accent-palette footer.site-footer{position:relative}
+@media (max-width:800px){.accent-palette .reviews::after{width:70px;opacity:.6}.accent-palette .bg-tint::after{width:110px;opacity:.6}}
+/* squiggle placement fixes + more across the site */
+.accent-palette .reviews::after{top:auto;bottom:12px;right:2%}
+.accent-palette .bg-tint::after{bottom:70px;width:min(13vw,160px)}
+.accent-palette #hours h2::after,.accent-palette .venue-gal h2::after{content:"";display:inline-block;width:1.4em;height:1em;margin-left:.3em;vertical-align:-.05em;background:url(../img/squiggle-loop-accent-palette.svg) no-repeat center/contain}
+.accent-palette .page-hero{position:relative}
+.accent-palette .page-hero::after{content:"";position:absolute;z-index:2;right:3%;bottom:-40px;width:min(9vw,110px);aspect-ratio:450/660;background:url(../img/squiggle-wiggle-accent-palette.svg) no-repeat center/contain;transform:rotate(-14deg);pointer-events:none}
+.accent-palette .foot-book{position:relative;overflow:hidden}
+.accent-palette .foot-book > *{position:relative;z-index:1}
+.accent-palette .foot-book::before{content:"";position:absolute;z-index:0;left:2%;bottom:12px;width:min(14vw,170px);aspect-ratio:560/390;background:url(../img/squiggle-loop-accent-palette.svg) no-repeat center/contain;filter:brightness(0) invert(1);opacity:.55;transform:rotate(6deg);pointer-events:none}
+.accent-palette .foot-book::after{content:"";position:absolute;z-index:0;right:3%;top:16px;width:min(8vw,96px);aspect-ratio:450/660;background:url(../img/squiggle-wiggle-accent-palette.svg) no-repeat center/contain;filter:brightness(0) invert(1);opacity:.55;transform:rotate(18deg);pointer-events:none}
+@media (max-width:800px){.accent-palette .page-hero::after,.accent-palette .foot-book::before{display:none}}
+.accent-palette .page-hero::after{bottom:auto;top:40px;right:2%;width:min(7vw,90px)}
+/* ===== Retro stickers ===== */
+.accent-palette main > section,.accent-palette .foot-book{position:relative}
+.accent-palette .stk{position:absolute;z-index:3;height:auto;transform:rotate(var(--r,0deg));pointer-events:none;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.18));transition:transform .4s}
+.accent-palette .fp-feature,.accent-palette .groups-band,.accent-palette .bg-tint,.accent-palette .reviews,.accent-palette .mission-band{overflow:visible}
+@media (max-width:900px){.accent-palette .stk{width:72px!important}}
+@media (max-width:600px){.accent-palette .stk{display:none}}
+.accent-palette .groups-band::after{display:none!important}
+/* Hard drop shadows on buttons and boxes */
+.accent-palette .btn,.accent-palette .chat-fab{box-shadow:5px 5px 0 #1E2A30;transition:transform .12s,box-shadow .12s}
+.accent-palette .btn:hover,.accent-palette .chat-fab:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #1E2A30}
+.accent-palette .btn:active{transform:translate(5px,5px);box-shadow:0 0 0 #1E2A30}
+.accent-palette .site-header .btn,.accent-palette .nav-gift{box-shadow:4px 4px 0 #1E2A30}
+.accent-palette .reviews figure,.accent-palette .post-card,.accent-palette .vpop-card{box-shadow:8px 8px 0 #1E2A30}
+.accent-palette .eyebrow-box{box-shadow:4px 4px 0 #1E2A30}
+/* Drop shadows on titles */
+.accent-palette :is(h1,h2){text-shadow:4px 4px 0 #1E2A30}
+.accent-palette .bg-orange .feature h2{color:#fff!important;-webkit-text-fill-color:#fff}
+.accent-palette .site-footer h2:not(.foot-book-h){text-shadow:none}
+@media (max-width:600px){.accent-palette :is(h1,h2){text-shadow:3px 3px 0 #1E2A30}}
+.accent-palette .fave-price{color:#1E2A30}
+/* Footer buttons in white boxes */
+.accent-palette .site-footer .foot-book-btn,.accent-palette .site-footer button.btn[type=submit]{background:#fff!important;color:#F4680A!important;border-color:#fff!important}
