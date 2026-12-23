@@ -5,7 +5,7 @@ h = open(p).read()
 def s(name, style): return f'<img class="stk" src="{base}/img/new-{name}.png" alt="" aria-hidden="true" style="{style}">'
 spots = [  # (section opening tag, stickers)
  ('<section class="mission-band"', [s("s3_3","width:120px;right:12%;top:40px;--r:10deg")]),
- ('<section class="section bg-ink">', [s("s1_3","width:110px;left:47%;top:14px;--r:8deg")]),
+ ('<section class="section bg-ink">', [s("s1_3","width:110px;left:58%;top:20px;--r:8deg")]),
  ('<section class="fp-feature"', [s("s2_1","width:140px;left:45%;top:30px;--r:-6deg")]),
  ('<section class="section reviews"', [s("s5_2","width:110px;left:1%;bottom:10px;--r:-4deg")]),
  ('<section class="praise"', [s("s4_2","width:140px;right:3%;top:-70px;--r:0deg")]),
