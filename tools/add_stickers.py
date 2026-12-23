@@ -2,7 +2,7 @@
 import re, sys
 p = sys.argv[1] + "/index.html"; base = sys.argv[2]
 h = open(p).read()
-def s(name, style): return f'<img class="stk" src="{base}/img/new-{name}.png" alt="" aria-hidden="true" loading="lazy" style="{style}">'
+def s(name, style): return f'<img class="stk" src="{base}/img/new-{name}.png" alt="" aria-hidden="true" style="{style}">'
 spots = [  # (section opening tag, stickers)
  ('<section class="mission-band"', [s("s3_3","width:130px;left:3%;top:-50px;--r:-12deg"), s("s5_1","width:150px;right:4%;bottom:-30px;--r:6deg")]),
  ('<section class="section bg-ink">', [s("s1_3","width:120px;right:2%;top:-60px;--r:8deg")]),
